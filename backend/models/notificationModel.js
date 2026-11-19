@@ -25,6 +25,8 @@ const notificationSchema = mongoose.Schema(
         'cancel_approved',  // Đơn hàng đã được huỷ (duyệt bởi Admin)
         'cod_restricted_customer', // MỚI (B1): khách bị hạn chế COD (báo khách)
         'cod_unlocked',     // MỚI (B1): khách được mở lại COD
+        'return_new',       // Khách gửi yêu cầu đổi trả hoặc bảo hành (báo Admin)
+        'return_status',    // Yêu cầu đổi trả hoặc bảo hành đổi trạng thái (báo khách)
       ],
       required: true,
     },

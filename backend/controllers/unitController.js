@@ -20,7 +20,7 @@ const generateUnits = asyncHandler(async (req, res) => {
     res.status(400)
     throw new Error(`Số lượng tem phải từ 1 đến ${MAX_UNITS_PER_GENERATE}`)
   }
-  const product = await Product.findById(productId).select('name productCode colors.name colors.countInStock countInStock')
+  const product = await Product.findById(productId).select('name brand productCode colors.name colors.countInStock countInStock')
   if (!product) {
     res.status(404)
     throw new Error('Không tìm thấy sản phẩm')
@@ -48,7 +48,7 @@ const generateUnits = asyncHandler(async (req, res) => {
 })
 
 // @desc    Danh sách tem theo lô hoặc sản phẩm
-// @route   GET /api/units?lotCode=&productId=&color=&limit=
+// @route   GET /api/units?lotCode=&productId=&color=&codes=&limit=
 // @access  Private/Admin
 const getUnits = asyncHandler(async (req, res) => {
   const filter = {}
@@ -61,11 +61,13 @@ const getUnits = asyncHandler(async (req, res) => {
     }
     filter.product = req.query.productId
   }
+  const codes = String(req.query.codes || '').split(/[\s,;]+/).map((c) => c.trim().toUpperCase()).filter(Boolean).slice(0, 200)
+  if (codes.length) filter.code = { $in: codes }
   if (req.query.color !== undefined && req.query.color !== '') filter.color = String(req.query.color)
   if (['in_stock', 'sold', 'void'].includes(req.query.status)) filter.status = req.query.status
-  if (!lot && !filter.product) {
+  if (!lot && !filter.product && !codes.length) {
     res.status(400)
-    throw new Error('Cần chọn lô hoặc sản phẩm')
+    throw new Error('Cần chọn lô, sản phẩm hoặc nhập mã tem')
   }
   const limit = Math.min(Number(req.query.limit) || 500, 1000)
   const units = await StockUnit.find(filter)
@@ -74,7 +76,7 @@ const getUnits = asyncHandler(async (req, res) => {
     .populate('product', 'name')
     .lean()
   res.json(units.map((u) => ({
-    code: u.code, status: u.status || 'in_stock', color: u.color, lotCode: u.lotCode, productCode: u.productCode, productName: u.product?.name || '',
+    code: u.code, imei: u.imei || '', status: u.status || 'in_stock', color: u.color, lotCode: u.lotCode, productCode: u.productCode, productName: u.product?.name || '',
   })))
 })
 
@@ -86,7 +88,7 @@ const getUnitSummary = asyncHandler(async (req, res) => {
     res.status(400)
     throw new Error('Mã sản phẩm không hợp lệ')
   }
-  const product = await Product.findById(req.params.id).select('name productCode colors.name colors.countInStock countInStock').lean()
+  const product = await Product.findById(req.params.id).select('name brand productCode colors.name colors.countInStock countInStock').lean()
   if (!product) {
     res.status(404)
     throw new Error('Không tìm thấy sản phẩm')

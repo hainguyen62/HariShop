@@ -244,7 +244,7 @@ const CartScreen = ({ match, location, history }) => {
                       style={{
                         color: '#ffffff',
                         textDecoration: 'none',
-                        fontWeight: '600',
+                        fontWeight: '400',
                         fontSize: '15px',
                         display: 'block',
                         marginBottom: '6px',

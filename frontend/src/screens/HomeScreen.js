@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { Row, Col } from 'react-bootstrap'
+import axios from 'axios'
 import Product from '../components/Product'
 import Message from '../components/Message'
 import Loader from '../components/Loader'
@@ -13,13 +14,31 @@ import { listProducts } from '../actions/productActions'
 
 // ─── Data ──────────────────────────────────────────────────────────────────
 
-const BRANDS = [
-  { name: 'Apple', to: '/brand/Apple', img: '/images/apple.jpg', hint: 'Hệ sinh thái mạnh, thiết kế đẳng cấp' },
-  { name: 'Samsung', to: '/brand/Samsung', img: '/images/samsung.jpg', hint: 'Màn hình đẹp, đa dạng phân khúc' },
-  { name: 'Xiaomi', to: '/brand/Xiaomi', img: '/images/xiaomi.png', hint: 'Hiệu năng cao, giá tốt' },
-  { name: 'OPPO', to: '/brand/OPPO', img: '/images/oppo.jpg', hint: 'Camera chân dung hàng đầu' },
-  { name: 'Realme', to: '/brand/Realme', img: '/images/realme.jpg', hint: 'Trẻ trung, pin trâu, sạc nhanh' },
+// Ảnh và lời giới thiệu riêng của các hãng quen thuộc, hãng khác dùng icon và số sản phẩm
+const BRAND_META = {
+  apple: { img: '/images/apple.jpg', hint: 'Hệ sinh thái mạnh, thiết kế đẳng cấp' },
+  samsung: { img: '/images/samsung.jpg', hint: 'Màn hình đẹp, đa dạng phân khúc' },
+  xiaomi: { img: '/images/xiaomi.png', hint: 'Hiệu năng cao, giá tốt' },
+  oppo: { img: '/images/oppo.jpg', hint: 'Camera chân dung hàng đầu' },
+  realme: { img: '/images/realme.jpg', hint: 'Trẻ trung, pin trâu, sạc nhanh' },
+}
+
+// Icon theo từ khóa trong tên danh mục, danh mục mới chưa khai báo dùng icon hộp
+const CATEGORY_ICONS = [
+  [/điện thoại|dien thoai|smartphone/i, 'fa-mobile-alt'],
+  [/tai nghe|headphone|earbud/i, 'fa-headphones'],
+  [/sạc|sac|cáp|cap|pin/i, 'fa-bolt'],
+  [/ốp|op lung|bao da|case/i, 'fa-shield-alt'],
+  [/đồng hồ|dong ho|watch|vòng/i, 'fa-clock'],
+  [/camera/i, 'fa-camera'],
+  [/loa|speaker/i, 'fa-volume-up'],
+  [/máy tính bảng|tablet|ipad/i, 'fa-tablet-alt'],
+  [/laptop|máy tính/i, 'fa-laptop'],
+  [/phụ kiện|phu kien/i, 'fa-headphones'],
 ]
+const categoryIcon = (name) => (CATEGORY_ICONS.find(([re]) => re.test(name)) || [null, 'fa-box-open'])[1]
+
+const FALLBACK_BRANDS = ['Apple', 'Samsung', 'Xiaomi', 'OPPO', 'Realme'].map((name) => ({ name, count: 0 }))
 
 const PRICE_RANGES = [
   { label: 'Dưới 10 triệu', to: '/price/duoi-10tr', sub: 'Tiết kiệm, đủ dùng mượt mà', icon: 'fas fa-wallet' },
@@ -418,6 +437,13 @@ const HomeScreen = ({ match, location }) => {
   const pageNumber = match.params.pageNumber || 1
 
   const [sort, setSort] = useState('latest')
+  const [brands, setBrands] = useState(FALLBACK_BRANDS)
+  const [categories, setCategories] = useState([])
+
+  useEffect(() => {
+    axios.get('/api/products/brands').then(({ data }) => data.length && setBrands(data)).catch(() => {})
+    axios.get('/api/products/categories').then(({ data }) => setCategories(data)).catch(() => {})
+  }, [])
   let brand = ''
   let minPrice = ''
   let maxPrice = ''
@@ -585,11 +611,29 @@ const HomeScreen = ({ match, location }) => {
             </div>
           </section>
 
+          {/* ══════ CATEGORIES ══════ */}
+          {categories.length > 0 && (
+            <section style={S.section}>
+              <SectionHead title='Danh mục sản phẩm' />
+              <div style={{ ...S.cardGrid, ...S.brandGrid }} className='brandGrid'>
+                {categories.map((c) => (
+                  <Link key={c.name} to={`/category/${encodeURIComponent(c.name)}`} style={{ ...S.card, ...S.brandCard }}>
+                    <div style={S.brandIconWrap}>
+                      <i className={`fas ${categoryIcon(c.name)}`} style={{ color: '#33FFCC', fontSize: '22px' }}></i>
+                    </div>
+                    <div style={S.cardTitle}>{c.name}</div>
+                    <div style={S.cardText}>{c.count ? `${c.count} sản phẩm` : 'Sắp có'}</div>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
+
           {/* ══════ BRANDS ══════ */}
           <section style={S.section}>
             <SectionHead title='Thương hiệu nổi bật' />
             <div style={{ ...S.cardGrid, ...S.brandGrid }} className='brandGrid'>
-              {BRANDS.map((item) => (
+              {brands.map((b) => ({ ...b, to: `/brand/${encodeURIComponent(b.name)}`, ...(BRAND_META[b.name.toLowerCase()] || {}) })).map((item) => (
                 <Link
                   key={item.name}
                   to={item.to}
@@ -606,19 +650,23 @@ const HomeScreen = ({ match, location }) => {
                   }}
                 >
                   <div style={S.brandIconWrap}>
-                    <img
-                      src={item.img}
-                      alt={item.name}
-                      style={S.brandImg}
-                      onError={(event) => {
-                        event.target.style.display = 'none'
-                        const parent = event.target.parentNode
-                        parent.innerHTML = '<i class="fas fa-mobile-alt" style="color:#33FFCC;font-size:22px"></i>'
-                      }}
-                    />
+                    {item.img ? (
+                      <img
+                        src={item.img}
+                        alt={item.name}
+                        style={S.brandImg}
+                        onError={(event) => {
+                          event.target.style.display = 'none'
+                          const parent = event.target.parentNode
+                          parent.innerHTML = '<i class="fas fa-mobile-alt" style="color:#33FFCC;font-size:22px"></i>'
+                        }}
+                      />
+                    ) : (
+                      <i className='fas fa-mobile-alt' style={{ color: '#33FFCC', fontSize: '22px' }}></i>
+                    )}
                   </div>
                   <div style={S.cardTitle}>{item.name}</div>
-                  <div style={S.cardText}>{item.hint}</div>
+                  <div style={S.cardText}>{item.hint || `${item.count} sản phẩm`}</div>
                 </Link>
               ))}
             </div>

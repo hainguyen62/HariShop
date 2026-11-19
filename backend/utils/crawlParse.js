@@ -14,11 +14,20 @@ const BRAND_RULES = [
   [/^(xiaomi|redmi|poco)/i, 'Xiaomi'],
   [/^oppo/i, 'OPPO'],
   [/^realme/i, 'Realme'],
-  [/^vivo/i, 'Vivo'],
-  [/^honor/i, 'Honor'],
+  [/^vivo/i, 'vivo'],
+  [/^honor/i, 'HONOR'],
   [/^(google|pixel)/i, 'Google'],
   [/^(nokia|hmd)/i, 'Nokia'],
-  [/^(tecno|infinix|itel)/i, 'Tecno'],
+  [/^tecno/i, 'Tecno'],
+  [/^infinix/i, 'Infinix'],
+  [/^itel/i, 'itel'],
+  [/^(nothing|cmf)/i, 'Nothing'],
+  [/^sony|^xperia/i, 'Sony'],
+  [/^huawei/i, 'Huawei'],
+  [/^(tcl)/i, 'TCL'],
+  [/^masstel/i, 'Masstel'],
+  [/^meizu/i, 'Meizu'],
+  [/^benco/i, 'Benco'],
   [/^(asus|rog)/i, 'ASUS'],
   [/^(nubia|redmagic|zte)/i, 'Nubia'],
   [/^(motorola|moto)/i, 'Motorola'],
@@ -52,7 +61,8 @@ const SPEC_RULES = [
 
 // Rút chuỗi camera dài thành dạng "48MP + 12MP", không có số MP thì cắt ngắn
 export const simplifyCamera = (value) => {
-  const mp = [...String(value || '').matchAll(/(\d+(?:[.,]\d+)?)\s*MP/gi)].map((m) => `${m[1]}MP`)
+  // Số đứng sau chữ số hoặc dấu chấm phẩy, hoặc có 3 chữ số thập phân (4,048) là độ phân giải ảnh, không phải MP
+  const mp = [...String(value || '').matchAll(/(?<![\d.,])(\d{1,3}(?:[.,]\d{1,2})?)\s*MP/gi)].map((m) => `${m[1]}MP`)
   const unique = [...new Set(mp)]
   return unique.length ? unique.join(' + ') : squash(value).slice(0, 80)
 }
@@ -87,7 +97,7 @@ const STORAGE_ONLY = /^\d+\s*(gb|tb)$/i
 // Nhãn có giá nhưng không phải màu: giá cho bạn, điểm benchmark, phiên bản dung lượng
 // Giá dưới mức này là tiền đặt cọc hoặc phụ kiện kèm, không phải giá máy
 const MIN_PHONE_PRICE = 1000000
-const NOT_COLOR = /:|^giá|antutu|benchmark|điểm|\d\s*(gb|tb)\b|trả góp|thu cũ|ưu đãi|cọc|đặt trước/i
+export const NOT_COLOR = /:|^giá|antutu|benchmark|điểm|\d\s*(gb|tb)\b|trả góp|thu cũ|ưu đãi|cọc|đặt trước|tặng|phiếu|quà|voucher|khuyến mãi|combo|bảo hành|gói/i
 
 export const parseColorLines = (lines) => {
   const seen = new Map()
@@ -141,7 +151,7 @@ export const isAllowedByRobots = (rules, path) => {
 // Mô tả ngắn viết từ thông số, không sao chép văn bản của trang nguồn
 export const describeFromSpecs = (name, s) => {
   const parts = []
-  if (s.chip) parts.push(`chip ${s.chip}`)
+  if (s.chip) parts.push(`chip ${String(s.chip).replace(/^chip\s+/i, '')}`)
   if (s.ram) parts.push(`RAM ${s.ram}`)
   if (s.storage) parts.push(`bộ nhớ trong ${s.storage}`)
   if (s.screenSize) parts.push(`màn hình ${s.screenSize}${s.screenType ? ` ${s.screenType}` : ''}`)

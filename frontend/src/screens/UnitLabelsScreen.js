@@ -23,6 +23,8 @@ const UnitLabelsScreen = ({ location }) => {
   const [color, setColor] = useState('')
   const [qty, setQty] = useState('')
   const [units, setUnits] = useState([])
+  const [selected, setSelected] = useState([])
+  const [codeText, setCodeText] = useState('')
   const [reprinted, setReprinted] = useState(false)
   const [compensate, setCompensate] = useState(false)
   const [reason, setReason] = useState('')
@@ -30,13 +32,36 @@ const UnitLabelsScreen = ({ location }) => {
   const [error, setError] = useState('')
   const [info, setInfo] = useState('')
 
+  const showUnits = (list) => {
+    setUnits(list)
+    setSelected(list.map((u) => u.code))
+  }
+
+  const toggle = (code) => setSelected((s) => (s.includes(code) ? s.filter((c) => c !== code) : [...s, code]))
+
+  const loadCodes = async () => {
+    setBusy(true)
+    setError('')
+    setInfo('')
+    try {
+      const list = await fetchUnits(token, { codes: codeText })
+      showUnits(list)
+      setReprinted(false)
+      setInfo(list.length ? `Tìm thấy ${list.length} tem, mã giữ nguyên. Bỏ chọn tem không cần rồi bấm In tem.` : 'Không tìm thấy mã tem nào khớp.')
+    } catch (e) {
+      setError(e.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
   const loadLot = async (code) => {
     setBusy(true)
     setError('')
     setInfo('')
     try {
       const list = await fetchUnits(token, { lotCode: code })
-      setUnits(list)
+      showUnits(list)
       setReprinted(false)
       if (list.length === 0) setInfo('Lô này chưa có tem nào. Lô nhập trước khi có tính năng tem cần sinh tem ở phần bên dưới.')
     } catch (e) {
@@ -82,7 +107,7 @@ const UnitLabelsScreen = ({ location }) => {
     setInfo('')
     try {
       const r = await generateUnits(token, { productId, color, quantity: Number(qty), compensate, reason })
-      setUnits(r.units.map((u) => ({ ...u, productName: summary.name })))
+      showUnits(r.units.map((u) => ({ ...u, productName: summary.name })))
       setReprinted(false)
       setInfo(`Đã sinh ${r.units.length} tem. Bấm In tem để in.`)
       setSummary(await fetchUnitSummary(token, productId))
@@ -101,7 +126,7 @@ const UnitLabelsScreen = ({ location }) => {
     setInfo('')
     try {
       const list = await fetchUnits(token, { productId, color, status: 'in_stock' })
-      setUnits(list)
+      showUnits(list)
       setReprinted(true)
       setInfo(list.length ? `Đã tải ${list.length} tem còn trong kho, mã giữ nguyên. Bấm In tem để in lại.` : 'Không có tem nào còn trong kho cho màu này.')
     } catch (err) {
@@ -113,13 +138,14 @@ const UnitLabelsScreen = ({ location }) => {
 
   const voidShown = async () => {
     if (!reason.trim()) { setError('Ghi lý do tem hỏng hoặc mất trước khi hủy tem'); return }
-    if (!window.confirm(`Hủy ${units.length} tem đang hiển thị? Mã đã hủy không dùng lại.`)) return
+    if (!selected.length) return
+    if (!window.confirm(`Hủy ${selected.length} tem đang chọn? Mã đã hủy không dùng lại.`)) return
     setBusy(true)
     setError('')
     try {
-      const r = await voidUnits(token, { codes: units.map((u) => u.code), reason })
+      const r = await voidUnits(token, { codes: selected, reason })
       setInfo(`Đã hủy ${r.voided} tem. Mã đã hủy không dùng lại, có thể sinh tem mới để thay.`)
-      setUnits([])
+      showUnits([])
       setSummary(await fetchUnitSummary(token, productId))
     } catch (err) {
       setError(err.message)
@@ -162,7 +188,14 @@ const UnitLabelsScreen = ({ location }) => {
       </div>
 
       <div style={cardStyle}>
-        <h6 style={{ color: '#fff', marginBottom: 10 }}>2. Sinh tem cho hàng có sẵn trong kho</h6>
+        <h6 style={{ color: '#fff', marginBottom: 10 }}>2. In lại tem của từng máy</h6>
+        <textarea value={codeText} onChange={(e) => setCodeText(e.target.value)} rows={2} placeholder='Nhập một hoặc nhiều mã tem, cách nhau bằng dấu cách, phẩy hoặc xuống dòng' style={{ ...inputStyle, width: '100%', marginBottom: 8 }} />
+        <button type='button' style={btn} disabled={busy || !codeText.trim()} onClick={loadCodes}>Tìm tem</button>
+        <div style={{ color: '#8a8fa3', fontSize: 12, marginTop: 8 }}>Mã tem lưu trong cột code của từng máy. Ảnh QR được vẽ lại từ mã này mỗi lần in nên luôn giống hệt tem cũ.</div>
+      </div>
+
+      <div style={cardStyle}>
+        <h6 style={{ color: '#fff', marginBottom: 10 }}>3. Sinh tem cho hàng có sẵn trong kho</h6>
         <form onSubmit={generate} style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'flex-end' }}>
           <div>
             <label style={labelStyle}>Sản phẩm</label>
@@ -209,22 +242,33 @@ const UnitLabelsScreen = ({ location }) => {
       {units.length > 0 && (
         <div style={cardStyle}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-            <h6 style={{ color: '#fff', margin: 0 }}>{units.length} tem sẵn sàng in</h6>
+            <h6 style={{ color: '#fff', margin: 0 }}>{selected.length}/{units.length} tem được chọn để in</h6>
             <div style={{ display: 'flex', gap: 8 }}>
-              {summary && reprinted && <button type='button' style={{ ...btn, background: '#ff6b6b', color: '#fff' }} disabled={busy} onClick={voidShown}>Hủy các tem này</button>}
-              <button type='button' style={btn} onClick={() => window.print()}><i className='fas fa-print me-2'></i>In tem</button>
+              {summary && reprinted && selected.length > 0 && <button type='button' style={{ ...btn, background: '#ff6b6b', color: '#fff' }} disabled={busy} onClick={voidShown}>Hủy các tem này</button>}
+              <button type='button' style={{ ...btn, background: 'transparent', color: '#33FFCC', border: '1px solid #33FFCC' }} onClick={() => setSelected(selected.length === units.length ? [] : units.map((u) => u.code))}>{selected.length === units.length ? 'Bỏ chọn hết' : 'Chọn hết'}</button>
+              <button type='button' style={btn} disabled={!selected.length} onClick={() => window.print()}><i className='fas fa-print me-2'></i>In tem</button>
             </div>
           </div>
-          <div style={{ color: '#b8bcc8', fontSize: 12 }}>Mã đầu: {units[0].code} · mã cuối: {units[units.length - 1].code}</div>
+          <div style={{ maxHeight: 260, overflowY: 'auto' }}>
+            {units.map((u) => (
+              <label key={u.code} style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#b8bcc8', fontSize: 13, margin: '2px 0' }}>
+                <input type='checkbox' checked={selected.includes(u.code)} onChange={() => toggle(u.code)} />
+                <span style={{ color: '#fff' }}>{u.code}</span>
+                {u.imei && <span style={{ fontFamily: 'monospace' }}>{u.imei}</span>}
+                <span>{u.productName}{u.color ? ` · ${u.color}` : ''}{u.status === 'sold' ? ' · đã bán' : u.status === 'void' ? ' · đã hủy' : ''}</span>
+              </label>
+            ))}
+          </div>
         </div>
       )}
 
       <div className='unit-print-area'>
-        {units.map((u) => (
+        {units.filter((u) => selected.includes(u.code)).map((u) => (
           <div className='unit-label' key={u.code}>
             <QRCodeSVG value={u.code} size={84} />
             <b>{u.code}</b>
             <span>{u.productName}{u.color ? ` · ${u.color}` : ''}</span>
+            {u.imei && <span style={{ display: 'block' }}>IMEI {u.imei}</span>}
           </div>
         ))}
       </div>

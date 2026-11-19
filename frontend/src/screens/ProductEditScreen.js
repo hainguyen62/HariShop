@@ -26,6 +26,7 @@ const ProductEditScreen = ({ match, history }) => {
   const [bannerUploading, setBannerUploading] = useState(false)
   const [brand, setBrand] = useState('')
   const [category, setCategory] = useState('')
+  const [categoryOptions, setCategoryOptions] = useState([])
   const [weight, setWeight] = useState(0)
   // MỚI: số tháng bảo hành riêng cho từng sản phẩm
   const [warrantyMonths, setWarrantyMonths] = useState(12)
@@ -84,6 +85,10 @@ const ProductEditScreen = ({ match, history }) => {
     error: errorUpdate,
     success: successUpdate,
   } = productUpdate
+
+  useEffect(() => {
+    axios.get('/api/products/categories').then(({ data }) => setCategoryOptions(data.map((c) => c.name))).catch(() => {})
+  }, [])
 
   useEffect(() => {
     if (successUpdate) {
@@ -256,10 +261,6 @@ const ProductEditScreen = ({ match, history }) => {
 
   const updateColorPrice = (index, newPrice) => {
     setColors(colors.map((c, i) => (i === index ? { ...c, price: Number(newPrice) } : c)))
-  }
-
-  const updateColorField = (index, field, value) => {
-    setColors(colors.map((c, i) => (i === index ? { ...c, [field]: value } : c)))
   }
 
   const updateColorStock = (index, newStock) => {
@@ -439,11 +440,15 @@ const ProductEditScreen = ({ match, history }) => {
               <Form.Label>Danh mục</Form.Label>
               <Form.Control
                 type='text'
-                placeholder='Enter category'
+                placeholder='VD: Điện thoại, Tai nghe, Sạc, Ốp lưng'
+                list='category-options'
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
                 style={inputStyle}
               />
+              <datalist id='category-options'>
+                {categoryOptions.map((c) => <option key={c} value={c} />)}
+              </datalist>
             </Form.Group>
 
             <Form.Group controlId='description'>
@@ -500,13 +505,12 @@ const ProductEditScreen = ({ match, history }) => {
                         border: '1px solid rgba(51,255,204,0.2)',
                       }}
                     >
-                      <input
-                        type='color'
-                        value={/^#[0-9a-f]{6}$/i.test(c.hexCode) ? c.hexCode : '#888888'}
-                        onChange={(e) => updateColorField(i, 'hexCode', e.target.value)}
-                        title='Bấm để chọn màu hiển thị'
-                        style={{ width: 28, height: 28, padding: 0, border: '2px solid rgba(255,255,255,0.4)', borderRadius: '50%', background: 'none', cursor: 'pointer', flexShrink: 0 }}
-                      />
+                      <div style={{
+                        width: 22, height: 22, borderRadius: '50%',
+                        background: c.hexCode,
+                        border: '2px solid rgba(255,255,255,0.4)',
+                        flexShrink: 0,
+                      }} />
                       {/* MỚI: Thumbnail ảnh riêng của màu + nút đổi ảnh */}
                       <div style={{ position: 'relative', flexShrink: 0 }}>
                         <label style={{ cursor: 'pointer', margin: 0 }} title='Bấm để đổi ảnh riêng cho màu này'>
@@ -539,12 +543,9 @@ const ProductEditScreen = ({ match, history }) => {
                           </div>
                         )}
                       </div>
-                      <Form.Control
-                        type='text'
-                        value={c.name}
-                        onChange={(e) => updateColorField(i, 'name', e.target.value)}
-                        style={{ ...inputStyle, flex: 1, minWidth: 90, padding: '3px 6px', fontSize: 14 }}
-                      />
+                      <span style={{ color: '#eef0f7', flex: 1, fontSize: 14 }}>
+                        {c.name}
+                      </span>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                       <span style={{ color: '#aaa', fontSize: 12 }}>Giá:</span>
                       <Form.Control

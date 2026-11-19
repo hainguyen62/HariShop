@@ -124,6 +124,11 @@ const TermsModal = ({ show, onHide }) => {
               Không áp dụng đổi trả cho sản phẩm hư hỏng do người dùng (rơi vỡ, ngấm
               nước, tự ý sửa chữa).
             </li>
+            <li style={{ marginBottom: '8px' }}>
+              Trường hợp đổi ý có thể bị trừ phí theo tình trạng máy. Cước vận chuyển do
+              HariShop chịu khi lỗi thuộc về nhà sản xuất hoặc giao sai, các trường hợp
+              còn lại do khách chịu. Chi tiết xem Chính sách bảo hành và đổi trả.
+            </li>
             <li>
               Hoàn tiền sẽ được xử lý trong vòng <strong style={{ color: '#fff' }}>3–7 ngày</strong> làm
               việc sau khi đổi trả được chấp thuận, thông qua hình thức thanh toán ban đầu.

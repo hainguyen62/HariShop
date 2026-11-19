@@ -134,18 +134,18 @@ const addImportRowsSheet = (workbook, rows, meta) => {
 
 const addProfitSheet = (workbook, profitData) => {
   const sheet = workbook.addWorksheet('Lợi nhuận', { views: [{ showGridLines: false }] })
-  sheet.columns = [{ width: 20 }, { width: 20 }, { width: 22 }, { width: 20 }, { width: 18 }]
-  sheet.mergeCells('A1:E1')
-  sheet.getCell('A1').value = 'LỢI NHUẬN = DOANH THU − CHI PHÍ NHẬP HÀNG'
+  sheet.columns = [{ width: 20 }, { width: 20 }, { width: 22 }, { width: 22 }, { width: 20 }, { width: 18 }]
+  sheet.mergeCells('A1:F1')
+  sheet.getCell('A1').value = 'LỢI NHUẬN = DOANH THU THUẦN − NHẬP HÀNG − VẬN CHUYỂN'
   sheet.getCell('A1').font = { bold: true, size: 14, color: { argb: BRAND.dark } }
   sheet.getCell('A1').alignment = { horizontal: 'center' }
-  sheet.mergeCells('A2:E2')
-  sheet.getCell('A2').value = 'Doanh thu tính trên đơn Giao thành công; chi phí nhập hàng tính theo ngày nhập trong kỳ.'
+  sheet.mergeCells('A2:F2')
+  sheet.getCell('A2').value = 'Doanh thu thuần = đơn Giao thành công trừ tiền đã hoàn cho khách (đổi trả); chi phí nhập hàng tính theo ngày nhập; vận chuyển là cước trả hãng (đơn giao xong, giao hỏng) cộng phí chuyển khoản COD, ước tính theo phí lúc đặt.'
   sheet.getCell('A2').font = { italic: true, size: 10, color: { argb: 'FF777777' } }
   sheet.getCell('A2').alignment = { horizontal: 'center' }
 
   const header = sheet.getRow(4)
-  header.values = ['Tháng', 'Doanh thu', 'Chi phí nhập hàng', 'Lợi nhuận', 'Biên lợi nhuận']
+  header.values = ['Tháng', 'Doanh thu thuần', 'Chi phí nhập hàng', 'Chi phí vận chuyển', 'Lợi nhuận', 'Biên lợi nhuận']
   styleHeaderRow(header)
 
   const { monthly } = profitData
@@ -153,12 +153,13 @@ const addProfitSheet = (workbook, profitData) => {
   monthly.forEach((m, idx) => {
     const row = sheet.getRow(r)
     row.getCell(1).value = m.label
-    row.getCell(2).value = m.revenue
+    row.getCell(2).value = m.netRevenue
     row.getCell(3).value = m.importCost
-    row.getCell(4).value = { formula: `B${r}-C${r}`, result: m.profit }
-    row.getCell(5).value = { formula: `IF(B${r}=0,"",D${r}/B${r})`, result: m.margin === null ? '' : m.margin / 100 }
-    ;[2, 3, 4].forEach((c) => { row.getCell(c).numFmt = MONEY_FMT })
-    row.getCell(5).numFmt = '0.0%'
+    row.getCell(4).value = m.shippingCost
+    row.getCell(5).value = { formula: `B${r}-C${r}-D${r}`, result: m.profit }
+    row.getCell(6).value = { formula: `IF(B${r}=0,"",E${r}/B${r})`, result: m.margin === null ? '' : m.margin / 100 }
+    ;[2, 3, 4, 5].forEach((c) => { row.getCell(c).numFmt = MONEY_FMT })
+    row.getCell(6).numFmt = '0.0%'
     applyRowBorderAndBanding(row, idx)
     r++
   })
@@ -172,12 +173,13 @@ const addProfitSheet = (workbook, profitData) => {
   const last = r - 1
   const total = sheet.getRow(r)
   total.getCell(1).value = 'TỔNG CỘNG'
-  total.getCell(2).value = { formula: `SUM(B${first}:B${last})`, result: profitData.revenue }
+  total.getCell(2).value = { formula: `SUM(B${first}:B${last})`, result: profitData.netRevenue }
   total.getCell(3).value = { formula: `SUM(C${first}:C${last})`, result: profitData.importCost }
-  total.getCell(4).value = { formula: `B${r}-C${r}`, result: profitData.profit }
-  total.getCell(5).value = { formula: `IF(B${r}=0,"",D${r}/B${r})`, result: profitData.margin === null ? '' : profitData.margin / 100 }
-  ;[2, 3, 4].forEach((c) => { total.getCell(c).numFmt = MONEY_FMT })
-  total.getCell(5).numFmt = '0.0%'
+  total.getCell(4).value = { formula: `SUM(D${first}:D${last})`, result: profitData.shippingCost }
+  total.getCell(5).value = { formula: `B${r}-C${r}-D${r}`, result: profitData.profit }
+  total.getCell(6).value = { formula: `IF(B${r}=0,"",E${r}/B${r})`, result: profitData.margin === null ? '' : profitData.margin / 100 }
+  ;[2, 3, 4, 5].forEach((c) => { total.getCell(c).numFmt = MONEY_FMT })
+  total.getCell(6).numFmt = '0.0%'
   total.font = { bold: true }
   total.eachCell((cell) => { cell.border = { top: { style: 'medium' }, bottom: { style: 'medium' } } })
   return sheet
@@ -240,7 +242,9 @@ export const buildExcelWorkbook = async (reportData, meta) => {
   for (let r = cardStartRow; r < cardStartRow + cardHeight; r++) dash.getRow(r).height = 22
 
   const profitCards = [
+    { icon: '↩', label: 'Đã hoàn cho khách', value: fmtMoney(kpis.totalRefunded), color: 'FFFFD166' },
     { icon: '🛒', label: 'Chi phí nhập hàng', value: fmtMoney(kpis.importCost), color: 'FF8A8FA3' },
+    { icon: '🚚', label: 'Chi phí vận chuyển', value: fmtMoney(kpis.shippingCost), color: 'FF8A8FA3' },
     { icon: '💵', label: 'Lợi nhuận', value: fmtMoney(kpis.profit), color: kpis.profit >= 0 ? BRAND.primary : 'FFFF6B6B' },
     { icon: '📊', label: 'Biên lợi nhuận', value: kpis.profitMargin === null ? '—' : `${kpis.profitMargin}%`, color: 'FFFFD166' },
   ]
@@ -458,7 +462,7 @@ export const buildPdfReport = async (reportData, meta, res) => {
     )
   }
   bullets.push(
-    `Chi phí nhập hàng trong kỳ là ${fmtMoney(kpis.importCost)}, lợi nhuận (doanh thu − nhập hàng) đạt ${fmtMoney(kpis.profit)}${kpis.profitMargin === null ? '' : ` (biên ${kpis.profitMargin}%)`}.`
+    `Chi phí nhập hàng trong kỳ là ${fmtMoney(kpis.importCost)}, đã hoàn ${fmtMoney(kpis.totalRefunded)} cho khách, chi phí vận chuyển ${fmtMoney(kpis.shippingCost)}, lợi nhuận (doanh thu thuần − nhập hàng − vận chuyển) đạt ${fmtMoney(kpis.profit)}${kpis.profitMargin === null ? '' : ` (biên ${kpis.profitMargin}%)`}.`
   )
   bullets.forEach((b) => {
     doc.circle(44, doc.y + 5, 2).fill(C.primary)
@@ -478,7 +482,9 @@ export const buildPdfReport = async (reportData, meta, res) => {
     { icon: '✗', label: 'Đơn hủy', value: String(kpis.cancelledCount), color: C.red },
     { icon: '▲', label: 'Tỷ lệ thành công', value: `${kpis.successRate}%`, color: '#ffd166' },
     { icon: '▼', label: 'Tỷ lệ hủy đơn', value: `${kpis.cancelRate}%`, color: C.red },
+    { icon: '<', label: 'Đã hoàn cho khách', value: fmtMoney(kpis.totalRefunded), color: '#ffd166' },
     { icon: '-', label: 'Chi phí nhập hàng', value: fmtMoney(kpis.importCost), color: '#8a8fa3' },
+    { icon: '>', label: 'Chi phí vận chuyển', value: fmtMoney(kpis.shippingCost), color: '#8a8fa3' },
     { icon: '+', label: 'Lợi nhuận', value: fmtMoney(kpis.profit), color: kpis.profit >= 0 ? '#0fa37f' : C.red },
   ]
   const cardW = (PAGE_W - 80 - 20) / 2
@@ -530,18 +536,19 @@ export const buildPdfReport = async (reportData, meta, res) => {
     const boxY = doc.y
     doc.roundedRect(40, boxY, PAGE_W - 80, 66, 8).fill('#f5f7fa')
     doc.fillColor('#333').font('VN').fontSize(11)
-      .text(`Doanh thu ${fmtMoney(kpis.totalRevenue)}  −  Chi phí nhập hàng ${fmtMoney(kpis.importCost)}`, 56, boxY + 14, { width: PAGE_W - 112 })
+      .text(`Doanh thu ${fmtMoney(kpis.totalRevenue)}  −  Hoàn tiền ${fmtMoney(kpis.totalRefunded)}  −  Nhập hàng ${fmtMoney(kpis.importCost)}  −  Vận chuyển ${fmtMoney(kpis.shippingCost)}`, 56, boxY + 14, { width: PAGE_W - 112 })
     doc.font('VN-Bold').fontSize(12).fillColor(kpis.profit >= 0 ? '#0fa37f' : C.red)
       .text(`=  Lợi nhuận ${fmtMoney(kpis.profit)}${kpis.profitMargin === null ? '' : `   (biên ${kpis.profitMargin}%)`}`, 56, boxY + 38, { width: PAGE_W - 112 })
     doc.y = boxY + 84
   }
 
   const profitCols = [
-    { label: 'Tháng', x: 40, w: 100, align: 'left' },
-    { label: 'Doanh thu', x: 140, w: 110, align: 'right' },
-    { label: 'Chi phí nhập', x: 255, w: 110, align: 'right' },
-    { label: 'Lợi nhuận', x: 370, w: 100, align: 'right' },
-    { label: 'Biên', x: 475, w: 80, align: 'right' },
+    { label: 'Tháng', x: 40, w: 80, align: 'left' },
+    { label: 'Doanh thu thuần', x: 120, w: 100, align: 'right' },
+    { label: 'Chi phí nhập', x: 225, w: 90, align: 'right' },
+    { label: 'Vận chuyển', x: 320, w: 80, align: 'right' },
+    { label: 'Lợi nhuận', x: 405, w: 90, align: 'right' },
+    { label: 'Biên', x: 500, w: 55, align: 'right' },
   ]
   {
     let ty = doc.y
@@ -553,9 +560,9 @@ export const buildPdfReport = async (reportData, meta, res) => {
     profitData.monthly.forEach((m, idx) => {
       if (ty > PAGE_H - 80) { doc.addPage(); ty = 50 }
       if (idx % 2 === 1) doc.rect(40, ty - 2, 515, 14).fill('#f5f7fa')
-      const vals = [m.label, fmtMoney(m.revenue), fmtMoney(m.importCost), fmtMoney(m.profit), m.margin === null ? '—' : `${m.margin}%`]
+      const vals = [m.label, fmtMoney(m.netRevenue), fmtMoney(m.importCost), fmtMoney(m.shippingCost), fmtMoney(m.profit), m.margin === null ? '—' : `${m.margin}%`]
       profitCols.forEach((c, i) => {
-        doc.fillColor(i === 3 && m.profit < 0 ? C.red : '#333').text(vals[i], c.x, ty, { width: c.w, align: c.align, lineBreak: false })
+        doc.fillColor(i === 4 && m.profit < 0 ? C.red : '#333').text(vals[i], c.x, ty, { width: c.w, align: c.align, lineBreak: false })
       })
       ty += 14
     })

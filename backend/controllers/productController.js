@@ -601,7 +601,58 @@ const getFilterOptions = asyncHandler(async (req, res) => {
   res.json({ brands: clean(brands), categories: clean(categories) })
 })
 
+// GET /api/products/brands: hãng đang có sản phẩm kèm số lượng, gộp khác biệt hoa thường
+const getBrands = asyncHandler(async (req, res) => {
+  const rows = await Product.find({ brand: { $nin: ['', null] } }).select('brand').lean()
+  const groups = new Map()
+  for (const { brand } of rows) {
+    const name = String(brand).trim()
+    if (!name || /^sample brand$/i.test(name)) continue
+    const key = name.toLowerCase()
+    const g = groups.get(key) || { count: 0, spellings: new Map() }
+    g.count += 1
+    g.spellings.set(name, (g.spellings.get(name) || 0) + 1)
+    groups.set(key, g)
+  }
+  const list = [...groups.values()].map((g) => ({
+    name: [...g.spellings.entries()].sort((a, b) => b[1] - a[1])[0][0],
+    count: g.count,
+  }))
+  list.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'vi'))
+  res.json(list)
+})
+
+// Danh mục luôn có sẵn dù chưa có sản phẩm
+const DEFAULT_CATEGORIES = ['Điện thoại', 'Phụ kiện', 'Khác']
+
+// GET /api/products/categories: danh mục kèm số lượng, luôn có các danh mục mặc định
+const getCategories = asyncHandler(async (req, res) => {
+  const rows = await Product.find({ category: { $nin: ['', null] } }).select('category').lean()
+  const groups = new Map()
+  for (const { category } of rows) {
+    const name = String(category).trim()
+    if (!name || /^sample category$/i.test(name)) continue
+    const g = groups.get(name.toLowerCase()) || { count: 0, spellings: new Map() }
+    g.count += 1
+    g.spellings.set(name, (g.spellings.get(name) || 0) + 1)
+    groups.set(name.toLowerCase(), g)
+  }
+  const list = [...groups.values()].map((g) => ({
+    name: [...g.spellings.entries()].sort((a, b) => b[1] - a[1])[0][0],
+    count: g.count,
+  }))
+  for (const name of DEFAULT_CATEGORIES) {
+    if (!groups.has(name.toLowerCase())) list.push({ name, count: 0 })
+  }
+  const rank = (n) => DEFAULT_CATEGORIES.findIndex((d) => d.toLowerCase() === n.toLowerCase())
+  const other = DEFAULT_CATEGORIES[DEFAULT_CATEGORIES.length - 1].toLowerCase()
+  list.sort((a, b) => (a.name.toLowerCase() === other) - (b.name.toLowerCase() === other) || b.count - a.count || (rank(a.name) - rank(b.name)) || a.name.localeCompare(b.name, 'vi'))
+  res.json(list)
+})
+
 export {
+  getCategories,
+  getBrands,
   getFilterOptions,
   getProducts,
   getProductById,

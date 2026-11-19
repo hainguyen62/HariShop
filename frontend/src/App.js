@@ -24,6 +24,9 @@ import ResetPasswordScreen from './screens/ResetPasswordScreen'
 import TrackingScreen from './screens/TrackingScreen'
 import WarrantyCheckScreen from './screens/WarrantyCheckScreen'
 import WarrantyPolicyScreen from './screens/WarrantyPolicyScreen'
+import ReturnRequestScreen from './screens/ReturnRequestScreen'
+import MyReturnsScreen from './screens/MyReturnsScreen'
+import AdminReturnsScreen from './screens/AdminReturnsScreen'
 import WarehouseSettingsScreen from './screens/WarehouseSettingsScreen'
 import ProfileScreen from './screens/ProfileScreen'
 import CheckoutScreen from './screens/CheckoutScreen'
@@ -110,7 +113,9 @@ const App = () => {
 
           {/* ===== ORDER ===== */}
           <PrivateRoute path='/checkout' component={CheckoutScreen} />
-          <PrivateRoute path='/order/:id' component={OrderScreen} />
+          <PrivateRoute path='/doi-tra/:id' component={ReturnRequestScreen} exact />
+          <PrivateRoute path='/my-returns' component={MyReturnsScreen} />
+          <PrivateRoute path='/order/:id' component={OrderScreen} exact />
           <PrivateRoute path='/tracking/:id' component={TrackingScreen} />
           <Route path='/bao-hanh' component={WarrantyCheckScreen} />
           <Route path='/chinh-sach-bao-hanh' component={WarrantyPolicyScreen} />
@@ -125,6 +130,7 @@ const App = () => {
           <AdminRoute path='/admin/product/new' component={ProductAddScreen} />
           <AdminRoute path='/admin/product/:id/edit' component={ProductEditScreen} />
           <AdminRoute path='/admin/orderlist' component={OrderListScreen} />
+          <AdminRoute path='/admin/returns' component={AdminReturnsScreen} />
 
           {/* ===== VOUCHER ADMIN ===== */}
           <AdminRoute path='/admin/voucherlist' component={VoucherListScreen} />

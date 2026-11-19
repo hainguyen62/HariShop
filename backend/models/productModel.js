@@ -112,7 +112,9 @@ productSchema.pre('save', function () {
     this.colors.forEach((c) => {
       if (!(Number(c.price) > 0)) c.price = basePrice
     })
-    const lowest = Math.min(...this.colors.map((c) => c.price))
+    // Giá hiển thị lấy từ màu còn hàng, hết sạch thì lấy từ tất cả màu
+    const inStock = this.colors.filter((c) => Number(c.countInStock) > 0)
+    const lowest = Math.min(...(inStock.length ? inStock : this.colors).map((c) => c.price))
     if (lowest > 0) this.price = lowest
   }
   // Tự động tính lại bản không dấu mỗi khi name/brand thay đổi

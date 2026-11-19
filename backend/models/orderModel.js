@@ -107,6 +107,8 @@ const orderSchema = mongoose.Schema(
     cancelReason: { type: String, default: '' },
     // Chống hoàn kho hai lần cho cùng một đơn
     stockRestored: { type: Boolean, default: false },
+    // Tổng tiền đã hoàn cho khách qua yêu cầu đổi trả, dùng tính doanh thu thuần
+    refundedAmount: { type: Number, default: 0 },
     // Chống hoàn voucher hai lần
     voucherReverted: { type: Boolean, default: false },
     cancelRequest: {

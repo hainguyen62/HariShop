@@ -371,6 +371,13 @@ const ProfileScreen = ({ history }) => {
               <h5 style={{ color: '#33FFCC', fontWeight: '700', margin: 0 }}>
                 <i className='fas fa-shopping-bag me-2'></i>Đơn hàng gần đây
               </h5>
+              <Link to='/my-returns' style={{
+                color: '#b8bcc8', textDecoration: 'none',
+                fontSize: '13px', border: '1px solid rgba(255,255,255,0.2)',
+                borderRadius: '8px', padding: '4px 14px', whiteSpace: 'nowrap',
+              }}>
+                <i className='fas fa-undo me-1'></i>Đổi trả và bảo hành
+              </Link>
               {orders.length > 0 && (
                 <Link to='/myorders' style={{
                   color: '#33FFCC', textDecoration: 'none',

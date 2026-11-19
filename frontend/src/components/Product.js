@@ -133,7 +133,7 @@ const Product = ({ product }) => {
         <Link to={`/product/${_id || ''}`} style={{ textDecoration: 'none', marginBottom: '8px' }}>
           <h5 style={{
             color: '#ffffff',
-            fontWeight: '700',
+            fontWeight: '400',
             fontSize: '1rem',
             margin: 0,
             lineHeight: '1.4',
@@ -151,8 +151,8 @@ const Product = ({ product }) => {
         {typeof price !== 'undefined' ? (
           flashSaleActive ? (
             <div style={{ marginBottom: '4px' }}>
-              <h4 style={{ color: '#ff6b6b', margin: 0, fontWeight: '800', fontSize: '1.25rem', lineHeight: 1.2 }}>
-                {hasColorPrices ? 'Từ ' : ''}{formatVnd(salePrice)}đ
+              <h4 style={{ color: '#ff6b6b', margin: 0, fontWeight: '600', fontSize: '1.05rem', lineHeight: 1.2 }}>
+                {formatVnd(salePrice)}đ
               </h4>
               <span style={{
                 color: '#6b7085', fontSize: '13px', textDecoration: 'line-through', display: 'block', marginTop: '2px',
@@ -164,10 +164,10 @@ const Product = ({ product }) => {
             <h4 style={{
               color: '#33FFCC',
               margin: '0 0 4px 0',
-              fontWeight: '800',
-              fontSize: '1.25rem',
+              fontWeight: '600',
+              fontSize: '1.05rem',
             }}>
-              {hasColorPrices ? 'Từ ' : ''}{formatVnd(price)}đ
+              {formatVnd(price)}đ
             </h4>
           )
         ) : null}

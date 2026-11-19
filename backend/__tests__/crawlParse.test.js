@@ -125,3 +125,27 @@ describe('guessHex', () => {
     expect(guessHex('Màu lạ')).toBe('#888888')
   })
 })
+
+describe('simplifyCamera loại độ phân giải ảnh', () => {
+  it('bỏ 4,048MP và 2,248MP, giữ số MP thật', () => {
+    expect(simplifyCamera('Chính 48 MP, ảnh 4,048 x 3,024; 2,248MP; 12 MP')).toBe('48MP + 12MP')
+    expect(simplifyCamera('12,5 MP + 8MP')).toBe('12,5MP + 8MP')
+  })
+})
+
+describe('describeFromSpecs bỏ chữ chip lặp', () => {
+  it('Chip A20 Pro không thành chip Chip A20 Pro', () => {
+    expect(describeFromSpecs('X', { chip: 'Chip A20 Pro' })).toBe('X trang bị chip A20 Pro.')
+  })
+})
+
+describe('guessBrand tách từng hãng', () => {
+  it('Infinix, itel, Sony, HONOR có hãng riêng', () => {
+    expect(guessBrand('Infinix Note 50')).toBe('Infinix')
+    expect(guessBrand('itel A80')).toBe('itel')
+    expect(guessBrand('Sony Xperia 5 IV')).toBe('Sony')
+    expect(guessBrand('HONOR 600 5G')).toBe('HONOR')
+    expect(guessBrand('TECNO Spark 50')).toBe('Tecno')
+    expect(guessBrand('POCO X8 Pro Max')).toBe('Xiaomi')
+  })
+})

@@ -2,6 +2,8 @@ import express from 'express'
 const router = express.Router()
 
 import {
+  getBrands,
+  getCategories,
   getProducts,
   getFilterOptions,
   getProductById,
@@ -24,6 +26,8 @@ import { cacheResponse } from '../middleware/cacheMiddleware.js'
 router.route('/').get(cacheResponse(30), getProducts).post(protect, admin, createProduct)
 router.get('/top', cacheResponse(60), getTopProducts)
 router.get('/filter-options', cacheResponse(60), getFilterOptions)
+router.get('/brands', cacheResponse(60), getBrands)
+router.get('/categories', cacheResponse(60), getCategories)
 router.get('/suggest', cacheResponse(30), getSearchSuggestions)
 router.post('/nl-search', naturalLanguageSearch)
 router.get('/personalized', protect, getPersonalizedProducts)

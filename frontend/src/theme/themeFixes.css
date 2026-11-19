@@ -117,3 +117,52 @@ h1, h2, h3, h4, h5, h6,
 .ms-1 { margin-left: 0.25rem !important; }
 .ms-2 { margin-left: 0.5rem !important; }
 .ms-3 { margin-left: 1rem !important; }
+
+/* Chống rớt dòng ở thanh điều hướng và các nhãn trạng thái */
+.navbar-professional .nav-link-pro,
+.navbar-professional .user-name,
+.navbar-professional .admin-panel {
+  white-space: nowrap;
+}
+
+.navbar-professional .cart-badge {
+  top: -2px;
+  right: -4px;
+}
+
+.search-wrapper {
+  flex: 0 1 400px;
+  min-width: 0;
+}
+
+@media (min-width: 992px) and (max-width: 1399px) {
+  .navbar-professional .nav-link-pro {
+    padding: 0.5rem 0.55rem !important;
+    font-size: 0.82rem;
+  }
+
+  .navbar-professional .search-wrapper {
+    flex-basis: 260px;
+  }
+
+  .navbar-professional .nav-links-container {
+    flex-wrap: nowrap;
+  }
+
+  .logo-gradient {
+    font-size: 1.4rem;
+  }
+}
+
+/* Nhãn dạng viên thuốc viết bằng style trực tiếp: giữ trên một dòng */
+span[style*="border-radius"][style*="padding"],
+[style*="inline-flex"][style*="border-radius"] {
+  white-space: nowrap;
+}
+
+/* Breadcrumb đọc được trên nền tối */
+.breadcrumb { background: transparent; }
+.breadcrumb-item a { color: #33FFCC; }
+.breadcrumb-item a:hover { color: #fff; }
+.breadcrumb-item + .breadcrumb-item::before { color: #8a8fa3; }
+.breadcrumb-item.active { color: #b8bcc8; }

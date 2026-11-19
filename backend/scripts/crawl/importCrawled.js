@@ -46,6 +46,12 @@ const run = async () => {
           return { name: c.name, price: c.price, countInStock: prev ? prev.countInStock : 0, image: prev ? prev.image : '', hexCode: prev && prev.hexCode !== '#888888' ? prev.hexCode : guessHex(c.name) }
         })
         old.price = it.price
+        if (it.brand) old.brand = it.brand
+        // Cập nhật camera đã làm sạch và viết lại mô tả nếu mô tả là bản tự sinh, mô tả viết tay được giữ nguyên
+        const auto = old.description.startsWith(`${old.name} trang bị`) || old.description.endsWith('hàng chính hãng.')
+        if (it.specs.camera) old.specs.camera = it.specs.camera
+        if (it.specs.cameraFront) old.specs.cameraFront = it.specs.cameraFront
+        if (auto) old.description = describeFromSpecs(old.name, { ...it.specs, ram: old.specs.ram || it.specs.ram, battery: old.specs.battery || it.specs.battery })
         await old.save()
         updated++
       }

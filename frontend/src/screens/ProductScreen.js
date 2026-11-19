@@ -15,7 +15,6 @@ import { PRODUCT_CREATE_REVIEW_RESET } from '../constants/productConstants'
 import { addToCart } from '../actions/cartActions'
 import { unitPriceOf } from '../utils/colorPricing'
 import { openLoginPrompt } from '../actions/loginPromptActions'
-import { savePendingAction, takePendingAction } from '../utils/pendingAction'
 import RelatedProducts from '../components/RelatedProducts'
 import ReviewSummary from '../components/ReviewSummary'
 import CountdownTimer from '../components/CountdownTimer'
@@ -64,17 +63,6 @@ const ProductScreen = ({ history, match }) => {
     }
   }, [dispatch, match, product?._id, successProductReview, product?.colors, color]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Sau khi đăng nhập quay lại, khôi phục màu và số lượng khách đã chọn trước đó
-  useEffect(() => {
-    if (!userInfo || !product?._id || product._id !== match.params.id) return
-    const pending = takePendingAction(match.params.id)
-    if (!pending) return
-    const chosen = product.colors?.find((c) => c.name === pending.color)
-    if (chosen && chosen.countInStock > 0) setColor(chosen.name)
-    const stock = chosen ? chosen.countInStock : product.countInStock
-    setQty(Math.max(1, Math.min(pending.qty, stock || 1)))
-  }, [userInfo, product, match.params.id])
-
   const addToCartHandler = async () => {
     const result = await dispatch(addToCart(match.params.id, qty, color))
     if (!result || !result.ok) {
@@ -92,7 +80,6 @@ const ProductScreen = ({ history, match }) => {
 
   const buyNowHandler = () => {
     if (!userInfo) {
-      savePendingAction({ type: 'buyNow', productId: match.params.id, qty, color })
       dispatch(openLoginPrompt(window.location.pathname))
       return
     }
@@ -194,7 +181,7 @@ const ProductScreen = ({ history, match }) => {
             {/* Thông tin sản phẩm */}
             <Col md={4}>
               <div style={cardStyle}>
-                <h2 style={{ color: '#ffffff', fontWeight: '700', fontSize: '1.4rem', marginBottom: '16px', lineHeight: '1.5' }}>
+                <h2 style={{ color: '#ffffff', fontWeight: '400', fontSize: '1.4rem', marginBottom: '16px', lineHeight: '1.5' }}>
                   {product.name}
                 </h2>
 
@@ -278,12 +265,14 @@ const ProductScreen = ({ history, match }) => {
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'center',
+                  flexWrap: 'wrap',
+                  gap: '8px',
                   background: 'rgba(255,255,255,0.04)',
                   borderRadius: '10px',
                   padding: '12px 14px',
                   marginBottom: '16px',
                 }}>
-                  <span style={{ color: '#b8bcc8', fontSize: '14px' }}>Trạng thái</span>
+                  <span style={{ color: '#b8bcc8', fontSize: '14px', whiteSpace: 'nowrap' }}>Trạng thái</span>
                   <span style={{
                     background: (() => {
                       const s = product.colors?.find(c => c.name === color)?.countInStock ?? product.countInStock
@@ -301,6 +290,8 @@ const ProductScreen = ({ history, match }) => {
                     borderRadius: '20px',
                     fontSize: '13px',
                     fontWeight: '600',
+                    whiteSpace: 'nowrap',
+                    flexShrink: 0,
                   }}>
                     {(() => {
                       const s = product.colors?.find(c => c.name === color)?.countInStock ?? product.countInStock
@@ -525,7 +516,7 @@ const ProductScreen = ({ history, match }) => {
                       <div style={{ flex: '0 0 40%', minWidth: '140px', color: '#b8bcc8', fontSize: '14px' }}>
                         {label}
                       </div>
-                      <div style={{ flex: '1 1 60%', color: '#eef0f7', fontSize: '14px', fontWeight: '600' }}>
+                      <div style={{ flex: '1 1 60%', color: '#eef0f7', fontSize: '14px', fontWeight: '400' }}>
                         {value}
                       </div>
                     </div>
@@ -564,7 +555,7 @@ const ProductScreen = ({ history, match }) => {
                       border: '1px solid rgba(255,255,255,0.08)',
                     }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                        <strong style={{ color: '#ffffff' }}>{review.name || 'Người dùng'}</strong>
+                        <strong style={{ color: '#ffffff', fontWeight: '400' }}>{review.name || 'Người dùng'}</strong>
                         <span style={{ color: '#b8bcc8', fontSize: '13px', display: 'flex', alignItems: 'center', gap: '10px' }}>
                           {review.createdAt?.substring(0, 10)}
                           {userInfo && userInfo.isAdmin && (

@@ -11,7 +11,13 @@ const stockUnitSchema = mongoose.Schema(
     lotCode:       { type: String, default: '' },
     importRecord:  { type: mongoose.Schema.Types.ObjectId, ref: 'StockImport' },
     // in_stock: còn trong kho, sold: đã bán, void: hủy hoặc hỏng, mã không đổi
-    status:        { type: String, enum: ['in_stock', 'sold', 'void'], default: 'in_stock' },
+    status:        { type: String, enum: ['in_stock', 'sold', 'void', 'returned'], default: 'in_stock' },
+    // IMEI hoặc serial của máy, dùng đối chiếu khi đổi trả và bảo hành
+    imei:          { type: String, default: '', index: true },
+    // demo: IMEI sinh cho dữ liệu mẫu, scan: quét khi nhập kho, manual: nhập tay khi kiểm tra
+    imeiSource:    { type: String, enum: ['', 'demo', 'scan', 'manual'], default: '' },
+    // Cách xử lý máy sau khi nhận lại từ khách
+    disposition:   { type: String, enum: ['', 'restock', 'openbox', 'refurbish', 'return_supplier', 'scrap'], default: '' },
     soldOrder:     { type: mongoose.Schema.Types.ObjectId, ref: 'Order' },
     soldAt:        { type: Date },
     note:          { type: String, default: '' },

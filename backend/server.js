@@ -17,6 +17,7 @@ dotenv.config({ path: path.join(__dirname, '../.env') })
 
 // Import sau khi dotenv đã load
 import connectDB from './config/db.js'
+import { startReturnSlaWatcher } from './services/returnSla.js'
 import productRoutes from './routes/productRoutes.js'
 import userRoutes from './routes/userRoutes.js'
 import orderRoutes from './routes/orderRoutes.js'
@@ -33,6 +34,7 @@ import forecastRoutes from './routes/forecastRoutes.js'
 import inventoryRoutes from './routes/inventoryRoutes.js'
 import unitRoutes from './routes/unitRoutes.js'
 import countSessionRoutes from './routes/countSessionRoutes.js'
+import returnRoutes from './routes/returnRoutes.js'
 import { runAgingScan } from './controllers/inventoryController.js'
 import notificationRoutes from './routes/notificationRoutes.js'
 import cartRoutes from './routes/cartRoutes.js'
@@ -228,6 +230,7 @@ app.use('/api/forecast', forecastRoutes)
 app.use('/api/inventory', inventoryRoutes)
 app.use('/api/units', unitRoutes)
 app.use('/api/count-sessions', countSessionRoutes)
+app.use('/api/returns', returnRoutes)
 app.use('/api/cart', cartRoutes)
 app.use('/api/notifications', notificationRoutes)
 app.use('/api/chat', chatRoutes)
@@ -329,6 +332,8 @@ async function start() {
       )
     }, AUTO_SYNC_INTERVAL_MS)
   }, 30 * 1000)
+
+  startReturnSlaWatcher(logger)
 
   // Quét tồn kho lâu: lần đầu sau 1 phút, sau đó mỗi 6 giờ
   setTimeout(() => {

@@ -37,7 +37,7 @@ const Footer = () => {
                 <li><a href="/profile" className="text-secondary text-decoration-none">Tài khoản</a></li>
                 <li><a href="/" className="text-secondary text-decoration-none">Đặt hàng</a></li>
                 <li><Link to="/bao-hanh" className="text-secondary text-decoration-none">Tra cứu bảo hành</Link></li>
-                <li><Link to="/chinh-sach-bao-hanh" className="text-secondary text-decoration-none">Chính sách bảo hành</Link></li>
+                <li><Link to="/chinh-sach-bao-hanh" className="text-secondary text-decoration-none">Chính sách bảo hành và đổi trả</Link></li>
                 <li><a href="/" className="text-secondary text-decoration-none">Liên hệ</a></li>
               </ul>
             </Col>

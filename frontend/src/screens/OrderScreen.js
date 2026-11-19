@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import axios from 'axios'
 import { Row, Col } from 'react-bootstrap'
 import { useDispatch, useSelector } from 'react-redux'
 import Message from '../components/Message'
@@ -189,7 +190,7 @@ const StatusBadge = ({ children, color = '#33FFCC' }) => (
     display: 'inline-flex', alignItems: 'center', gap: '6px',
     background: `${color}18`, border: `1px solid ${color}`,
     color, borderRadius: '20px', padding: '4px 14px',
-    fontSize: '13px', fontWeight: '600',
+    fontSize: '13px', fontWeight: '600', whiteSpace: 'nowrap',
   }}>
     {children}
   </span>
@@ -700,6 +701,7 @@ const OrderScreen = ({ match, history }) => {
   const userLogin = useSelector((state) => state.userLogin)
   const { userInfo } = userLogin
 
+  const [imeis, setImeis] = useState([])
   const [cancelReason, setCancelReason] = useState('')
   const [showCancelForm, setShowCancelForm] = useState(false)
   const [showConfirmDeleteOrder, setShowConfirmDeleteOrder] = useState(false)
@@ -783,6 +785,15 @@ const OrderScreen = ({ match, history }) => {
       dispatch(getOrderDetails(orderId))
     }
   }, [dispatch, successCodPayment, orderId])
+
+  // IMEI các máy đã giao, chỉ chủ đơn và admin xem được
+  const imeiDelivered = !!(order && order.isDelivered)
+  useEffect(() => {
+    if (!imeiDelivered || !userInfo) return
+    axios.get(`/api/returns/order-imeis/${orderId}`, { headers: { Authorization: `Bearer ${userInfo.token}` } })
+      .then(({ data }) => setImeis(data))
+      .catch(() => {})
+  }, [imeiDelivered, orderId, userInfo])
 
   const deliverHandler = () => {
     if (window.confirm('Xác nhận đã giao hàng?')) dispatch(deliverOrder(order))
@@ -1048,10 +1059,18 @@ const OrderScreen = ({ match, history }) => {
                   </Link>
                   {item.color && <div style={{ color: '#b8bcc8', fontSize: '12px', marginTop: '2px' }}>Màu: {item.color}</div>}
                   <div style={{ color: '#b8bcc8', fontSize: '13px', marginTop: '2px' }}>x{item.qty}</div>
+                  {imeis.filter((m) => m.itemIndex === index && m.imei).map((m) => (
+                    <div key={m.code} style={{ color: '#b8bcc8', fontSize: '12px', marginTop: '2px', fontFamily: 'monospace' }}>IMEI: {m.imei}</div>
+                  ))}
                 </div>
                 <div style={{ textAlign: 'right', flexShrink: 0 }}>
                   <div style={{ color: '#33FFCC', fontWeight: '700', fontSize: '15px' }}>{(item.qty * item.price).toLocaleString('vi-VN')}đ</div>
                   <div style={{ color: '#b8bcc8', fontSize: '12px' }}>{item.price.toLocaleString('vi-VN')}đ / cái</div>
+                  {order.isDelivered && !order.isCancelled && userInfo && !userInfo.isAdmin && (
+                    <Link to={`/doi-tra/${order._id}?item=${index}`} style={{ display: 'inline-block', marginTop: '8px', background: '#33FFCC', color: '#0f0f23', borderRadius: '8px', padding: '6px 12px', fontSize: '12px', fontWeight: '700', textDecoration: 'none', whiteSpace: 'nowrap' }}>
+                      <i className='fas fa-undo me-1'></i>Đổi trả hoặc bảo hành
+                    </Link>
+                  )}
                 </div>
               </div>
             ))}

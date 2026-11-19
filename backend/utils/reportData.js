@@ -1,5 +1,6 @@
 import Order from '../models/orderModel.js'
 import StockImport from '../models/stockImportModel.js'
+import ReturnRequest from '../models/returnRequestModel.js'
 import { getCurrentOrderStatus } from '../config/orderStatusConfig.js'
 
 // ══════════════════════════════════════════════════════════════════
@@ -108,6 +109,14 @@ export const computeProfit = (revenue, importCost) => {
   return { profit, margin }
 }
 
+// Doanh thu thuần = doanh thu đơn giao thành công trừ tiền đã hoàn cho khách qua đổi trả
+export const computeNetRevenue = (revenue, refunded) => (Number(revenue) || 0) - (Number(refunded) || 0)
+
+// Chi phí vận chuyển shop gánh: cước trả hãng (đơn giao xong và đơn giao hỏng) cộng phí chuyển khoản tiền thu hộ GHN
+export const COD_TRANSFER_FEE = Number(process.env.COD_TRANSFER_FEE ?? 5500)
+export const computeShippingCost = ({ deliveredFee = 0, codCount = 0, failedFee = 0 }) =>
+  (Number(deliveredFee) || 0) + (Number(failedFee) || 0) + (Number(codCount) || 0) * COD_TRANSFER_FEE
+
 const monthLabel = (key) => {
   const [y, m] = key.split('-')
   return `Tháng ${Number(m)}/${y}`
@@ -118,10 +127,22 @@ export const getProfitData = async ({ start, end }) => {
   const revenueMatch = { ...DELIVERED_MATCH, deliveredAt: { $gte: start, $lte: end } }
   const importMatch = { importedAt: { $gte: start, $lte: end } }
 
-  const [revenueByMonth, importByMonth] = await Promise.all([
+  const refundMatch = { status: 'completed', 'refund.amount': { $gt: 0 }, completedAt: { $gte: start, $lte: end } }
+
+  const failedMatch = { status: { $in: ['returned', 'delivery_failed'] }, updatedAt: { $gte: start, $lte: end } }
+  const codExpr = { $cond: [{ $or: [{ $eq: ['$paymentMethod', 'cod'] }, { $eq: ['$partialCod', true] }] }, 1, 0] }
+
+  const [revenueByMonth, importByMonth, refundByMonth, failedByMonth] = await Promise.all([
     Order.aggregate([
       { $match: revenueMatch },
-      { $group: { _id: { $dateToString: { format: '%Y-%m', date: '$deliveredAt', timezone: tz } }, revenue: { $sum: '$totalPrice' } } },
+      {
+        $group: {
+          _id: { $dateToString: { format: '%Y-%m', date: '$deliveredAt', timezone: tz } },
+          revenue: { $sum: '$totalPrice' },
+          deliveredFee: { $sum: '$deliveryFee' },
+          codCount: { $sum: codExpr },
+        },
+      },
     ]),
     StockImport.aggregate([
       { $match: importMatch },
@@ -134,12 +155,33 @@ export const getProfitData = async ({ start, end }) => {
         },
       },
     ]),
+    ReturnRequest.aggregate([
+      { $match: refundMatch },
+      { $group: { _id: { $dateToString: { format: '%Y-%m', date: '$completedAt', timezone: tz } }, refunded: { $sum: '$refund.amount' } } },
+    ]),
+    Order.aggregate([
+      { $match: failedMatch },
+      { $group: { _id: { $dateToString: { format: '%Y-%m', date: '$updatedAt', timezone: tz } }, failedFee: { $sum: '$deliveryFee' } } },
+    ]),
   ])
 
+  const emptyRow = (key) => ({ key, revenue: 0, refunded: 0, shippingCost: 0, importCost: 0, importQty: 0, importCount: 0 })
+  const shipParts = new Map()
+  const shipPart = (key) => shipParts.get(key) || shipParts.set(key, { deliveredFee: 0, codCount: 0, failedFee: 0 }).get(key)
+  revenueByMonth.forEach((r) => { Object.assign(shipPart(r._id), { deliveredFee: r.deliveredFee, codCount: r.codCount }) })
+  failedByMonth.forEach((r) => { shipPart(r._id).failedFee = r.failedFee })
   const byKey = new Map()
-  revenueByMonth.forEach((r) => byKey.set(r._id, { key: r._id, revenue: r.revenue, importCost: 0, importQty: 0, importCount: 0 }))
+  revenueByMonth.forEach((r) => byKey.set(r._id, { ...emptyRow(r._id), revenue: r.revenue }))
+  failedByMonth.forEach((r) => {
+    if (!byKey.has(r._id)) byKey.set(r._id, emptyRow(r._id))
+  })
+  refundByMonth.forEach((r) => {
+    const row = byKey.get(r._id) || emptyRow(r._id)
+    row.refunded = r.refunded
+    byKey.set(r._id, row)
+  })
   importByMonth.forEach((r) => {
-    const row = byKey.get(r._id) || { key: r._id, revenue: 0, importCost: 0, importQty: 0, importCount: 0 }
+    const row = byKey.get(r._id) || emptyRow(r._id)
     row.importCost = r.cost
     row.importQty = r.qty
     row.importCount = r.count
@@ -148,14 +190,21 @@ export const getProfitData = async ({ start, end }) => {
 
   const monthly = [...byKey.values()]
     .sort((a, b) => a.key.localeCompare(b.key))
-    .map((row) => ({ ...row, label: monthLabel(row.key), ...computeProfit(row.revenue, row.importCost) }))
+    .map((row) => {
+      const netRevenue = computeNetRevenue(row.revenue, row.refunded)
+      const shippingCost = computeShippingCost(shipPart(row.key))
+      return { ...row, netRevenue, shippingCost, label: monthLabel(row.key), ...computeProfit(netRevenue, row.importCost + shippingCost) }
+    })
 
   const revenue = monthly.reduce((s, r) => s + r.revenue, 0)
+  const refunded = monthly.reduce((s, r) => s + r.refunded, 0)
+  const netRevenue = computeNetRevenue(revenue, refunded)
   const importCost = monthly.reduce((s, r) => s + r.importCost, 0)
+  const shippingCost = monthly.reduce((s, r) => s + r.shippingCost, 0)
   const importQty = monthly.reduce((s, r) => s + r.importQty, 0)
   const importCount = monthly.reduce((s, r) => s + r.importCount, 0)
 
-  return { revenue, importCost, importQty, importCount, ...computeProfit(revenue, importCost), monthly }
+  return { revenue, refunded, netRevenue, importCost, shippingCost, importQty, importCount, ...computeProfit(netRevenue, importCost + shippingCost), monthly }
 }
 
 export const getImportRows = async ({ start, end }) =>
@@ -268,9 +317,12 @@ export const getReportData = async ({ start, end, prevStart, prevEnd }) => {
       cancelledCount: cancelledOrders.length,
       successRate,
       cancelRate,
+      totalRefunded: profitData.refunded,
+      netRevenue: profitData.netRevenue,
       importCost: profitData.importCost,
-      profit: totalRevenue - profitData.importCost,
-      profitMargin: computeProfit(totalRevenue, profitData.importCost).margin,
+      shippingCost: profitData.shippingCost,
+      profit: profitData.profit,
+      profitMargin: profitData.margin,
     },
     profitData,
     importRows,

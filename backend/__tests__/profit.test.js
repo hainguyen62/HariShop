@@ -1,4 +1,4 @@
-import { computeProfit } from '../utils/reportData.js'
+import { computeProfit, computeNetRevenue, computeShippingCost, COD_TRANSFER_FEE } from '../utils/reportData.js'
 
 describe('computeProfit', () => {
   it('lợi nhuận = doanh thu - chi phí nhập, biên tính theo doanh thu', () => {
@@ -15,5 +15,28 @@ describe('computeProfit', () => {
   })
   it('làm tròn biên 1 chữ số thập phân', () => {
     expect(computeProfit(3, 1).margin).toBe(66.7)
+  })
+})
+
+describe('computeNetRevenue', () => {
+  it('doanh thu thuần = doanh thu trừ tiền hoàn', () => {
+    expect(computeNetRevenue(100000000, 20000000)).toBe(80000000)
+  })
+  it('lợi nhuận tính trên doanh thu thuần', () => {
+    const net = computeNetRevenue(100000000, 20000000)
+    expect(computeProfit(net, 60000000)).toEqual({ profit: 20000000, margin: 25 })
+  })
+  it('chịu được giá trị rỗng', () => {
+    expect(computeNetRevenue(undefined, undefined)).toBe(0)
+    expect(computeNetRevenue(5000000, undefined)).toBe(5000000)
+  })
+})
+
+describe('computeShippingCost', () => {
+  it('cộng cước đơn giao xong, đơn giao hỏng và phí chuyển khoản COD', () => {
+    expect(computeShippingCost({ deliveredFee: 100000, codCount: 3, failedFee: 30000 })).toBe(130000 + 3 * COD_TRANSFER_FEE)
+  })
+  it('thiếu dữ liệu thì bằng 0', () => {
+    expect(computeShippingCost({})).toBe(0)
   })
 })
