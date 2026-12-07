@@ -23,3 +23,9 @@ export { updateInventorySettings } from './inventoryActions'
 
 export const fetchForecastAdvice = (token, params) =>
   wrap(axios.post('/api/forecast/advice', params, authConfig(token)))
+
+export const createInboundOrder = (token, body) =>
+  wrap(axios.post('/api/forecast/inbound', body, authConfig(token)))
+
+export const cancelInboundOrder = (token, id) =>
+  wrap(axios.put(`/api/forecast/inbound/${id}/cancel`, {}, authConfig(token)))

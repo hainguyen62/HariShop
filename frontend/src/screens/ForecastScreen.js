@@ -7,18 +7,20 @@ import Message from '../components/Message'
 import Loader from '../components/Loader'
 import Paginate from '../components/Paginate'
 import ListFilterBar from '../components/ListFilterBar'
-import { fetchForecastOverview, fetchProductForecast, fetchForecastAdvice, updateInventorySettings } from '../actions/forecastActions'
+import { fetchForecastOverview, fetchProductForecast, fetchForecastAdvice, updateInventorySettings, createInboundOrder, cancelInboundOrder } from '../actions/forecastActions'
 
 const cardStyle = { background: '#1a1a2e', border: '1px solid rgba(51,255,204,0.15)', borderRadius: 16, padding: 20, marginBottom: 24 }
 const inputStyle = { width: 90, background: '#0f0f23', color: '#eef0f7', border: '1px solid rgba(51,255,204,0.35)', borderRadius: 8, padding: '7px 10px', fontSize: 13 }
 const th = { padding: '10px 8px', textAlign: 'left', whiteSpace: 'nowrap', userSelect: 'none' }
 const td = { padding: '10px 8px' }
+const badge = (color) => ({ border: `1px solid ${color}`, color, borderRadius: 10, padding: '0 7px', fontSize: 11, whiteSpace: 'nowrap' })
 const PAGE_SIZE = 10
 const money = (n) => `${(Number(n) || 0).toLocaleString('vi-VN')}đ`
 
 const STATUS = {
   out: { label: 'Hết hàng', color: '#ff6b6b' },
   reorder: { label: 'Cần nhập', color: '#ffd166' },
+  on_order: { label: 'Hàng đang về', color: '#b794f6' },
   ok: { label: 'Ổn định', color: '#4cdb80' },
   overstock: { label: 'Tồn nhiều', color: '#5eb3f6' },
   no_demand: { label: 'Chưa có nhu cầu', color: '#8a8fa3' },
@@ -48,6 +50,7 @@ const FILTER_FIELDS = [
 const COLUMNS = [
   { label: 'Sản phẩm', key: 'name' },
   { label: 'Tồn', key: 'stock' },
+  { label: 'Đang về', key: 'onOrder' },
   { label: 'Dự báo/tuần', key: 'weeklyForecast' },
   { label: 'Đủ bán (ngày)', key: 'daysOfCover' },
   { label: 'Điểm đặt hàng', key: 'reorderPoint' },
@@ -85,7 +88,10 @@ const ForecastScreen = () => {
   const { userInfo } = useSelector((state) => state.userLogin)
   const token = userInfo?.token
 
-  const [params, setParams] = useState({ leadDays: '', coverDays: '' })
+  const [params, setParams] = useState({ leadDays: '', coverDays: '', boostPct: '0' })
+  const [demo, setDemo] = useState(false)
+  const [inboundForm, setInboundForm] = useState({ color: '', quantity: '', expectedAt: '', supplier: '' })
+  const [inboundBusy, setInboundBusy] = useState(false)
   const [data, setData] = useState({ rows: [], params: null })
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -99,13 +105,15 @@ const ForecastScreen = () => {
   const [detail, setDetail] = useState(null)
   const [detailLoading, setDetailLoading] = useState(false)
 
+  const queryOf = (p = params, useDemo = demo) => ({ leadDays: p.leadDays, coverDays: p.coverDays, boostPct: p.boostPct, demo: useDemo ? 1 : '' })
+
   const load = useCallback(async (p) => {
     setLoading(true)
     setError('')
     try {
       const res = await fetchForecastOverview(token, p)
       setData(res)
-      setParams({ leadDays: String(res.params.leadDays), coverDays: String(res.params.coverDays) })
+      setParams({ leadDays: String(res.params.leadDays), coverDays: String(res.params.coverDays), boostPct: String(res.params.boostPct) })
     } catch (e) {
       setError(e.message)
     } finally {
@@ -153,7 +161,14 @@ const ForecastScreen = () => {
   const recalc = (e) => {
     e.preventDefault()
     setAdvice(null)
-    load({ leadDays: params.leadDays, coverDays: params.coverDays })
+    load(queryOf())
+  }
+
+  const toggleDemo = (checked) => {
+    setDemo(checked)
+    setAdvice(null)
+    setDetail(null)
+    load(queryOf(params, checked))
   }
 
   const saveDefaults = async () => {
@@ -169,7 +184,7 @@ const ForecastScreen = () => {
     setAdviceLoading(true)
     setAdvice(null)
     try {
-      setAdvice(await fetchForecastAdvice(token, { leadDays: params.leadDays, coverDays: params.coverDays }))
+      setAdvice(await fetchForecastAdvice(token, queryOf()))
     } catch (e) {
       setError(e.message)
     } finally {
@@ -181,12 +196,50 @@ const ForecastScreen = () => {
     setDetail({ name: row.name })
     setDetailLoading(true)
     try {
-      setDetail(await fetchProductForecast(token, row.productId, { leadDays: params.leadDays, coverDays: params.coverDays }))
+      setDetail(await fetchProductForecast(token, row.productId, queryOf()))
     } catch (e) {
       setError(e.message)
       setDetail(null)
     } finally {
       setDetailLoading(false)
+    }
+  }
+
+  const refreshDetail = async (productId) => {
+    setDetail(await fetchProductForecast(token, productId, queryOf()))
+    load(queryOf())
+  }
+
+  const submitInbound = async (e) => {
+    e.preventDefault()
+    setInboundBusy(true)
+    setError('')
+    try {
+      await createInboundOrder(token, {
+        productId: detail.productId,
+        color: inboundForm.color || (detail.variants.length === 1 ? detail.variants[0].color : ''),
+        quantity: Number(inboundForm.quantity),
+        expectedAt: inboundForm.expectedAt || undefined,
+        supplier: inboundForm.supplier,
+      })
+      setInboundForm({ color: '', quantity: '', expectedAt: '', supplier: '' })
+      await refreshDetail(detail.productId)
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setInboundBusy(false)
+    }
+  }
+
+  const removeInbound = async (id) => {
+    setInboundBusy(true)
+    try {
+      await cancelInboundOrder(token, id)
+      await refreshDetail(detail.productId)
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setInboundBusy(false)
     }
   }
 
@@ -197,9 +250,10 @@ const ForecastScreen = () => {
         <i className='fas fa-chart-line me-2' style={{ color: '#33FFCC' }}></i>Dự báo và gợi ý nhập hàng
       </h2>
       <p style={{ color: '#b8bcc8', fontSize: 13, marginBottom: 20 }}>
-        Dự báo từ lịch sử đơn hàng của shop bằng trung bình trượt, làm mịn mũ và Holt, mỗi sản phẩm tự chọn phương pháp có sai số backtest nhỏ nhất.
-        Đơn bị huỷ hoặc hoàn không được tính.
+        Dự báo từ lịch sử đơn hàng của shop, mỗi sản phẩm tự chọn phương pháp có sai số backtest nhỏ nhất (trung bình trượt, làm mịn mũ, Holt, hoặc Croston-SBA khi nhu cầu thưa).
+        Đơn bị huỷ hoặc hoàn không được tính. Tuần bị hết hàng được bù lại, hàng đã đặt chưa về được trừ khỏi số cần nhập, và gợi ý được chia theo từng màu.
       </p>
+      {data.demo && <Message variant='warning'>Đang xem bằng dữ liệu mẫu trong bộ nhớ, không phải số liệu thật của shop và không ghi vào cơ sở dữ liệu.</Message>}
 
       {error && <Message variant='danger'>{error}</Message>}
 
@@ -213,6 +267,13 @@ const ForecastScreen = () => {
             <label style={{ color: '#b8bcc8', fontSize: 12, display: 'block', marginBottom: 3 }}>Muốn đủ hàng thêm (ngày)</label>
             <input type='number' min='1' max='180' value={params.coverDays} onChange={(e) => setParams({ ...params, coverDays: e.target.value })} style={inputStyle} />
           </div>
+          <div>
+            <label style={{ color: '#b8bcc8', fontSize: 12, display: 'block', marginBottom: 3 }} title='Cộng thêm hoặc trừ bớt nhu cầu dự báo cho dịp đặc biệt, ví dụ +30 cho Tết'>Điều chỉnh nhu cầu (%)</label>
+            <input type='number' min='-50' max='300' value={params.boostPct} onChange={(e) => setParams({ ...params, boostPct: e.target.value })} style={inputStyle} />
+          </div>
+          <label style={{ color: '#b8bcc8', fontSize: 13, display: 'flex', alignItems: 'center', gap: 6, margin: '0 4px 8px' }}>
+            <input type='checkbox' checked={demo} onChange={(e) => toggleDemo(e.target.checked)} />Dùng dữ liệu mẫu
+          </label>
           <button type='submit' style={{ background: '#33FFCC', border: 'none', borderRadius: 8, padding: '8px 18px', color: '#0f0f23', fontWeight: 700 }}>Tính lại</button>
           <button type='button' onClick={saveDefaults}
             style={{ background: 'transparent', border: '1px solid rgba(51,255,204,0.4)', borderRadius: 8, padding: '8px 18px', color: '#33FFCC', fontWeight: 700 }}>
@@ -230,6 +291,12 @@ const ForecastScreen = () => {
             ))}
           </div>
         </form>
+        {data.summary && (
+          <div style={{ marginTop: 14, color: '#b8bcc8', fontSize: 13 }}>
+            Tổng gợi ý nhập: <b style={{ color: '#ffd166' }}>{data.summary.totalSuggestedQty}</b> máy, vốn ước tính <b style={{ color: '#ffd166' }}>{money(data.summary.totalSuggestedCost)}</b>
+            {data.summary.totalOnOrder > 0 && <>, đang về {data.summary.totalOnOrder} máy</>}
+          </div>
+        )}
         {advice && (
           <div style={{ marginTop: 16, padding: 14, background: '#0f0f23', borderRadius: 10, color: '#e0e0e0', fontSize: 14, whiteSpace: 'pre-line' }}>
             {advice.text}
@@ -268,15 +335,23 @@ const ForecastScreen = () => {
               </thead>
               <tbody>
                 {pageRows.length === 0 && (
-                  <tr><td colSpan={9} style={{ ...td, textAlign: 'center', color: '#8a8fa3' }}>Không có sản phẩm phù hợp</td></tr>
+                  <tr><td colSpan={10} style={{ ...td, textAlign: 'center', color: '#8a8fa3' }}>Không có sản phẩm phù hợp</td></tr>
                 )}
                 {pageRows.map((r) => {
                   const st = STATUS[r.status]
                   const tr = TREND[r.costTrend.direction]
                   return (
                     <tr key={r.productId} style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-                      <td style={td}>{r.name}</td>
+                      <td style={td}>
+                        {r.name}
+                        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 3 }}>
+                          {r.pattern?.intermittent && <span style={badge('#5eb3f6')} title='Bán thưa, dùng phương pháp Croston-SBA'>nhu cầu thưa</span>}
+                          {r.correctedWeeks > 0 && <span style={badge('#ffd166')} title='Số bán những tuần hết hàng đã được bù lại'>bù {r.correctedWeeks} tuần hết hàng</span>}
+                          {r.variantAlert && <span style={badge('#ff9f6b')} title='Tổng tồn còn nhưng có màu sắp hết'>lệch màu</span>}
+                        </div>
+                      </td>
                       <td style={td}>{r.stock}</td>
+                      <td style={{ ...td, color: r.onOrder > 0 ? '#b794f6' : '#8a8fa3' }}>{r.onOrder || '—'}</td>
                       <td style={td} title={`${r.methodLabel}, độ tin cậy ${r.confidence}`}>{r.weeklyForecast}</td>
                       <td style={td}>{r.daysOfCover === null ? '—' : r.daysOfCover}</td>
                       <td style={td}>{r.reorderPoint}</td>
@@ -308,8 +383,62 @@ const ForecastScreen = () => {
           {detailLoading || !detail?.history ? <Loader /> : (
             <>
               <h6 style={{ color: '#33FFCC' }}>Số máy bán mỗi tuần ({detail.history.length} tuần gần nhất) và dự báo 4 tuần tới</h6>
-              <LineChart values={detail.history.map((h) => h.qty)} forecast={detail.forecast} />
-              <div style={{ fontSize: 12, color: '#8a8fa3', marginBottom: 14 }}>Nét liền là số bán thực tế, nét đứt là dự báo.</div>
+              <LineChart values={detail.history.map((h) => h.adjustedQty)} forecast={detail.forecast} />
+              <div style={{ fontSize: 12, color: '#8a8fa3', marginBottom: 14 }}>
+                Nét liền là số bán dùng để dự báo, nét đứt là dự báo.
+                {detail.correctedWeeks > 0 && ` Đã bù ${detail.correctedWeeks} trong ${detail.stockoutWeeks} tuần hết hàng, số bán thô các tuần đó là ${detail.history.filter((h) => h.stockout).map((h) => h.qty).join(', ')}.`}
+                {detail.pattern?.intermittent && ` Nhu cầu thưa (trung bình ${detail.pattern.adi} tuần mới có một lần bán).`}
+                {detail.rmse !== null && ` Sai số dự báo (RMSE) ${detail.rmse} máy/tuần, dùng để tính tồn an toàn ${detail.safetyStock} máy.`}
+              </div>
+
+              {detail.variants.length > 0 && (
+                <>
+                  <h6 style={{ color: '#33FFCC' }}>Gợi ý nhập theo màu</h6>
+                  <table style={{ width: '100%', fontSize: 13, marginBottom: 16 }}>
+                    <thead>
+                      <tr style={{ color: '#8a8fa3' }}><th>Màu</th><th>Tỷ trọng bán</th><th>Tồn</th><th>Đang về</th><th>Điểm đặt hàng</th><th>Nên nhập</th><th>Trạng thái</th></tr>
+                    </thead>
+                    <tbody>
+                      {detail.variants.map((v) => (
+                        <tr key={v.color} style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+                          <td style={{ padding: '5px 0' }}>{v.color}</td>
+                          <td>{v.share}%</td>
+                          <td>{v.stock}</td>
+                          <td>{v.onOrder || '—'}</td>
+                          <td>{v.reorderPoint}</td>
+                          <td style={{ fontWeight: 700, color: v.suggestedQty > 0 ? '#ffd166' : '#8a8fa3' }}>{v.suggestedQty}</td>
+                          <td style={{ color: STATUS[v.status].color }}>{STATUS[v.status].label}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </>
+              )}
+
+              <h6 style={{ color: '#33FFCC' }}>Hàng đã đặt chưa về</h6>
+              {detail.inbound.length === 0 && <div style={{ color: '#8a8fa3', fontSize: 13, marginBottom: 8 }}>Chưa có đơn đặt hàng nào đang mở.</div>}
+              {detail.inbound.map((o) => (
+                <div key={o._id} style={{ fontSize: 13, display: 'flex', gap: 10, alignItems: 'center', marginBottom: 4 }}>
+                  <span>{o.color || 'Mọi màu'}: còn {o.remaining}/{o.quantity} máy{o.expectedAt ? `, dự kiến ${new Date(o.expectedAt).toLocaleDateString('vi-VN')}` : ''}{o.supplier ? `, ${o.supplier}` : ''}</span>
+                  {!detail.demo && <button type='button' disabled={inboundBusy} onClick={() => removeInbound(o._id)} style={{ background: 'none', border: 'none', color: '#ff6b6b', padding: 0 }}>Huỷ</button>}
+                </div>
+              ))}
+              {detail.demo ? (
+                <div style={{ color: '#8a8fa3', fontSize: 12, marginBottom: 16 }}>Đang xem dữ liệu mẫu nên không ghi nhận đơn đặt hàng.</div>
+              ) : (
+                <form onSubmit={submitInbound} style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'flex-end', margin: '8px 0 16px' }}>
+                  {detail.variants.length > 1 && (
+                    <select value={inboundForm.color} onChange={(e) => setInboundForm({ ...inboundForm, color: e.target.value })} style={{ ...inputStyle, width: 130 }} required>
+                      <option value=''>Chọn màu</option>
+                      {detail.variants.map((v) => <option key={v.color} value={v.color}>{v.color}</option>)}
+                    </select>
+                  )}
+                  <input type='number' min='1' placeholder='Số lượng' value={inboundForm.quantity} onChange={(e) => setInboundForm({ ...inboundForm, quantity: e.target.value })} style={{ ...inputStyle, width: 100 }} required />
+                  <input type='date' title='Ngày dự kiến hàng về' value={inboundForm.expectedAt} onChange={(e) => setInboundForm({ ...inboundForm, expectedAt: e.target.value })} style={{ ...inputStyle, width: 150 }} />
+                  <input type='text' placeholder='Nhà cung cấp' value={inboundForm.supplier} onChange={(e) => setInboundForm({ ...inboundForm, supplier: e.target.value })} style={{ ...inputStyle, width: 150 }} />
+                  <button type='submit' disabled={inboundBusy} style={{ background: '#b794f6', border: 'none', borderRadius: 8, padding: '7px 14px', color: '#0f0f23', fontWeight: 700 }}>Ghi nhận đã đặt</button>
+                </form>
+              )}
 
               <h6 style={{ color: '#33FFCC' }}>So sánh phương pháp (sai số trung bình tuyệt đối, càng nhỏ càng tốt)</h6>
               <table style={{ width: '100%', fontSize: 13, marginBottom: 16 }}>

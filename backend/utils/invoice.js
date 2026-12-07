@@ -21,7 +21,7 @@ export const canIssueInvoice = (order) => {
 export const orderLabelOf = (order) =>
   order.orderCode || `#${String(order._id).slice(-6).toUpperCase()}`
 
-export const invoiceNumberOf = (order) => `HD${String(order._id).slice(-6).toUpperCase()}`
+export const invoiceNumberOf = (order) => `PB${String(order._id).slice(-6).toUpperCase()}`
 
 export const formatMoney = (n) => `${(Number(n) || 0).toLocaleString('vi-VN')}đ`
 
@@ -57,7 +57,7 @@ export const buildInvoicePdfBuffer = (order) =>
     doc.rect(0, 0, W, 90).fill(C.dark)
     doc.fillColor('#22e3b6').font('VN-Bold').fontSize(22).text('HARI SHOP', 40, 28)
     doc.fillColor('#ffffff').font('VN').fontSize(10).text('Cửa hàng điện thoại chính hãng', 40, 56)
-    doc.fillColor('#ffffff').font('VN-Bold').fontSize(18).text('HÓA ĐƠN BÁN HÀNG', 0, 30, { width: W - 40, align: 'right' })
+    doc.fillColor('#ffffff').font('VN-Bold').fontSize(18).text('PHIẾU BÁN HÀNG', 0, 30, { width: W - 40, align: 'right' })
     doc.font('VN').fontSize(10).fillColor('#cfd3e0')
       .text(`Số: ${invoiceNumberOf(order)}`, 0, 56, { width: W - 40, align: 'right' })
 
@@ -68,7 +68,7 @@ export const buildInvoicePdfBuffer = (order) =>
     doc.text(`Mã đơn hàng: ${orderLabelOf(order)}`, 40, y)
     doc.text(`Ngày đặt: ${new Date(order.createdAt).toLocaleString('vi-VN')}`, 300, y)
     y += 15
-    doc.text(`Ngày xuất hoá đơn: ${new Date().toLocaleString('vi-VN')}`, 40, y)
+    doc.text(`Ngày lập phiếu: ${new Date().toLocaleString('vi-VN')}`, 40, y)
     doc.text(`Thanh toán: ${paymentLabel(order)}`, 300, y, { width: W - 340 })
     y += 30
 
@@ -133,7 +133,7 @@ export const buildInvoicePdfBuffer = (order) =>
     sumRow('TỔNG THANH TOÁN', formatMoney(order.totalPrice), { bold: true, big: true, color: C.primary })
 
     doc.font('VN').fontSize(9).fillColor(C.gray)
-      .text('Cảm ơn quý khách đã mua hàng tại HariShop. Hoá đơn này được tạo tự động từ hệ thống.', 40, doc.page.height - 70, { width: W - 80, align: 'center' })
+      .text('Cảm ơn quý khách đã mua hàng tại HariShop. Phiếu này là chứng từ bán hàng nội bộ, không phải hóa đơn VAT.', 40, doc.page.height - 70, { width: W - 80, align: 'center' })
 
     doc.end()
   })

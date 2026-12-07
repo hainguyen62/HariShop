@@ -50,6 +50,7 @@ const STYLE = `
     top: calc(100% + 8px);
     left: 0;
     right: 44px;
+    min-width: min(460px, 92vw);
     background: #12122a;
     border: 1px solid rgba(51,255,204,0.25);
     border-radius: 14px;
@@ -110,8 +111,11 @@ const STYLE = `
     width: 40px; height: 40px; border-radius: 8px; object-fit: cover; flex-shrink: 0;
     background: #1a1a35;
   }
-  .hs-search-product-info { display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
-  .hs-search-product-name { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hs-search-product-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .hs-search-product-name {
+    font-size: 13.5px; line-height: 1.3; overflow: hidden; word-break: break-word;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  }
   .hs-search-product-meta { font-size: 12px; color: rgba(255,255,255,0.6); display: flex; align-items: center; gap: 8px; }
   .hs-search-product-meta .rating span i { font-size: 10px; }
   .hs-search-empty-hint {
@@ -124,7 +128,7 @@ const STYLE = `
   .hs-search-loading { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 24px 0; color: rgba(255,255,255,0.6); font-size: 13px; }
 
   @media (max-width: 767px) {
-    .hs-search-dropdown { right: 0; max-height: 60vh; }
+    .hs-search-dropdown { right: 0; min-width: 0; max-height: 60vh; }
     .hs-search-item { padding: 12px 16px; }
   }
 `
@@ -481,7 +485,7 @@ const SearchBox = ({ history }) => {
                           >
                             <img src={p.image} alt='' className='hs-search-product-thumb' />
                             <div className='hs-search-product-info'>
-                              <span className='hs-search-product-name'>
+                              <span className='hs-search-product-name' title={p.name}>
                                 <HighlightText text={p.name} query={trimmedKeyword} />
                               </span>
                               <span className='hs-search-product-meta'>

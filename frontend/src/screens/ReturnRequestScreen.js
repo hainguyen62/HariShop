@@ -197,7 +197,7 @@ const ReturnRequestScreen = ({ match, history, location }) => {
                   </select>
                   {reason === 'changed_mind' && policy && (
                     <div style={{ color: '#ffd166', fontSize: 13, marginTop: 8 }}>
-                      Đổi ý có thể bị trừ phí từ {policy.policy.feeSealedPercent}% đến {policy.policy.feeOpenedPercent}% giá máy tùy tình trạng, cộng các khoản trừ nếu trầy xước hoặc thiếu phụ kiện. Khách chịu cước gửi về.
+                      Đổi ý có thể bị trừ phí từ {policy.policy.feeSealedPercent}% đến {policy.policy.feeOpenedPercent}% giá máy tùy tình trạng, cộng các khoản trừ nếu trầy xước hoặc thiếu phụ kiện. Khách chịu cước vận chuyển hai chiều.
                     </div>
                   )}
                 </>
@@ -269,7 +269,10 @@ const ReturnRequestScreen = ({ match, history, location }) => {
                 <input type='radio' className='me-2' checked={method === 'carrier'} onChange={() => setMethod('carrier')} />Gửi qua đơn vị vận chuyển
               </label>
               <div style={{ color: '#8a8fa3', fontSize: 13, marginTop: 8 }}>
-                Sau khi cửa hàng liên hệ, bạn sẽ nhận hướng dẫn gửi máy và nhập mã vận đơn tại trang "Yêu cầu của tôi". Hãy đóng gói chắc chắn, quay video lúc đóng gói và khai giá trị hàng khi gửi.
+                Với yêu cầu đổi trả do lỗi, sau khi cửa hàng duyệt, HariShop tạo vận đơn GHN và shipper đến lấy máy tại địa chỉ giao đơn gốc. Bạn xem mã vận đơn và ngày dự kiến lấy hàng tại trang "Yêu cầu của tôi". Với đổi ý hoặc bảo hành tính phí, bạn tự gửi và nhập mã vận đơn tại đó.
+              </div>
+              <div style={{ color: '#ffd166', fontSize: 13, marginTop: 8 }}>
+                Nhớ quay video toàn bộ lúc đóng gói máy (thấy rõ máy, IMEI, phụ kiện và lúc dán kín thùng) để có bằng chứng nếu hàng hỏng hoặc thất lạc khi vận chuyển.
               </div>
             </div>
 

@@ -50,6 +50,27 @@ const holt = (alpha, beta) => (history, h = 1) => {
   return level + h * trend
 }
 
+// Croston-SBA cho nhu cầu thưa: làm mịn riêng cỡ đơn và khoảng cách giữa các lần bán, có hiệu chỉnh lệch (Syntetos-Boylan)
+const crostonSba = (alpha) => (history) => {
+  let size = null
+  let gap = null
+  let since = 1
+  for (const x of history) {
+    if (x > 0) {
+      if (size === null) { size = x; gap = since } else { size += alpha * (x - size); gap += alpha * (since - gap) }
+      since = 1
+    } else since += 1
+  }
+  return size === null ? 0 : ((1 - alpha / 2) * size) / gap
+}
+
+// ADI là số tuần trung bình giữa hai lần có bán; từ 1,32 trở lên coi là nhu cầu thưa
+export const demandPattern = (series) => {
+  const nz = series.filter((x) => x > 0)
+  const adi = nz.length ? series.length / nz.length : null
+  return { adi: adi === null ? null : Math.round(adi * 100) / 100, intermittent: adi !== null && adi >= 1.32 }
+}
+
 export const METHODS = [
   { id: 'ma3', label: 'Trung bình trượt 3 tuần', fn: movingAverage(3) },
   { id: 'ma4', label: 'Trung bình trượt 4 tuần', fn: movingAverage(4) },
@@ -57,47 +78,62 @@ export const METHODS = [
   { id: 'ses04', label: 'Làm mịn mũ (α=0,4)', fn: expSmoothing(0.4) },
   { id: 'ses06', label: 'Làm mịn mũ (α=0,6)', fn: expSmoothing(0.6) },
   { id: 'holt', label: 'Holt có xu hướng (α=0,4, β=0,2)', fn: holt(0.4, 0.2) },
+  { id: 'croston', label: 'Croston-SBA cho nhu cầu thưa (α=0,2)', fn: crostonSba(0.2), sparseOnly: true },
 ]
+
+const SPARSE_IDS = ['croston', 'ses02', 'ma4']
+const TIE_MARGIN = 1.05
 
 const MIN_TRAIN = 3
 
-export const backtestMae = (series, fn) => {
-  if (series.length <= MIN_TRAIN) return null
-  let total = 0
-  let n = 0
-  for (let t = MIN_TRAIN; t < series.length; t += 1) {
-    const pred = Math.max(0, fn(series.slice(0, t)))
-    total += Math.abs(pred - series[t])
-    n += 1
-  }
-  return n ? total / n : null
+export const backtestErrors = (series, fn) => {
+  if (series.length <= MIN_TRAIN) return []
+  const errs = []
+  for (let t = MIN_TRAIN; t < series.length; t += 1) errs.push(series[t] - Math.max(0, fn(series.slice(0, t))))
+  return errs
 }
+
+export const backtestMae = (series, fn) => {
+  const errs = backtestErrors(series, fn)
+  return errs.length ? mean(errs.map(Math.abs)) : null
+}
+
+const rmseOf = (errs) => (errs.length ? Math.sqrt(mean(errs.map((e) => e * e))) : null)
 
 export const forecastDemand = (series, horizon = 4) => {
   const n = series.length
   const total = series.reduce((s, x) => s + x, 0)
   if (n === 0 || total === 0) {
-    return { method: 'none', methodLabel: 'Chưa có dữ liệu bán', mae: null, weekly: new Array(horizon).fill(0), nextWeek: 0, confidence: 'thấp', candidates: [] }
+    return { method: 'none', methodLabel: 'Chưa có dữ liệu bán', mae: null, rmse: null, weekly: new Array(horizon).fill(0), nextWeek: 0, confidence: 'thấp', pattern: { adi: null, intermittent: false }, candidates: [] }
   }
 
-  const candidates = METHODS.map((m) => ({ id: m.id, label: m.label, mae: backtestMae(series, m.fn) }))
+  const pattern = demandPattern(series)
+  const pool = pattern.intermittent
+    ? METHODS.filter((m) => SPARSE_IDS.includes(m.id))
+    : METHODS.filter((m) => !m.sparseOnly)
+
+  const candidates = pool.map((m) => ({ id: m.id, label: m.label, mae: backtestMae(series, m.fn) }))
   const scored = candidates.filter((c) => c.mae !== null)
   let best
   if (scored.length === 0) {
     best = { id: 'mean', label: 'Trung bình toàn kỳ (dữ liệu quá ít để so sánh)', mae: null }
   } else {
-    best = scored.reduce((a, b) => (b.mae < a.mae ? b : a))
+    // Sai số chênh dưới 5% thì chọn phương pháp đứng trước (đơn giản hơn), tránh chọn theo nhiễu
+    const minMae = Math.min(...scored.map((c) => c.mae))
+    best = scored.find((c) => c.mae <= minMae * TIE_MARGIN + 1e-9)
   }
 
+  const bestFn = best.id === 'mean' ? null : METHODS.find((m) => m.id === best.id).fn
   const weekly = []
   for (let h = 1; h <= horizon; h += 1) {
     let value
     if (best.id === 'mean') value = mean(series)
-    else if (best.id === 'holt') value = METHODS.find((m) => m.id === 'holt').fn(series, h)
-    else value = METHODS.find((m) => m.id === best.id).fn(series)
+    else if (best.id === 'holt') value = bestFn(series, h)
+    else value = bestFn(series)
     weekly.push(Math.max(0, Math.round(value * 10) / 10))
   }
 
+  const rmse = bestFn ? rmseOf(backtestErrors(series, bestFn)) : null
   const avg = mean(series)
   let confidence = 'thấp'
   if (scored.length > 0 && n >= 8 && avg > 0 && best.mae / avg < 0.4) confidence = 'cao'
@@ -107,30 +143,103 @@ export const forecastDemand = (series, horizon = 4) => {
     method: best.id,
     methodLabel: best.label,
     mae: best.mae === null ? null : Math.round(best.mae * 100) / 100,
+    rmse: rmse === null ? null : Math.round(rmse * 100) / 100,
     weekly,
     nextWeek: weekly[0],
     confidence,
+    pattern,
     candidates: candidates.map((c) => ({ ...c, mae: c.mae === null ? null : Math.round(c.mae * 100) / 100 })),
   }
 }
 
-// Điểm đặt hàng và số lượng gợi ý: nhu cầu trong thời gian chờ hàng cộng tồn an toàn (mức phục vụ 95%)
-export const reorderAdvice = ({ stock, weeklyForecast, series, leadDays, coverDays, z = 1.65 }) => {
+// Dựng ngược tồn cuối mỗi tuần từ tồn hiện tại: tồn tuần trước = tồn tuần sau + đã bán - đã nhập
+export const reconstructStock = ({ currentStock, sales, imports, now, weeks }) => {
+  const sold = bucketWeekly(sales || [], now, weeks)
+  const got = bucketWeekly(imports || [], now, weeks)
+  const end = new Array(weeks).fill(0)
+  const start = new Array(weeks).fill(0)
+  let level = Number(currentStock) || 0
+  for (let i = weeks - 1; i >= 0; i -= 1) {
+    end[i] = level
+    level = level + sold[i] - got[i]
+    start[i] = level
+  }
+  return { end, start }
+}
+
+// Tuần có tồn chạm 0 thì doanh số bị cắt cụt, thay bằng mức bán trung bình của các tuần còn hàng.
+// Tồn dựng ngược bị âm nghĩa là sổ sách không khớp (kiểm kho, hoàn hàng...), khi đó không hiệu chỉnh vì không tin được tuần nào hết hàng.
+export const correctStockouts = (series, stock) => {
+  const consistent = stock.start.every((x) => x >= 0) && stock.end.every((x) => x >= 0)
+  const flags = series.map((_, i) => consistent && Math.min(stock.start[i], stock.end[i]) <= 0)
+  const flagged = flags.filter(Boolean).length
+  if (!consistent) return { series: [...series], flags, corrected: 0, reliable: false }
+  const clean = series.filter((_, i) => !flags[i])
+  if (flagged === 0) return { series: [...series], flags, corrected: 0, reliable: true }
+  if (clean.filter((x) => x > 0).length < 3) return { series: [...series], flags, corrected: 0, reliable: false }
+  const fill = mean(clean)
+  let corrected = 0
+  const out = series.map((x, i) => {
+    if (!flags[i] || x >= fill) return x
+    corrected += 1
+    return Math.round(fill * 10) / 10
+  })
+  return { series: out, flags, corrected, reliable: true }
+}
+
+export const statusOf = ({ stock, onOrder = 0, daily, reorderPoint, daysOfCover, overstockDays, hadSales = false }) => {
+  if (daily === 0) return hadSales && stock <= 0 && onOrder <= 0 ? 'out' : 'no_demand'
+  const covered = stock + onOrder > reorderPoint
+  if (stock <= 0) return covered ? 'on_order' : 'out'
+  if (stock <= reorderPoint) return covered ? 'on_order' : 'reorder'
+  if (daysOfCover !== null && daysOfCover > overstockDays) return 'overstock'
+  return 'ok'
+}
+
+// Điểm đặt hàng và số lượng gợi ý: nhu cầu trong thời gian chờ hàng cộng tồn an toàn (mức phục vụ 95%).
+// Tồn an toàn lấy từ sai số dự báo (errorSigma) và độ lệch thời gian giao hàng (leadSigmaDays); hàng đã đặt chưa về (onOrder) được trừ vào số cần nhập.
+export const reorderAdvice = ({ stock, weeklyForecast, series, leadDays, coverDays, z = 1.65, errorSigma = null, onOrder = 0, leadSigmaDays = 0, overstockDays = 90, hadSales = false }) => {
   const daily = weeklyForecast / 7
-  const sigmaDaily = stddev(series) / Math.sqrt(7)
-  const safety = Math.ceil(z * sigmaDaily * Math.sqrt(leadDays))
+  const sigmaWeekly = errorSigma !== null && errorSigma !== undefined ? errorSigma : stddev(series)
+  const sigmaDaily = sigmaWeekly / Math.sqrt(7)
+  const variance = leadDays * sigmaDaily ** 2 + (daily * leadSigmaDays) ** 2
+  const safety = Math.ceil(z * Math.sqrt(variance))
   const reorderPoint = Math.ceil(daily * leadDays + safety)
   const target = Math.ceil(daily * (leadDays + coverDays) + safety)
-  const suggestedQty = Math.max(0, target - stock)
+  const suggestedQty = Math.max(0, target - stock - onOrder)
   const daysOfCover = daily > 0 ? Math.round((stock / daily) * 10) / 10 : null
+  const status = statusOf({ stock, onOrder, daily, reorderPoint, daysOfCover, overstockDays, hadSales })
 
-  let status = 'ok'
-  if (daily === 0) status = 'no_demand'
-  else if (stock <= 0) status = 'out'
-  else if (stock <= reorderPoint) status = 'reorder'
-  else if (daysOfCover !== null && daysOfCover > 90) status = 'overstock'
+  return { dailyDemand: Math.round(daily * 100) / 100, safetyStock: safety, reorderPoint, target, suggestedQty, daysOfCover, onOrder, status }
+}
 
-  return { dailyDemand: Math.round(daily * 100) / 100, safetyStock: safety, reorderPoint, target, suggestedQty, daysOfCover, status }
+// Chia nhu cầu của sản phẩm cho từng màu theo tỷ trọng đã bán (làm trơn +0,5 để màu ít bán vẫn có phần nhỏ)
+export const variantAdvice = ({ colors, soldByColor, onOrderByColor, productAdvice, leadDays, coverDays, overstockDays = 90, hadSales = false }) => {
+  const list = colors || []
+  if (list.length === 0) return []
+  const totalSold = list.reduce((s, c) => s + (soldByColor.get(c.name) || 0), 0)
+  return list.map((c) => {
+    const sold = soldByColor.get(c.name) || 0
+    const share = (sold + 0.5) / (totalSold + 0.5 * list.length)
+    const daily = productAdvice.dailyDemand * share
+    const safety = Math.ceil(productAdvice.safetyStock * Math.sqrt(share))
+    const reorderPoint = Math.ceil(daily * leadDays + safety)
+    const target = Math.ceil(daily * (leadDays + coverDays) + safety)
+    const onOrder = onOrderByColor.get(c.name) || 0
+    const stock = c.countInStock || 0
+    const suggestedQty = Math.max(0, target - stock - onOrder)
+    const daysOfCover = daily > 0 ? Math.round((stock / daily) * 10) / 10 : null
+    return {
+      color: c.name,
+      stock,
+      sold,
+      share: Math.round(share * 100),
+      reorderPoint,
+      onOrder,
+      suggestedQty,
+      status: statusOf({ stock, onOrder, daily, reorderPoint, daysOfCover, overstockDays, hadSales: hadSales && sold > 0 }),
+    }
+  })
 }
 
 // Xu hướng giá theo hồi quy tuyến tính trên các mốc (ngày, giá)

@@ -11,6 +11,14 @@ import {
 const box = { background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 14, padding: 18, marginBottom: 14 }
 const input = { background: '#0f0f23', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 8, padding: '8px 12px', color: '#fff', fontSize: 14, outline: 'none' }
 
+// Ví dụ: 12:00 - 18:00, 05/12/2026
+const pickupText = (from, to) => {
+  const f = new Date(from)
+  const hm = (d) => d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Ho_Chi_Minh' })
+  const day = f.toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })
+  return `${hm(f)}${to ? ` - ${hm(new Date(to))}` : ''}, ${day}`
+}
+
 const MyReturnsScreen = () => {
   const { userInfo } = useSelector((state) => state.userLogin)
   const auth = { headers: { Authorization: `Bearer ${userInfo?.token}` } }
@@ -93,7 +101,7 @@ const MyReturnsScreen = () => {
       ) : list.map((r) => {
         const open = openId === r._id
         const s = r.settlement || {}
-        const showShip = ['contacted', 'awaiting_device'].includes(r.status) && r.shipping.method === 'carrier'
+        const showShip = ['contacted', 'awaiting_device'].includes(r.status) && r.shipping.method === 'carrier' && !r.shipping.createdByShop && r.shipping.toShopPaidBy !== 'shop'
         return (
           <div key={r._id} style={box}>
             <div style={{ display: 'flex', gap: 12, alignItems: 'center', cursor: 'pointer' }} onClick={() => setOpenId(open ? '' : r._id)}>
@@ -126,6 +134,28 @@ const MyReturnsScreen = () => {
                     )}
                     {s.outcome === 'exchange_or_refund' && <div>Số tiền hoàn nếu không đổi máy: <b>{money(s.refundAmount)}</b></div>}
                     {r.inspection.note && <div>Ghi chú của cửa hàng: {r.inspection.note}</div>}
+                  </div>
+                )}
+
+                {r.shipping.ghnOrderCode && (
+                  <div style={{ marginTop: 12, padding: 12, borderRadius: 10, background: 'rgba(51,255,204,0.06)', border: '1px solid rgba(51,255,204,0.2)' }}>
+                    <div style={{ color: '#33FFCC', fontWeight: 600 }}>Vận đơn GHN: {r.shipping.ghnOrderCode}</div>
+                    {r.shipping.ghnStatusLabel && <div>Trạng thái: {r.shipping.ghnStatusLabel}</div>}
+                    {r.shipping.pickupFrom ? (
+                      <div>Dự kiến shipper lấy hàng: <b>{pickupText(r.shipping.pickupFrom, r.shipping.pickupTo)}</b></div>
+                    ) : (
+                      <div>Shipper sẽ gọi cho bạn để hẹn giờ lấy hàng.</div>
+                    )}
+                    {r.shipping.pickupAddress && <div>Địa chỉ lấy hàng: {r.shipping.pickupAddress}</div>}
+                    {r.shipping.expectedArrival && <div>Dự kiến máy về đến cửa hàng: {new Date(r.shipping.expectedArrival).toLocaleDateString('vi-VN')}</div>}
+                    <div>Cước vận chuyển do HariShop chịu. Bạn đóng gói máy cùng phụ kiện, ghi mã vận đơn lên gói hàng và giữ điện thoại để shipper liên hệ.</div>
+                    {r.shipping.trackingUrl && <a href={r.shipping.trackingUrl} target='_blank' rel='noopener noreferrer'>Tra cứu hành trình trên GHN</a>}
+                  </div>
+                )}
+
+                {['contacted', 'awaiting_device'].includes(r.status) && (
+                  <div style={{ marginTop: 12, color: '#ffd166', fontSize: 13 }}>
+                    Nhớ quay video toàn bộ lúc đóng gói máy (thấy rõ máy, IMEI, phụ kiện và lúc dán kín thùng). Đây là bằng chứng để giải quyết nếu hàng hỏng hoặc thất lạc khi vận chuyển.
                   </div>
                 )}
 

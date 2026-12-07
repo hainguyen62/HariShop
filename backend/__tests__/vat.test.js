@@ -1,0 +1,72 @@
+import { DEFAULT_RATES, rateAt, resolveVat, taxDateOf, validateTaxSettings, vnDateString } from '../utils/vat.js'
+
+describe('rateAt với bảng mặc định', () => {
+  it('trước 01/7/2025 là 10%, từ 01/7/2025 đến hết 31/12/2026 là 8%, từ 01/01/2027 là 10%', () => {
+    expect(rateAt(DEFAULT_RATES, new Date('2025-06-30T10:00:00+07:00')).ratePct).toBe(10)
+    expect(rateAt(DEFAULT_RATES, new Date('2025-07-01T00:00:00+07:00')).ratePct).toBe(8)
+    expect(rateAt(DEFAULT_RATES, new Date('2026-12-31T23:59:00+07:00')).ratePct).toBe(8)
+    expect(rateAt(DEFAULT_RATES, new Date('2027-01-01T00:00:00+07:00')).ratePct).toBe(10)
+  })
+
+  it('tính theo ngày giờ Việt Nam, không theo UTC', () => {
+    expect(vnDateString(new Date('2026-12-31T20:00:00Z'))).toBe('2027-01-01')
+    expect(rateAt(DEFAULT_RATES, new Date('2026-12-31T20:00:00Z')).ratePct).toBe(10)
+  })
+
+  it('ngày sớm hơn mọi dòng thì lấy dòng đầu, bảng rỗng dùng mặc định', () => {
+    expect(rateAt([{ from: '2030-01-01', ratePct: 5, note: '' }], new Date('2026-01-01')).ratePct).toBe(5)
+    expect(rateAt([], new Date('2026-08-01')).ratePct).toBe(8)
+  })
+
+  it('admin thêm dòng mới (gia hạn giảm thuế) thì có hiệu lực', () => {
+    const rates = [...DEFAULT_RATES, { from: '2027-01-01', ratePct: 8, note: 'gia hạn' }].filter((r, i, a) => !(r.from === '2027-01-01' && r.ratePct === 10 && a.some((x) => x.note === 'gia hạn')))
+    expect(rateAt(rates, new Date('2027-03-01T12:00:00+07:00')).ratePct).toBe(8)
+  })
+})
+
+describe('resolveVat', () => {
+  const settings = { mode: 'deduction', rates: DEFAULT_RATES }
+
+  it('ngày tính thuế là ngày giao, rồi ngày thanh toán, rồi ngày đặt', () => {
+    expect(taxDateOf({ deliveredAt: 'a', paidAt: 'b', createdAt: 'c' })).toBe('a')
+    expect(taxDateOf({ paidAt: 'b', createdAt: 'c' })).toBe('b')
+    expect(taxDateOf({ createdAt: 'c' })).toBe('c')
+  })
+
+  it('đơn giao cuối 2026 xuất hóa đơn đầu 2027 vẫn theo mức của ngày giao', () => {
+    const order = { deliveredAt: new Date('2026-12-30T10:00:00+07:00') }
+    expect(resolveVat(order, settings, new Date('2027-01-05')).ratePct).toBe(8)
+  })
+
+  it('chế độ không tách VAT thì thuế suất 0 và không có ghi chú', () => {
+    const r = resolveVat({ deliveredAt: new Date('2026-08-01') }, { mode: 'none', rates: DEFAULT_RATES })
+    expect(r).toMatchObject({ mode: 'none', ratePct: 0, note: '' })
+  })
+
+  it('ghi chú căn cứ pháp lý đi kèm mức 8%', () => {
+    const r = resolveVat({ deliveredAt: new Date('2026-08-01') }, settings)
+    expect(r.note).toContain('204/2025/QH15')
+  })
+})
+
+describe('validateTaxSettings', () => {
+  it('chấp nhận bảng hợp lệ và sắp theo ngày', () => {
+    const r = validateTaxSettings({ mode: 'deduction', rates: [{ from: '2027-01-01', ratePct: 10 }, { from: '2025-07-01', ratePct: '8', note: ' x ' }] })
+    expect(r.ok).toBe(true)
+    expect(r.value.rates.map((x) => x.from)).toEqual(['2025-07-01', '2027-01-01'])
+    expect(r.value.rates[0]).toEqual({ from: '2025-07-01', ratePct: 8, note: 'x' })
+  })
+
+  it('từ chối bảng rỗng, ngày sai, thuế suất ngoài 0 đến 20 và ngày trùng', () => {
+    expect(validateTaxSettings({ rates: [] }).ok).toBe(false)
+    expect(validateTaxSettings({ rates: [{ from: '01/01/2027', ratePct: 8 }] }).ok).toBe(false)
+    expect(validateTaxSettings({ rates: [{ from: '2027-02-30', ratePct: 8 }] }).ok).toBe(false)
+    expect(validateTaxSettings({ rates: [{ from: '2027-01-01', ratePct: 25 }] }).ok).toBe(false)
+    expect(validateTaxSettings({ rates: [{ from: '2027-01-01', ratePct: -1 }] }).ok).toBe(false)
+    expect(validateTaxSettings({ rates: [{ from: '2027-01-01', ratePct: 8 }, { from: '2027-01-01', ratePct: 10 }] }).ok).toBe(false)
+  })
+
+  it('chế độ lạ coi là khấu trừ', () => {
+    expect(validateTaxSettings({ mode: 'abc', rates: [{ from: '2027-01-01', ratePct: 8 }] }).value.mode).toBe('deduction')
+  })
+})

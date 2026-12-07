@@ -5,7 +5,7 @@ import cloudinary from '../config/cloudinary.js'
 import { protect, admin } from '../middleware/authMiddleware.js'
 import { checkRateLimit } from '../utils/rateLimit.js'
 import {
-  getPolicy, getEligibleUnits, getOrderImeis, createReturn, getMyReturns, setRefundAccount, setShipping, cancelMine,
+  getPolicy, getEligibleUnits, getOrderImeis, createReturn, getMyReturns, setRefundAccount, setShipping, cancelMine, createPickup,
   listReturns, getReturn, updateStatus, saveInspection, completeReturn, markRefundPaid, saveManufacturer, getReturnStats,
 } from '../controllers/returnController.js'
 
@@ -53,6 +53,7 @@ router.post('/upload', protect, (req, res, next) => {
 router.route('/').post(protect, createReturn).get(protect, admin, listReturns)
 router.put('/:id/shipping', protect, setShipping)
 router.put('/:id/cancel', protect, cancelMine)
+router.post('/:id/pickup', protect, admin, createPickup)
 router.put('/:id/status', protect, admin, updateStatus)
 router.put('/:id/inspection', protect, admin, saveInspection)
 router.put('/:id/complete', protect, admin, completeReturn)

@@ -88,7 +88,7 @@ async function createGHNOrder(order, warehouseAddress) {
   const codAmount = Math.min(rawCodAmount, 300000)
 
   const payload = {
-    payment_type_id: isCodShipment(order) ? 2 : 1,
+    payment_type_id: 1,
     note: order.shopMessage || '',
     required_note: 'KHONGCHOXEMHANG',
     to_name: addr.fullName || '',

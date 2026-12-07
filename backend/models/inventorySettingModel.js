@@ -7,6 +7,8 @@ const inventorySettingSchema = mongoose.Schema(
     agingThresholdDays: { type: Number, default: 60, min: 1 },
     leadTimeDays: { type: Number, default: 7, min: 1 },
     coverDays: { type: Number, default: 30, min: 1 },
+    overstockDays: { type: Number, default: 60, min: 1 },
+    leadTimeSigmaDays: { type: Number, default: 2, min: 0 },
   },
   { timestamps: true }
 )

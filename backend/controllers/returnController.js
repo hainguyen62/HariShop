@@ -14,6 +14,9 @@ import { adjustProductStock } from '../utils/returnStock.js'
 import { sendReturnMail } from '../utils/returnMail.js'
 import { createNotification } from './notificationController.js'
 import { checkRateLimit } from '../utils/rateLimit.js'
+import Settings from '../models/settingsModel.js'
+import { ghnRequest } from '../utils/ghnClient.js'
+import { buildPickupPayload, pickShift, pickupLabel, pickupAddressText, pickupBlockers, trackingUrlOf, PICKUP_STATUS_LABELS, PICKUP_FINAL } from '../utils/returnPickup.js'
 
 const PHONE_RE = /^(0|\+84)\d{8,10}$/
 const ADMIN_TARGETS = ['contacted', 'awaiting_device', 'received', 'awaiting_manufacturer', 'approved', 'rejected', 'cancelled']
@@ -190,7 +193,8 @@ const createReturn = asyncHandler(async (req, res) => {
 // @route GET /api/returns/my
 const getMyReturns = asyncHandler(async (req, res) => {
   const list = await ReturnRequest.find({ user: req.user._id }).sort({ createdAt: -1 }).lean()
-  res.json(list)
+  await Promise.all(list.filter((r) => r.status === 'awaiting_device' && r.shipping && r.shipping.ghnOrderCode).map((r) => syncPickupStatus(r)))
+  res.json(list.map((r) => withPickupView(r)))
 })
 
 // @route GET /api/returns/order-imeis/:orderId  (chủ đơn xem IMEI máy đã mua)
@@ -225,6 +229,7 @@ const setShipping = asyncHandler(async (req, res) => {
   if (!request || String(request.user) !== String(req.user._id)) fail(res, 404, 'Không tìm thấy yêu cầu')
   if (!['contacted', 'awaiting_device'].includes(request.status)) fail(res, 400, 'Chưa đến bước gửi máy hoặc đã qua bước này')
 
+  if (request.shipping.createdByShop) fail(res, 400, 'Cửa hàng đã tạo vận đơn cho yêu cầu này, bạn không cần nhập mã')
   const { carrier = '', trackingCode = '' } = req.body
   request.shipping.method = 'carrier'
   request.shipping.carrier = String(carrier).trim().slice(0, 40)
@@ -236,11 +241,114 @@ const setShipping = asyncHandler(async (req, res) => {
   res.json(request)
 })
 
+// ── Vận đơn GHN lấy máy tại nhà khách (cửa hàng chịu cước) ──
+
+// Thêm nhãn trạng thái và link tra cứu để giao diện hiển thị
+const withPickupView = (r) => {
+  const sh = r.shipping || {}
+  if (!sh.ghnOrderCode) return r
+  return { ...r, shipping: { ...sh, ghnStatusLabel: PICKUP_STATUS_LABELS[sh.ghnStatus] || '', trackingUrl: trackingUrlOf(sh.ghnOrderCode) } }
+}
+
+const SYNC_GAP_MS = 5 * 60 * 1000
+
+// Đọc trạng thái vận đơn từ GHN, báo admin một lần khi máy đã đến cửa hàng
+export const syncPickupStatus = async (request, { force = false } = {}) => {
+  const sh = request.shipping || {}
+  if (!sh.ghnOrderCode || PICKUP_FINAL.includes(sh.ghnStatus)) return request
+  if (!force && sh.syncedAt && Date.now() - new Date(sh.syncedAt).getTime() < SYNC_GAP_MS) return request
+  try {
+    const data = await ghnRequest('/v2/shipping-order/detail', { body: { order_code: sh.ghnOrderCode } })
+    const d = Array.isArray(data.data) ? data.data[0] : data.data
+    const status = (d && d.status) || sh.ghnStatus
+    const changed = status !== sh.ghnStatus
+    const filter = { _id: request._id }
+    if (status === 'delivered') filter['shipping.ghnStatus'] = { $ne: 'delivered' }
+    const res = await ReturnRequest.updateOne(filter, { $set: { 'shipping.ghnStatus': status, 'shipping.syncedAt': new Date() } })
+    request.shipping.ghnStatus = status
+    request.shipping.syncedAt = new Date()
+    if (status === 'delivered' && changed && res.modifiedCount) {
+      await createNotification({ type: 'return_new', title: `Máy đổi trả ${request.code} đã đến cửa hàng`, message: 'Vui lòng đối chiếu và xác nhận đã nhận máy', link: '/admin/returns', order: request.order })
+    }
+  } catch (e) {
+    console.error(`[Return GHN] Không đọc được ${sh.ghnOrderCode}: ${e.message}`)
+  }
+  return request
+}
+
+// Hủy vận đơn khi yêu cầu bị hủy, chỉ hủy được khi shipper chưa lấy hàng
+export const cancelPickup = async (request) => {
+  const sh = request.shipping || {}
+  if (!sh.ghnOrderCode || PICKUP_FINAL.includes(sh.ghnStatus)) return
+  try {
+    await ghnRequest('/v2/switch-status/cancel', { body: { order_codes: [sh.ghnOrderCode] } })
+    request.shipping.ghnStatus = 'cancel'
+  } catch (e) {
+    console.error(`[Return GHN] Không hủy được ${sh.ghnOrderCode}: ${e.message}`)
+  }
+}
+
+// @route POST /api/returns/:id/pickup  (admin tạo vận đơn sau khi duyệt)
+const createPickup = asyncHandler(async (req, res) => {
+  const request = await ReturnRequest.findById(req.params.id)
+  if (!request) fail(res, 404, 'Không tìm thấy yêu cầu')
+  if (!['submitted', 'contacted'].includes(request.status)) fail(res, 400, 'Chỉ tạo vận đơn khi yêu cầu đang chờ xử lý hoặc đã liên hệ khách')
+  if (request.shipping.method === 'in_store') fail(res, 400, 'Khách chọn mang máy đến cửa hàng, không cần vận đơn')
+  if (request.shipping.toShopPaidBy !== 'shop') fail(res, 400, 'Trường hợp này khách tự chịu cước gửi về, khách tự gửi và nhập mã vận đơn')
+  if (request.shipping.ghnOrderCode) fail(res, 400, 'Yêu cầu này đã có vận đơn')
+
+  const order = await Order.findById(request.order).select('shippingAddress orderItems').lean()
+  if (!order) fail(res, 404, 'Không tìm thấy đơn hàng gốc')
+  const settings = await Settings.findOne({ key: 'global' }).lean().catch(() => null)
+  const warehouse = (settings && settings.warehouseAddress) || {}
+  const blockers = pickupBlockers({ request, order, warehouse })
+  if (blockers.length) fail(res, 400, blockers.join('. '))
+
+  let shift = null
+  try {
+    const sd = await ghnRequest('/v2/shift/date', { method: 'GET' })
+    shift = pickShift(sd.data)
+  } catch (e) {
+    console.error(`[Return GHN] Không lấy được ca lấy hàng: ${e.message}`)
+  }
+
+  let created
+  try {
+    const out = await ghnRequest('/v2/shipping-order/create', { body: buildPickupPayload({ request, order, warehouse, shift }) })
+    created = out.data
+  } catch (e) {
+    fail(res, 502, `GHN từ chối tạo vận đơn: ${e.message}`)
+  }
+  if (!created || !created.order_code) fail(res, 502, 'GHN không trả mã vận đơn')
+
+  const sh = request.shipping
+  sh.method = 'carrier'
+  sh.carrier = 'GHN'
+  sh.trackingCode = created.order_code
+  sh.ghnOrderCode = created.order_code
+  sh.ghnStatus = 'ready_to_pick'
+  sh.ghnFee = Number(created.total_fee || 0)
+  sh.pickupFrom = shift ? shift.from : undefined
+  sh.pickupTo = shift ? shift.to : undefined
+  sh.pickupAddress = pickupAddressText(order)
+  sh.expectedArrival = created.expected_delivery_time ? new Date(created.expected_delivery_time) : undefined
+  sh.createdByShop = true
+  sh.syncedAt = new Date()
+
+  if (request.status === 'submitted') pushHistory(request, 'contacted', req.user._id, 'Cửa hàng duyệt yêu cầu')
+  const when = shift ? `, shipper dự kiến lấy ${pickupLabel(shift.from, shift.to)}` : ''
+  pushHistory(request, 'awaiting_device', req.user._id, `Cửa hàng tạo vận đơn GHN ${created.order_code}${when}`)
+  await request.save()
+  await notifyCustomer(request, `Cửa hàng đã tạo vận đơn ${created.order_code}${when}`)
+  res.json(request)
+})
+
 // @route PUT /api/returns/:id/cancel  (khách hủy)
 const cancelMine = asyncHandler(async (req, res) => {
   const request = await ReturnRequest.findById(req.params.id)
   if (!request || String(request.user) !== String(req.user._id)) fail(res, 404, 'Không tìm thấy yêu cầu')
   if (!CUSTOMER_CANCELABLE.includes(request.status)) fail(res, 400, 'Yêu cầu đã nhận máy hoặc đã kết thúc, không thể hủy')
+  await cancelPickup(request)
   pushHistory(request, 'cancelled', req.user._id, 'Khách hủy yêu cầu')
   await request.save()
   res.json(request)
@@ -274,7 +382,8 @@ const getReturn = asyncHandler(async (req, res) => {
   if (!request) fail(res, 404, 'Không tìm thấy yêu cầu')
   const ownerId = request.user && request.user._id ? request.user._id : request.user
   if (String(ownerId) !== String(req.user._id) && !req.user.isAdmin) fail(res, 403, 'Bạn không có quyền xem yêu cầu này')
-  res.json({ ...request, slaInfo: slaState(request) })
+  if (request.status === 'awaiting_device' && request.shipping && request.shipping.ghnOrderCode) await syncPickupStatus(request)
+  res.json({ ...withPickupView(request), slaInfo: slaState(request) })
 })
 
 // @route PUT /api/returns/:id/status
@@ -286,6 +395,7 @@ const updateStatus = asyncHandler(async (req, res) => {
   if (!canTransition(request.status, status)) fail(res, 400, `Không thể chuyển từ "${STATUS_LABELS[request.status]}" sang "${STATUS_LABELS[status]}"`)
   if (status === 'approved' && !request.inspection.done) fail(res, 400, 'Cần nhập kết quả kiểm tra trước khi chấp thuận')
 
+  if (status === 'cancelled') await cancelPickup(request)
   pushHistory(request, status, req.user._id, String(note).slice(0, 300))
   await request.save()
   await notifyCustomer(request, STATUS_LABELS[status])
@@ -546,6 +656,6 @@ const getReturnStats = asyncHandler(async (req, res) => {
 })
 
 export {
-  getPolicy, getEligibleUnits, getOrderImeis, createReturn, getMyReturns, setRefundAccount, setShipping, cancelMine,
+  getPolicy, getEligibleUnits, getOrderImeis, createReturn, getMyReturns, setRefundAccount, setShipping, cancelMine, createPickup,
   listReturns, getReturn, updateStatus, saveInspection, completeReturn, markRefundPaid, saveManufacturer, getReturnStats,
 }

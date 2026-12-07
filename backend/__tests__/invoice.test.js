@@ -27,8 +27,8 @@ describe('canIssueInvoice', () => {
 })
 
 describe('helpers', () => {
-  it('số hoá đơn lấy 6 ký tự cuối mã đơn, viết hoa', () => {
-    expect(invoiceNumberOf(baseOrder)).toBe('HDB9C0D1')
+  it('số phiếu bán hàng lấy 6 ký tự cuối mã đơn, viết hoa', () => {
+    expect(invoiceNumberOf(baseOrder)).toBe('PBB9C0D1')
   })
   it('ghép địa chỉ bỏ phần trống', () => {
     expect(addressLine({ detail: '1 Lê Lợi', ward: 'P1', district: '', province: 'TP HCM' })).toBe('1 Lê Lợi, P1, TP HCM')

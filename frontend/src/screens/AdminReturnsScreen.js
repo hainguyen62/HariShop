@@ -104,6 +104,7 @@ const AdminReturnsScreen = () => {
     ...insp, missingAccessories: insp.missing.split(',').map((s) => s.trim()).filter(Boolean),
   }, auth))
   const complete = () => run(() => axios.put(`/api/returns/${detail._id}/complete`, { note, replacementUnitCode: replacement, disposition: disp }, auth))
+  const createPickup = () => window.confirm('Tạo vận đơn GHN lấy máy tại nhà khách? HariShop sẽ chịu cước.') && run(() => axios.post(`/api/returns/${detail._id}/pickup`, {}, auth))
   const saveManuf = () => run(() => axios.put(`/api/returns/${detail._id}/manufacturer`, manuf, auth))
   const markPaid = () => run(() => axios.put(`/api/returns/${detail._id}/refund-paid`, { reference: payRef }, auth))
 
@@ -199,6 +200,14 @@ const AdminReturnsScreen = () => {
                 <div style={secTitle}>Vận chuyển</div>
                 <div>{detail.shipping.method === 'in_store' ? 'Khách mang đến cửa hàng' : `Gửi qua ${detail.shipping.carrier || 'đơn vị vận chuyển'}, mã vận đơn: ${detail.shipping.trackingCode || 'chưa có'}`}</div>
                 <div>Cước về cửa hàng: {PAYER_LABELS[detail.shipping.toShopPaidBy]} · Cước trả về khách: {PAYER_LABELS[detail.shipping.toCustomerPaidBy]}</div>
+                {detail.shipping.ghnOrderCode && (
+                  <div>
+                    Vận đơn GHN {detail.shipping.ghnOrderCode}{detail.shipping.ghnStatusLabel ? ` · ${detail.shipping.ghnStatusLabel}` : ''}
+                    {detail.shipping.ghnFee > 0 ? ` · cước ${money(detail.shipping.ghnFee)}` : ''}
+                    {detail.shipping.pickupFrom ? ` · dự kiến lấy ${dateTime(detail.shipping.pickupFrom)}` : ''}
+                    {detail.shipping.trackingUrl && <> · <a href={detail.shipping.trackingUrl} target='_blank' rel='noopener noreferrer'>Tra cứu</a></>}
+                  </div>
+                )}
               </div>
 
               {['received', 'awaiting_manufacturer', 'inspected', 'approved', 'completed'].includes(st) && (
@@ -304,6 +313,9 @@ const AdminReturnsScreen = () => {
                     <input style={{ ...input, marginBottom: 10 }} placeholder='Mã máy thay thế (nếu đổi máy mới, để trống nếu hoàn tiền hoặc sửa)' value={replacement} onChange={(e) => setReplacement(e.target.value)} />
                   )}
                   <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                    {['submitted', 'contacted'].includes(st) && detail.shipping.method === 'carrier' && detail.shipping.toShopPaidBy === 'shop' && !detail.shipping.ghnOrderCode && (
+                      <button className='btn btn-primary' onClick={createPickup}>Duyệt và tạo vận đơn GHN</button>
+                    )}
                     {st === 'submitted' && <button className='btn btn-info' onClick={() => setStatus('contacted')}>Đã liên hệ khách</button>}
                     {st === 'contacted' && <button className='btn btn-info' onClick={() => setStatus('awaiting_device')}>Chờ nhận máy</button>}
                     {st === 'awaiting_device' && <button className='btn btn-info' onClick={() => setStatus('received')}>Đã nhận máy</button>}
