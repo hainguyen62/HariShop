@@ -51,6 +51,7 @@ import StockCountHubScreen from './screens/StockCountHubScreen'
 import CountSessionScreen from './screens/CountSessionScreen'
 import StockCheckScreen from './screens/StockCheckScreen'
 import ForecastScreen from './screens/ForecastScreen'
+import AdminEInvoicesScreen from './screens/AdminEInvoicesScreen'
 import AgingStockScreen from './screens/AgingStockScreen'
 import VoucherEditScreen from './screens/VoucherEditScreen'
 import AdminRoute from './components/AdminRoute'
@@ -140,6 +141,7 @@ const App = () => {
           <AdminRoute path='/admin/count-sessions' exact component={StockCountHubScreen} />
           <AdminRoute path='/admin/unit-labels' component={StockCountHubScreen} />
           <AdminRoute path='/admin/forecast' component={ForecastScreen} />
+          <AdminRoute path='/admin/einvoices' component={AdminEInvoicesScreen} />
           <AdminRoute path='/admin/aging-stock' component={AgingStockScreen} />
           <AdminRoute path='/admin/stock-check/:id' component={StockCheckScreen} />
           <AdminRoute path='/admin/voucher/new' component={VoucherEditScreen} />

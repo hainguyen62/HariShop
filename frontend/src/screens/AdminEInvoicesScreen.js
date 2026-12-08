@@ -4,6 +4,7 @@ import { useSelector } from 'react-redux'
 import Meta from '../components/Meta'
 import Message from '../components/Message'
 import Loader from '../components/Loader'
+import VatSummaryCard from '../components/VatSummaryCard'
 import { fetchEInvoices, issueEInvoice, cancelEInvoice, downloadEInvoicePdf, fetchTaxSettings, saveTaxSettings } from '../actions/eInvoiceActions'
 
 const cardStyle = { background: '#1a1a2e', border: '1px solid rgba(51,255,204,0.15)', borderRadius: 16, padding: 20, marginBottom: 24 }
@@ -19,7 +20,7 @@ const STATUS = {
   cancelled: { label: 'Đã hủy', color: '#8a8fa3' },
 }
 
-const inputStyle = { background: '#0f0f23', color: '#eef0f7', border: '1px solid rgba(51,255,204,0.35)', borderRadius: 8, padding: '6px 10px' }
+const inputStyle = { colorScheme: 'dark', background: '#0f0f23', color: '#eef0f7', border: '1px solid rgba(51,255,204,0.35)', borderRadius: 8, padding: '6px 10px' }
 
 const TaxSettingsCard = ({ token }) => {
   const [mode, setMode] = useState('deduction')
@@ -151,6 +152,7 @@ const AdminEInvoicesScreen = () => {
       <p style={{ color: '#b8bcc8', fontSize: 13 }}>
         Khách gửi yêu cầu từ trang chi tiết đơn hàng, cửa hàng bấm Phát hành để lập hóa đơn. Mặc định dùng nhà cung cấp mô phỏng, hóa đơn có ghi rõ không có giá trị pháp lý.
       </p>
+      <VatSummaryCard token={token} />
       <TaxSettingsCard token={token} />
       <div style={cardStyle}>
         <div style={{ marginBottom: 12 }}>
@@ -172,7 +174,7 @@ const AdminEInvoicesScreen = () => {
                 {data && data.items.length === 0 && <tr><td colSpan={6} style={{ ...td, color: '#8a8fa3' }}>Chưa có yêu cầu nào.</td></tr>}
                 {data && data.items.map((inv) => (
                   <tr key={inv._id} style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-                    <td style={td}><Link to={`/order/${inv.orderId}`}>{inv.orderCode}</Link></td>
+                    <td style={td}><Link to={`/order/${inv.orderId}`} style={{ color: '#33FFCC' }}>{inv.orderCode}</Link></td>
                     <td style={td}>
                       {inv.buyer.name}
                       {inv.buyer.taxCode && <div style={{ color: '#8a8fa3' }}>MST {inv.buyer.taxCode}</div>}

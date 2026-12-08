@@ -65,3 +65,33 @@ export const validateTaxSettings = (input = {}) => {
   rates.sort((a, b) => a.from.localeCompare(b.from))
   return { ok: errors.length === 0, errors, value: { mode, rates } }
 }
+
+// Tổng hợp doanh thu và thuế GTGT của một danh sách đơn, mỗi đơn tính theo mức thuế tại ngày tính thuế của nó
+export const summarizeVat = (orders, settings, now = new Date()) => {
+  const byRate = new Map()
+  let gross = 0
+  let net = 0
+  let vat = 0
+  for (const order of orders) {
+    const { ratePct } = resolveVat(order, settings, now)
+    const g = Math.round(Number(order.totalPrice) || 0)
+    const n = Math.round(g / (1 + ratePct / 100))
+    const row = byRate.get(ratePct) || { ratePct, orderCount: 0, gross: 0, net: 0, vat: 0 }
+    row.orderCount += 1
+    row.gross += g
+    row.net += n
+    row.vat += g - n
+    byRate.set(ratePct, row)
+    gross += g
+    net += n
+    vat += g - n
+  }
+  return {
+    mode: settings && settings.mode === 'none' ? 'none' : 'deduction',
+    orderCount: orders.length,
+    gross,
+    net,
+    vat,
+    byRate: [...byRate.values()].sort((a, b) => a.ratePct - b.ratePct),
+  }
+}

@@ -114,13 +114,6 @@ const Header = () => {
                       <i className='fas fa-user me-2'></i>Hồ sơ
                     </NavDropdown.Item>
                   </LinkContainer>
-                  {!userInfo.isAdmin && (
-                    <LinkContainer to='/my-returns'>
-                      <NavDropdown.Item className="dropdown-item-pro">
-                        <i className='fas fa-undo me-2'></i>Đổi trả và bảo hành
-                      </NavDropdown.Item>
-                    </LinkContainer>
-                  )}
                   <NavDropdown.Item onClick={logoutHandler} className="dropdown-item-pro">
                     <i className='fas fa-sign-out-alt me-2'></i>Đăng xuất
                   </NavDropdown.Item>
@@ -155,11 +148,6 @@ const Header = () => {
                       <i className='fas fa-shopping-bag me-2'></i>Đơn Hàng
                     </NavDropdown.Item>
                   </LinkContainer>
-                  <LinkContainer to='/admin/returns'>
-                    <NavDropdown.Item className="dropdown-item-pro">
-                      <i className='fas fa-undo me-2'></i>Đổi Trả / Bảo Hành
-                    </NavDropdown.Item>
-                  </LinkContainer>
                   <LinkContainer to='/admin/revenue'>
                     <NavDropdown.Item className="dropdown-item-pro">
                       <i className='fas fa-chart-line me-2'></i>Thống Kê
@@ -173,6 +161,11 @@ const Header = () => {
                   <LinkContainer to='/admin/forecast'>
                     <NavDropdown.Item className="dropdown-item-pro">
                       <i className='fas fa-chart-area me-2'></i>Dự Báo Nhập Hàng
+                    </NavDropdown.Item>
+                  </LinkContainer>
+                  <LinkContainer to='/admin/einvoices'>
+                    <NavDropdown.Item className="dropdown-item-pro">
+                      <i className='fas fa-file-invoice-dollar me-2'></i>Hóa Đơn Điện Tử
                     </NavDropdown.Item>
                   </LinkContainer>
                   <LinkContainer to='/admin/aging-stock'>

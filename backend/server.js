@@ -31,6 +31,7 @@ import settingsRoutes from './routes/settingsRoutes.js'
 import importRoutes from './routes/importRoutes.js'
 import stockCountRoutes from './routes/stockCountRoutes.js'
 import forecastRoutes from './routes/forecastRoutes.js'
+import eInvoiceRoutes from './routes/eInvoiceRoutes.js'
 import inventoryRoutes from './routes/inventoryRoutes.js'
 import unitRoutes from './routes/unitRoutes.js'
 import countSessionRoutes from './routes/countSessionRoutes.js'
@@ -227,6 +228,7 @@ app.use('/api/settings', settingsRoutes)
 app.use('/api/imports', importRoutes)
 app.use('/api/stockcounts', stockCountRoutes)
 app.use('/api/forecast', forecastRoutes)
+app.use('/api/einvoices', eInvoiceRoutes)
 app.use('/api/inventory', inventoryRoutes)
 app.use('/api/units', unitRoutes)
 app.use('/api/count-sessions', countSessionRoutes)

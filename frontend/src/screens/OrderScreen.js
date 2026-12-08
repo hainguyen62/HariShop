@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import axios from 'axios'
 import { Row, Col } from 'react-bootstrap'
 import { useDispatch, useSelector } from 'react-redux'
 import Message from '../components/Message'
@@ -25,6 +24,7 @@ import {
 } from '../actions/orderActions'
 import { deleteOrderByAdmin } from '../actions/orderAdminActions'
 import OrderExportPanel from '../components/OrderExportPanel'
+import EInvoicePanel from '../components/EInvoicePanel'
 import { unlockCod } from '../actions/userActions'
 import ConfirmDeleteModal from '../components/ConfirmDeleteModal'
 
@@ -190,7 +190,7 @@ const StatusBadge = ({ children, color = '#33FFCC' }) => (
     display: 'inline-flex', alignItems: 'center', gap: '6px',
     background: `${color}18`, border: `1px solid ${color}`,
     color, borderRadius: '20px', padding: '4px 14px',
-    fontSize: '13px', fontWeight: '600', whiteSpace: 'nowrap',
+    fontSize: '13px', fontWeight: '600',
   }}>
     {children}
   </span>
@@ -701,7 +701,6 @@ const OrderScreen = ({ match, history }) => {
   const userLogin = useSelector((state) => state.userLogin)
   const { userInfo } = userLogin
 
-  const [imeis, setImeis] = useState([])
   const [cancelReason, setCancelReason] = useState('')
   const [showCancelForm, setShowCancelForm] = useState(false)
   const [showConfirmDeleteOrder, setShowConfirmDeleteOrder] = useState(false)
@@ -785,15 +784,6 @@ const OrderScreen = ({ match, history }) => {
       dispatch(getOrderDetails(orderId))
     }
   }, [dispatch, successCodPayment, orderId])
-
-  // IMEI các máy đã giao, chỉ chủ đơn và admin xem được
-  const imeiDelivered = !!(order && order.isDelivered)
-  useEffect(() => {
-    if (!imeiDelivered || !userInfo) return
-    axios.get(`/api/returns/order-imeis/${orderId}`, { headers: { Authorization: `Bearer ${userInfo.token}` } })
-      .then(({ data }) => setImeis(data))
-      .catch(() => {})
-  }, [imeiDelivered, orderId, userInfo])
 
   const deliverHandler = () => {
     if (window.confirm('Xác nhận đã giao hàng?')) dispatch(deliverOrder(order))
@@ -898,12 +888,12 @@ const OrderScreen = ({ match, history }) => {
   }
 
   const sendInvoiceHandler = async () => {
-    if (!window.confirm(`Gửi hoá đơn PDF tới email ${order.user?.email || 'của khách'}?`)) return
+    if (!window.confirm(`Gửi phiếu bán hàng PDF tới email ${order.user?.email || 'của khách'}?`)) return
     setInvoiceBusy('send')
     setInvoiceMessage(null)
     try {
       const info = await sendInvoiceEmail(orderId, userInfo.token)
-      setInvoiceMessage({ variant: 'success', text: `Đã gửi hoá đơn tới ${info.invoiceSentTo}` })
+      setInvoiceMessage({ variant: 'success', text: `Đã gửi phiếu bán hàng tới ${info.invoiceSentTo}` })
       dispatch(getOrderDetails(orderId))
     } catch (e) {
       setInvoiceMessage({ variant: 'danger', text: e.message })
@@ -1059,18 +1049,10 @@ const OrderScreen = ({ match, history }) => {
                   </Link>
                   {item.color && <div style={{ color: '#b8bcc8', fontSize: '12px', marginTop: '2px' }}>Màu: {item.color}</div>}
                   <div style={{ color: '#b8bcc8', fontSize: '13px', marginTop: '2px' }}>x{item.qty}</div>
-                  {imeis.filter((m) => m.itemIndex === index && m.imei).map((m) => (
-                    <div key={m.code} style={{ color: '#b8bcc8', fontSize: '12px', marginTop: '2px', fontFamily: 'monospace' }}>IMEI: {m.imei}</div>
-                  ))}
                 </div>
                 <div style={{ textAlign: 'right', flexShrink: 0 }}>
                   <div style={{ color: '#33FFCC', fontWeight: '700', fontSize: '15px' }}>{(item.qty * item.price).toLocaleString('vi-VN')}đ</div>
                   <div style={{ color: '#b8bcc8', fontSize: '12px' }}>{item.price.toLocaleString('vi-VN')}đ / cái</div>
-                  {order.isDelivered && !order.isCancelled && userInfo && !userInfo.isAdmin && (
-                    <Link to={`/doi-tra/${order._id}?item=${index}`} style={{ display: 'inline-block', marginTop: '8px', background: '#33FFCC', color: '#0f0f23', borderRadius: '8px', padding: '6px 12px', fontSize: '12px', fontWeight: '700', textDecoration: 'none', whiteSpace: 'nowrap' }}>
-                      <i className='fas fa-undo me-1'></i>Đổi trả hoặc bảo hành
-                    </Link>
-                  )}
                 </div>
               </div>
             ))}
@@ -1229,11 +1211,11 @@ const OrderScreen = ({ match, history }) => {
             </div>
           )}
 
-          {/* MỚI: Hoá đơn, khách tải PDF; admin tải và gửi qua email */}
+          {/* Phiếu bán hàng nội bộ, khách tải PDF; admin tải và gửi qua email */}
           {(isOwner || userInfo?.isAdmin) && canIssueInvoice() && (
             <div style={sectionStyle}>
               <h5 style={{ color: '#33FFCC', fontWeight: '700', marginBottom: '16px' }}>
-                <i className='fas fa-file-invoice me-2'></i>Hoá đơn
+                <i className='fas fa-file-invoice me-2'></i>Phiếu bán hàng
               </h5>
               {invoiceMessage && <Message variant={invoiceMessage.variant}>{invoiceMessage.text}</Message>}
               <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
@@ -1241,14 +1223,14 @@ const OrderScreen = ({ match, history }) => {
                   onClick={downloadInvoiceHandler} disabled={invoiceBusy !== ''}
                   style={{ background: 'transparent', border: '1px solid #33FFCC', color: '#33FFCC', borderRadius: '10px', padding: '10px 22px', fontSize: '14px', fontWeight: '600', cursor: invoiceBusy ? 'wait' : 'pointer', opacity: invoiceBusy ? 0.6 : 1 }}
                 >
-                  <i className='fas fa-download me-2'></i>{invoiceBusy === 'download' ? 'Đang tạo...' : 'Tải hoá đơn PDF'}
+                  <i className='fas fa-download me-2'></i>{invoiceBusy === 'download' ? 'Đang tạo...' : 'Tải phiếu bán hàng PDF'}
                 </button>
                 {userInfo?.isAdmin && (
                   <button
                     onClick={sendInvoiceHandler} disabled={invoiceBusy !== ''}
                     style={{ background: '#33FFCC', border: 'none', color: '#0f0f23', borderRadius: '10px', padding: '10px 22px', fontSize: '14px', fontWeight: '700', cursor: invoiceBusy ? 'wait' : 'pointer', opacity: invoiceBusy ? 0.6 : 1 }}
                   >
-                    <i className='fas fa-envelope me-2'></i>{invoiceBusy === 'send' ? 'Đang gửi...' : 'Gửi hoá đơn qua email'}
+                    <i className='fas fa-envelope me-2'></i>{invoiceBusy === 'send' ? 'Đang gửi...' : 'Gửi phiếu bán hàng qua email'}
                   </button>
                 )}
               </div>
@@ -1261,6 +1243,10 @@ const OrderScreen = ({ match, history }) => {
                 </div>
               )}
             </div>
+          )}
+
+          {(isOwner || userInfo?.isAdmin) && canIssueInvoice() && (
+            <EInvoicePanel orderId={order._id} token={userInfo.token} canIssue={canIssueInvoice()} />
           )}
 
           {/* ── MỚI (B1): HẠN CHẾ COD - Admin xem trạng thái & mở khóa thủ công ── */}

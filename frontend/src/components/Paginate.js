@@ -1,8 +1,38 @@
-import React from 'react'
+import React, { useState } from 'react'
+import { useHistory } from 'react-router-dom'
 import { Pagination } from 'react-bootstrap'
 import { LinkContainer } from 'react-router-bootstrap'
 
 const Paginate = ({ pages, page, isAdmin = false, keyword = '', onPageChange }) => {
+  const history = useHistory()
+  const [jump, setJump] = useState('')
+
+  const goTo = (e) => {
+    e.preventDefault()
+    const target = Math.min(Math.max(parseInt(jump, 10) || 0, 1), pages)
+    setJump('')
+    if (target === page) return
+    if (onPageChange) onPageChange(target)
+    else history.push(buildPath(target))
+  }
+
+  // Trang đầu, trang cuối và 2 trang liền kề trang hiện tại, phần còn lại thu gọn thành "..."
+  const visiblePages = () => {
+    const keep = new Set([1, pages])
+    for (let i = page - 2; i <= page + 2; i++) if (i >= 1 && i <= pages) keep.add(i)
+    const sorted = [...keep].sort((a, b) => a - b)
+    const out = []
+    sorted.forEach((n, idx) => {
+      if (idx > 0) {
+        const gap = n - sorted[idx - 1]
+        if (gap === 2) out.push(n - 1)
+        else if (gap > 2) out.push(`gap-${n}`)
+      }
+      out.push(n)
+    })
+    return out
+  }
+
   const buildPath = (p) => {
     if (isAdmin) return `/admin/productlist/${p}`
     return keyword ? `/search/${keyword}/page/${p}` : `/page/${p}`
@@ -59,13 +89,15 @@ const Paginate = ({ pages, page, isAdmin = false, keyword = '', onPageChange }) 
             )}
           </Nav>
 
-          {[...Array(pages).keys()].map((x) => (
-            <Nav key={x + 1} to={x + 1}>
-              {(onClick) => (
-                <Pagination.Item active={x + 1 === page} onClick={onClick}>{x + 1}</Pagination.Item>
-              )}
-            </Nav>
-          ))}
+          {visiblePages().map((n) =>
+            typeof n === 'string' ? (
+              <Pagination.Ellipsis key={n} disabled />
+            ) : (
+              <Nav key={n} to={n}>
+                {(onClick) => <Pagination.Item active={n === page} onClick={onClick}>{n}</Pagination.Item>}
+              </Nav>
+            )
+          )}
 
           <Nav to={Math.min(page + 1, pages)}>
             {(onClick) => (
@@ -83,6 +115,21 @@ const Paginate = ({ pages, page, isAdmin = false, keyword = '', onPageChange }) 
             )}
           </Nav>
         </Pagination>
+        <form onSubmit={goTo} className='d-flex align-items-center mb-3' style={{ gap: 8, color: '#b8bcc8', fontSize: 13 }}>
+          <span>Đến trang</span>
+          <input
+            type='number'
+            min={1}
+            max={pages}
+            value={jump}
+            onChange={(e) => setJump(e.target.value)}
+            placeholder={`${page}`}
+            aria-label='Nhập số trang'
+            style={{ colorScheme: 'dark', width: 70, background: '#0f0f23', color: '#eef0f7', border: '1px solid rgba(51,255,204,0.35)', borderRadius: 8, padding: '4px 8px' }}
+          />
+          <span>/ {pages}</span>
+          <button type='submit' className='btn btn-sm btn-outline-info'>Đi</button>
+        </form>
       </>
     )
   )

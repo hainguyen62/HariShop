@@ -15,6 +15,7 @@ const th = { padding: '10px 8px', textAlign: 'left', whiteSpace: 'nowrap', userS
 const td = { padding: '10px 8px' }
 const badge = (color) => ({ border: `1px solid ${color}`, color, borderRadius: 10, padding: '0 7px', fontSize: 11, whiteSpace: 'nowrap' })
 const PAGE_SIZE = 10
+const DEMO_PAGE_SIZE = 5
 const money = (n) => `${(Number(n) || 0).toLocaleString('vi-VN')}đ`
 
 const STATUS = {
@@ -66,15 +67,17 @@ const LineChart = ({ values, forecast = [], height = 170 }) => {
   const pad = 28
   const all = [...values, ...forecast]
   const max = Math.max(...all, 1)
+  const maxLabel = Math.round(max).toLocaleString('vi-VN')
+  const padL = Math.max(pad, maxLabel.length * 6 + 16)
   const n = all.length
-  const x = (i) => pad + (n <= 1 ? 0 : (i * (width - pad * 2)) / (n - 1))
+  const x = (i) => padL + (n <= 1 ? 0 : (i * (width - padL - pad)) / (n - 1))
   const y = (v) => height - pad - (v / max) * (height - pad * 2)
   const line = (arr, offset) => arr.map((v, i) => `${x(i + offset)},${y(v)}`).join(' ')
   const bridge = forecast.length && values.length ? [values[values.length - 1], ...forecast] : forecast
   return (
     <svg viewBox={`0 0 ${width} ${height}`} style={{ width: '100%', height: 'auto' }}>
-      <line x1={pad} y1={height - pad} x2={width - pad} y2={height - pad} stroke='rgba(255,255,255,0.2)' />
-      <text x={4} y={y(max) + 4} fill='#8a8fa3' fontSize='10'>{Math.round(max).toLocaleString('vi-VN')}</text>
+      <line x1={padL} y1={height - pad} x2={width - pad} y2={height - pad} stroke='rgba(255,255,255,0.2)' />
+      <text x={4} y={y(max) + 4} fill='#8a8fa3' fontSize='10'>{maxLabel}</text>
       <text x={4} y={height - pad + 4} fill='#8a8fa3' fontSize='10'>0</text>
       {values.length > 0 && <polyline points={line(values, 0)} fill='none' stroke='#33FFCC' strokeWidth='2' />}
       {forecast.length > 0 && <polyline points={line(bridge, values.length - 1)} fill='none' stroke='#ffd166' strokeWidth='2' strokeDasharray='5 4' />}
@@ -150,8 +153,9 @@ const ForecastScreen = () => {
     })
   }, [data.rows, filters, sort])
 
-  const pages = Math.max(Math.ceil(shown.length / PAGE_SIZE), 1)
-  const pageRows = shown.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
+  const pageSize = data.demo ? DEMO_PAGE_SIZE : PAGE_SIZE
+  const pages = Math.max(Math.ceil(shown.length / pageSize), 1)
+  const pageRows = shown.slice((page - 1) * pageSize, page * pageSize)
 
   const onSort = (key) => {
     setSort((s) => (s.key !== key ? { key, dir: 'desc' } : s.dir === 'desc' ? { key, dir: 'asc' } : { key: null, dir: 'desc' }))
@@ -349,6 +353,15 @@ const ForecastScreen = () => {
                           {r.correctedWeeks > 0 && <span style={badge('#ffd166')} title='Số bán những tuần hết hàng đã được bù lại'>bù {r.correctedWeeks} tuần hết hàng</span>}
                           {r.variantAlert && <span style={badge('#ff9f6b')} title='Tổng tồn còn nhưng có màu sắp hết'>lệch màu</span>}
                         </div>
+                        {r.variants.length > 1 && (
+                          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 4 }}>
+                            {r.variants.map((v) => (
+                              <span key={v.color} style={badge(v.suggestedQty > 0 ? '#ffd166' : '#4cdb80')} title={`${v.color}: tồn ${v.stock}, điểm đặt hàng ${v.reorderPoint}`}>
+                                {v.suggestedQty > 0 ? `${v.color}: nhập ${v.suggestedQty}` : `${v.color}: còn ${v.stock}`}
+                              </span>
+                            ))}
+                          </div>
+                        )}
                       </td>
                       <td style={td}>{r.stock}</td>
                       <td style={{ ...td, color: r.onOrder > 0 ? '#b794f6' : '#8a8fa3' }}>{r.onOrder || '—'}</td>
@@ -382,38 +395,52 @@ const ForecastScreen = () => {
         <Modal.Body style={{ background: '#14142a', color: '#e0e0e0' }}>
           {detailLoading || !detail?.history ? <Loader /> : (
             <>
-              <h6 style={{ color: '#33FFCC' }}>Số máy bán mỗi tuần ({detail.history.length} tuần gần nhất) và dự báo 4 tuần tới</h6>
-              <LineChart values={detail.history.map((h) => h.adjustedQty)} forecast={detail.forecast} />
-              <div style={{ fontSize: 12, color: '#8a8fa3', marginBottom: 14 }}>
-                Nét liền là số bán dùng để dự báo, nét đứt là dự báo.
-                {detail.correctedWeeks > 0 && ` Đã bù ${detail.correctedWeeks} trong ${detail.stockoutWeeks} tuần hết hàng, số bán thô các tuần đó là ${detail.history.filter((h) => h.stockout).map((h) => h.qty).join(', ')}.`}
-                {detail.pattern?.intermittent && ` Nhu cầu thưa (trung bình ${detail.pattern.adi} tuần mới có một lần bán).`}
-                {detail.rmse !== null && ` Sai số dự báo (RMSE) ${detail.rmse} máy/tuần, dùng để tính tồn an toàn ${detail.safetyStock} máy.`}
+              <div style={{ background: 'rgba(255,209,102,0.08)', border: '1px solid rgba(255,209,102,0.35)', borderRadius: 10, padding: '10px 14px', marginBottom: 16, fontSize: 14 }}>
+                <div style={{ fontWeight: 700, color: detail.suggestedQty > 0 ? '#ffd166' : '#4cdb80' }}>
+                  {detail.suggestedQty > 0
+                    ? `Nên nhập ${detail.suggestedQty} máy${detail.variants.length > 1 ? `: ${detail.variants.filter((v) => v.suggestedQty > 0).map((v) => `${v.color} ${v.suggestedQty}`).join(', ')}` : ''}.`
+                    : 'Chưa cần nhập thêm.'}
+                </div>
+                <div style={{ color: '#b8bcc8', fontSize: 13, marginTop: 4 }}>
+                  Mỗi tuần bán khoảng {detail.weeklyForecast} máy. Kho còn {detail.stock} máy{detail.daysOfCover !== null ? `, đủ bán khoảng ${detail.daysOfCover} ngày` : ''}
+                  {detail.onOrder > 0 ? `, đang về thêm ${detail.onOrder} máy` : ''}. Đặt hàng xong phải chờ khoảng {data.params?.leadDays} ngày hàng mới về.
+                </div>
               </div>
 
               {detail.variants.length > 0 && (
                 <>
-                  <h6 style={{ color: '#33FFCC' }}>Gợi ý nhập theo màu</h6>
+                  <h6 style={{ color: '#33FFCC' }}>Từng màu</h6>
                   <table style={{ width: '100%', fontSize: 13, marginBottom: 16 }}>
                     <thead>
-                      <tr style={{ color: '#8a8fa3' }}><th>Màu</th><th>Tỷ trọng bán</th><th>Tồn</th><th>Đang về</th><th>Điểm đặt hàng</th><th>Nên nhập</th><th>Trạng thái</th></tr>
+                      <tr style={{ color: '#8a8fa3' }}><th>Màu</th><th>Còn trong kho</th><th>Đang về</th><th>Bán mỗi tuần</th><th>Đủ bán (ngày)</th><th>Nên nhập</th><th>Tình trạng</th></tr>
                     </thead>
                     <tbody>
-                      {detail.variants.map((v) => (
-                        <tr key={v.color} style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-                          <td style={{ padding: '5px 0' }}>{v.color}</td>
-                          <td>{v.share}%</td>
-                          <td>{v.stock}</td>
-                          <td>{v.onOrder || '—'}</td>
-                          <td>{v.reorderPoint}</td>
-                          <td style={{ fontWeight: 700, color: v.suggestedQty > 0 ? '#ffd166' : '#8a8fa3' }}>{v.suggestedQty}</td>
-                          <td style={{ color: STATUS[v.status].color }}>{STATUS[v.status].label}</td>
-                        </tr>
-                      ))}
+                      {detail.variants.map((v) => {
+                        const weekly = (detail.weeklyForecast * v.share) / 100
+                        return (
+                          <tr key={v.color} style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+                            <td style={{ padding: '5px 0' }}>{v.color}</td>
+                            <td>{v.stock}</td>
+                            <td>{v.onOrder || '—'}</td>
+                            <td>{weekly.toFixed(1)}</td>
+                            <td>{weekly > 0 ? Math.round((v.stock / weekly) * 7) : '—'}</td>
+                            <td style={{ fontWeight: 700, color: v.suggestedQty > 0 ? '#ffd166' : '#8a8fa3' }}>{v.suggestedQty}</td>
+                            <td style={{ color: STATUS[v.status].color }}>{STATUS[v.status].label}</td>
+                          </tr>
+                        )
+                      })}
                     </tbody>
                   </table>
                 </>
               )}
+
+              <h6 style={{ color: '#33FFCC' }}>Số máy bán mỗi tuần ({detail.history.length} tuần gần nhất) và dự báo 4 tuần tới</h6>
+              <LineChart values={detail.history.map((h) => h.adjustedQty)} forecast={detail.forecast} />
+              <div style={{ fontSize: 12, color: '#8a8fa3', marginBottom: 14 }}>
+                Đường liền là số đã bán, đường đứt là dự báo.
+                {detail.correctedWeeks > 0 && ` Có ${detail.stockoutWeeks} tuần hết hàng nên số bán những tuần đó đã được cộng bù cho sát nhu cầu thật (số bán ghi nhận ban đầu: ${detail.history.filter((h) => h.stockout).map((h) => h.qty).join(', ')}).`}
+                {detail.pattern?.intermittent && ` Sản phẩm này bán thưa, trung bình ${detail.pattern.adi} tuần mới có một lần bán.`}
+              </div>
 
               <h6 style={{ color: '#33FFCC' }}>Hàng đã đặt chưa về</h6>
               {detail.inbound.length === 0 && <div style={{ color: '#8a8fa3', fontSize: 13, marginBottom: 8 }}>Chưa có đơn đặt hàng nào đang mở.</div>}
@@ -440,17 +467,29 @@ const ForecastScreen = () => {
                 </form>
               )}
 
-              <h6 style={{ color: '#33FFCC' }}>So sánh phương pháp (sai số trung bình tuyệt đối, càng nhỏ càng tốt)</h6>
-              <table style={{ width: '100%', fontSize: 13, marginBottom: 16 }}>
-                <tbody>
-                  {detail.candidates.map((c) => (
-                    <tr key={c.id} style={{ color: c.id === detail.method ? '#ffd166' : undefined, fontWeight: c.id === detail.method ? 700 : 400 }}>
-                      <td style={{ padding: '4px 0' }}>{c.label}{c.id === detail.method ? ' (được chọn)' : ''}</td>
-                      <td style={{ textAlign: 'right' }}>{c.mae === null ? 'chưa đủ dữ liệu' : c.mae}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <details style={{ marginBottom: 16 }}>
+                <summary style={{ color: '#33FFCC', cursor: 'pointer', fontWeight: 600 }}>Xem cách tính</summary>
+                <div style={{ fontSize: 13, color: '#b8bcc8', marginTop: 8 }}>
+                  {detail.rmse !== null && (
+                    <p>Dự báo thường lệch khoảng {detail.rmse} máy mỗi tuần so với thực tế, nên hệ thống giữ thêm {detail.safetyStock} máy dự phòng (gọi là tồn an toàn) để không bị hết hàng khi bán nhanh hơn dự báo.</p>
+                  )}
+                  <p>Khi tồn kho xuống dưới {detail.reorderPoint} máy (điểm đặt hàng) thì nên đặt thêm, vì lúc đó chỉ đủ bán trong thời gian chờ hàng về cộng phần dự phòng.</p>
+                  {detail.variants.length > 1 && (
+                    <p>Số lượng chia theo màu dựa trên tỷ lệ bán gần đây: {detail.variants.map((v) => `${v.color} ${v.share}%`).join(', ')}. Điểm đặt hàng từng màu: {detail.variants.map((v) => `${v.color} ${v.reorderPoint}`).join(', ')}.</p>
+                  )}
+                  <p style={{ marginBottom: 6 }}>Hệ thống thử nhiều cách dự báo trên số bán cũ rồi chọn cách ít lệch nhất. Con số bên phải là độ lệch trung bình (máy/tuần), càng nhỏ càng chính xác.</p>
+                  <table style={{ width: '100%', fontSize: 13 }}>
+                    <tbody>
+                      {detail.candidates.map((c) => (
+                        <tr key={c.id} style={{ color: c.id === detail.method ? '#ffd166' : undefined, fontWeight: c.id === detail.method ? 700 : 400 }}>
+                          <td style={{ padding: '4px 0' }}>{c.label}{c.id === detail.method ? ' (được chọn)' : ''}</td>
+                          <td style={{ textAlign: 'right' }}>{c.mae === null ? 'chưa đủ dữ liệu' : c.mae}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </details>
 
               <h6 style={{ color: '#33FFCC' }}>Giá nhập</h6>
               {detail.costPoints.length === 0 ? (
@@ -460,7 +499,8 @@ const ForecastScreen = () => {
                   <LineChart values={detail.costPoints.map((p) => p.price)} forecast={detail.costTrend.nextMonthEstimate ? [detail.costTrend.nextMonthEstimate] : []} />
                   <div style={{ fontSize: 13 }}>
                     Lần nhập gần nhất {money(detail.costTrend.lastPrice)}
-                    {detail.costTrend.nextMonthEstimate !== null && <>, ước tính tháng tới khoảng {money(detail.costTrend.nextMonthEstimate)} (hồi quy tuyến tính trên {detail.costTrend.points} lần nhập, R² = {detail.costTrend.r2})</>}
+                    {detail.costTrend.changePerMonthPct !== null && <>, giá {TREND[detail.costTrend.direction].label.toLowerCase()} khoảng {detail.costTrend.changePerMonthPct > 0 ? '+' : ''}{detail.costTrend.changePerMonthPct}% mỗi tháng</>}
+                    {detail.costTrend.nextMonthEstimate !== null && <>. Ước tính tháng tới khoảng {money(detail.costTrend.nextMonthEstimate)}, tính từ {detail.costTrend.points} lần nhập gần đây</>}
                   </div>
                 </>
               )}

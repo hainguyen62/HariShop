@@ -1,4 +1,4 @@
-import { DEFAULT_RATES, rateAt, resolveVat, taxDateOf, validateTaxSettings, vnDateString } from '../utils/vat.js'
+import { DEFAULT_RATES, rateAt, resolveVat, summarizeVat, taxDateOf, validateTaxSettings, vnDateString } from '../utils/vat.js'
 
 describe('rateAt với bảng mặc định', () => {
   it('trước 01/7/2025 là 10%, từ 01/7/2025 đến hết 31/12/2026 là 8%, từ 01/01/2027 là 10%', () => {
@@ -68,5 +68,29 @@ describe('validateTaxSettings', () => {
 
   it('chế độ lạ coi là khấu trừ', () => {
     expect(validateTaxSettings({ mode: 'abc', rates: [{ from: '2027-01-01', ratePct: 8 }] }).value.mode).toBe('deduction')
+  })
+})
+
+describe('summarizeVat', () => {
+  const settings = { mode: 'deduction', rates: DEFAULT_RATES }
+  const order = (totalPrice, deliveredAt) => ({ totalPrice, deliveredAt: new Date(deliveredAt) })
+
+  test('mỗi đơn tính theo thuế suất tại ngày giao và gộp theo mức thuế', () => {
+    const r = summarizeVat([order(10800000, '2026-08-01T05:00:00Z'), order(1080000, '2026-09-10T05:00:00Z'), order(1100000, '2027-02-01T05:00:00Z')], settings)
+    expect(r.orderCount).toBe(3)
+    expect(r.gross).toBe(12980000)
+    expect(r.byRate.map((x) => x.ratePct)).toEqual([8, 10])
+    expect(r.byRate[0]).toMatchObject({ orderCount: 2, gross: 11880000, net: 11000000, vat: 880000 })
+    expect(r.byRate[1]).toMatchObject({ orderCount: 1, gross: 1100000, net: 1000000, vat: 100000 })
+    expect(r.net + r.vat).toBe(r.gross)
+  })
+
+  test('chế độ không tách VAT cho thuế bằng 0', () => {
+    const r = summarizeVat([order(5000000, '2026-08-01T05:00:00Z')], { mode: 'none', rates: DEFAULT_RATES })
+    expect(r).toMatchObject({ mode: 'none', gross: 5000000, net: 5000000, vat: 0 })
+  })
+
+  test('danh sách rỗng', () => {
+    expect(summarizeVat([], settings)).toMatchObject({ orderCount: 0, gross: 0, net: 0, vat: 0, byRate: [] })
   })
 })

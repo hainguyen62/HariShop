@@ -16,6 +16,6 @@ const inventorySettingSchema = mongoose.Schema(
 const InventorySetting = mongoose.model('InventorySetting', inventorySettingSchema)
 
 export const getInventorySettings = async () =>
-  InventorySetting.findOneAndUpdate({ key: 'inventory' }, { $setOnInsert: { key: 'inventory' } }, { new: true, upsert: true })
+  InventorySetting.findOneAndUpdate({ key: 'inventory' }, { $setOnInsert: { key: 'inventory' } }, { returnDocument: 'after', upsert: true })
 
 export default InventorySetting

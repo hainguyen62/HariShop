@@ -1,6 +1,5 @@
 import axios from 'axios'
 import React, { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
 import { Form, Button } from 'react-bootstrap'
 import { useDispatch, useSelector } from 'react-redux'
 import Message from '../components/Message'
@@ -8,6 +7,7 @@ import Loader from '../components/Loader'
 import FormContainer from '../components/FormContainer'
 import { createProduct } from '../actions/productActions'
 import { PRODUCT_CREATE_RESET } from '../constants/productConstants'
+import BackButton from '../components/BackButton'
 
 const inputStyle = {
   background: '#0f0f23',
@@ -259,9 +259,7 @@ const ProductAddScreen = ({ history }) => {
 
   return (
     <>
-      <Link to='/admin/productlist' className='btn btn-light my-3'>
-        Go Back
-      </Link>
+      <BackButton fallback='/admin/productlist' />
       <FormContainer>
         <h1>Thêm Sản Phẩm Mới</h1>
         <div style={{ marginBottom: 18, fontSize: 14, opacity: 0.9 }}>

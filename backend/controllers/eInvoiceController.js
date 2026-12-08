@@ -4,7 +4,7 @@ import Order from '../models/orderModel.js'
 import EInvoice from '../models/eInvoiceModel.js'
 import { canIssueInvoice } from '../utils/invoice.js'
 import { validateBuyer, buildInvoiceLines, canCancel } from '../utils/eInvoice.js'
-import { resolveVat, validateTaxSettings, DEFAULT_RATES } from '../utils/vat.js'
+import { resolveVat, validateTaxSettings, summarizeVat, DEFAULT_RATES } from '../utils/vat.js'
 import TaxSetting from '../models/taxSettingModel.js'
 import { buildEInvoicePdf } from '../utils/eInvoicePdf.js'
 import { getProvider } from '../services/einvoice/index.js'
@@ -81,7 +81,7 @@ const requestInvoice = asyncHandler(async (req, res) => {
   const data = { order: order._id, buyer: check.value, status: 'requested', ...body, requestedBy: req.user._id, errorMessage: '' }
   // Hóa đơn đã hủy được lập lại trên cùng bản ghi vì mỗi đơn chỉ có một bản ghi
   const inv = existing
-    ? await EInvoice.findOneAndUpdate({ _id: existing._id, status: 'cancelled' }, { $set: { ...data, invoiceNo: '', lookupCode: '', issuedAt: null, cancelledAt: null, cancelReason: '' } }, { new: true })
+    ? await EInvoice.findOneAndUpdate({ _id: existing._id, status: 'cancelled' }, { $set: { ...data, invoiceNo: '', lookupCode: '', issuedAt: null, cancelledAt: null, cancelReason: '' } }, { returnDocument: 'after' })
     : await EInvoice.create(data)
   if (!inv) fail(res, 409, 'Đơn hàng này đã có yêu cầu hoặc hóa đơn')
   res.status(201).json(view(inv, order))
@@ -103,7 +103,7 @@ const issueInvoice = asyncHandler(async (req, res) => {
   const inv = await EInvoice.findOneAndUpdate(
     { _id: req.params.id, status: { $in: ['requested', 'failed'] } },
     { $set: { status: 'issuing', errorMessage: '' } },
-    { new: true }
+    { returnDocument: 'after' }
   )
   if (!inv) fail(res, 409, 'Hóa đơn không ở trạng thái có thể phát hành')
   const order = await Order.findById(inv.order)
@@ -121,7 +121,7 @@ const issueInvoice = asyncHandler(async (req, res) => {
     const done = await EInvoice.findByIdAndUpdate(
       inv._id,
       { $set: { status: 'issued', provider: provider.name, isSimulated: provider.isSimulated, ...body, ...result } },
-      { new: true }
+      { returnDocument: 'after' }
     )
     res.json(view(done, order))
   } catch (e) {
@@ -147,7 +147,7 @@ const cancelInvoice = asyncHandler(async (req, res) => {
   const updated = await EInvoice.findOneAndUpdate(
     { _id: inv._id, status: 'issued' },
     { $set: { status: 'cancelled', cancelledAt: new Date(), cancelReason: reason } },
-    { new: true }
+    { returnDocument: 'after' }
   )
   if (!updated) fail(res, 409, 'Hóa đơn vừa được thay đổi, hãy tải lại')
   res.json(view(updated, await Order.findById(inv.order)))
@@ -199,10 +199,25 @@ const updateTaxSettings = asyncHandler(async (req, res) => {
   await TaxSetting.findOneAndUpdate(
     { key: 'vat' },
     { $set: { mode: check.value.mode, rates: check.value.rates, updatedBy: req.user._id } },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: 'after' }
   )
   const today = resolveVat({ createdAt: new Date() }, check.value)
   res.json({ ...check.value, currentRatePct: today.ratePct, currentNote: today.note })
 })
 
-export { requestInvoice, getInvoiceOfOrder, issueInvoice, cancelInvoice, listInvoices, downloadPdf, getTaxSettings, updateTaxSettings }
+// @desc    Admin xem doanh thu và thuế GTGT của các đơn đã giao trong N tháng gần đây
+// @route   GET /api/einvoices/vat-summary?months=
+const getVatSummary = asyncHandler(async (req, res) => {
+  const months = Number(req.query.months)
+  const safeMonths = Number.isFinite(months) && months > 0 && months <= 60 ? months : 1
+  const fromDate = new Date()
+  fromDate.setMonth(fromDate.getMonth() - safeMonths)
+  const orders = await Order.find({
+    $or: [{ status: 'delivered' }, { status: { $exists: false }, isDelivered: true }],
+    deliveredAt: { $gte: fromDate },
+  }).select('totalPrice deliveredAt paidAt createdAt').lean()
+  const summary = summarizeVat(orders, await loadTaxSettings())
+  res.json({ months: safeMonths, fromDate: fromDate.toISOString(), ...summary })
+})
+
+export { getVatSummary, requestInvoice, getInvoiceOfOrder, issueInvoice, cancelInvoice, listInvoices, downloadPdf, getTaxSettings, updateTaxSettings }
