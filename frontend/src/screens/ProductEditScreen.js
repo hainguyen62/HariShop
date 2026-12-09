@@ -26,6 +26,7 @@ const ProductEditScreen = ({ match, history }) => {
   const [bannerUploading, setBannerUploading] = useState(false)
   const [brand, setBrand] = useState('')
   const [category, setCategory] = useState('')
+  const [categoryOptions, setCategoryOptions] = useState([])
   const [weight, setWeight] = useState(0)
   // MỚI: số tháng bảo hành riêng cho từng sản phẩm
   const [warrantyMonths, setWarrantyMonths] = useState(12)
@@ -84,6 +85,10 @@ const ProductEditScreen = ({ match, history }) => {
     error: errorUpdate,
     success: successUpdate,
   } = productUpdate
+
+  useEffect(() => {
+    axios.get('/api/products/categories').then(({ data }) => setCategoryOptions(data.map((c) => c.name))).catch(() => {})
+  }, [])
 
   useEffect(() => {
     if (successUpdate) {
@@ -433,11 +438,15 @@ const ProductEditScreen = ({ match, history }) => {
               <Form.Label>Danh mục</Form.Label>
               <Form.Control
                 type='text'
-                placeholder='Enter category'
+                placeholder='VD: Điện thoại, Tai nghe, Sạc, Ốp lưng'
+                list='category-options'
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
                 style={inputStyle}
               />
+              <datalist id='category-options'>
+                {categoryOptions.map((c) => <option key={c} value={c} />)}
+              </datalist>
             </Form.Group>
 
             <Form.Group controlId='description'>

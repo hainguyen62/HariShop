@@ -8,6 +8,7 @@ import RevenueBarChart from '../components/RevenueBarChart'
 import { getRevenueAnalytics, exportOrdersToExcel, exportRevenueToPdf } from '../actions/orderAdminActions'
 import { exportImportsExcel } from '../actions/importActions'
 import BackButton from '../components/BackButton'
+import VatSummaryCard from '../components/VatSummaryCard'
 
 const cardStyle = {
   background: '#1a1a2e',
@@ -54,6 +55,13 @@ const AdminRevenueScreen = () => {
   const [exportingPdf, setExportingPdf] = useState(false)
   const [exportingImports, setExportingImports] = useState(false)
   const { userInfo } = useSelector((state) => state.userLogin)
+
+  const vatParams = { period }
+  if (period === 'month') { vatParams.month = month; vatParams.year = year }
+  else if (period === 'quarter') { vatParams.quarter = quarter; vatParams.year = year }
+  else if (period === 'year') { vatParams.year = year }
+  else if (period === 'custom') { vatParams.startDate = startDate; vatParams.endDate = endDate }
+  const vatReady = period !== 'custom' || (startDate && endDate)
 
   const fetchData = () => {
     const params = { period }
@@ -304,6 +312,18 @@ const AdminRevenueScreen = () => {
               <div style={{ color: '#6b7085', fontSize: 12, marginTop: 2 }}>{data.label}</div>
             </div>
 
+            {stats.totalRefunded > 0 && (
+              <div style={statCardStyle}>
+                <div style={{ color: '#b8bcc8', fontSize: 13 }}>Đã hoàn cho khách (đổi trả)</div>
+                <div style={{ color: '#ffd166', fontSize: 24, fontWeight: 800, marginTop: 4 }}>
+                  -{stats.totalRefunded.toLocaleString('vi-VN')}đ
+                </div>
+                <div style={{ color: '#6b7085', fontSize: 12, marginTop: 2 }}>
+                  {stats.refundCount} yêu cầu · doanh thu thuần {stats.netRevenue?.toLocaleString('vi-VN') || 0}đ
+                </div>
+              </div>
+            )}
+
             <div style={statCardStyle}>
               <div style={{ color: '#b8bcc8', fontSize: 13 }}>Số đơn thành công</div>
               <div style={{ color: '#4cdb80', fontSize: 24, fontWeight: 800, marginTop: 4 }}>
@@ -326,22 +346,31 @@ const AdminRevenueScreen = () => {
             </div>
           </div>
 
+          {vatReady && <VatSummaryCard token={userInfo.token} params={vatParams} />}
+
           {/* ── Lợi nhuận = doanh thu − chi phí nhập hàng ── */}
           <div style={{ ...cardStyle, marginBottom: 20 }}>
             <h5 style={{ color: '#ffffff', fontWeight: 700, marginBottom: 6 }}>
               Lợi nhuận — {data.label}
             </h5>
             <div style={{ color: '#8a8fa3', fontSize: 12, marginBottom: 14 }}>
-              Doanh thu (đơn giao thành công) trừ chi phí nhập hàng phát sinh trong cùng kỳ. <Link to='/admin/imports' style={{ color: '#33FFCC' }}>Quản lý nhập hàng</Link>
+              Doanh thu thuần (đơn giao thành công trừ tiền đã hoàn cho khách) trừ chi phí nhập hàng và chi phí vận chuyển (cước trả hãng, phí thu hộ COD, ước tính theo phí lúc đặt) trong cùng kỳ. <Link to='/admin/imports' style={{ color: '#33FFCC' }}>Quản lý nhập hàng</Link>
             </div>
             <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginBottom: 16 }}>
               <div style={statCardStyle}>
-                <div style={{ color: '#b8bcc8', fontSize: 13 }}>Doanh thu</div>
-                <div style={{ color: '#33FFCC', fontSize: 22, fontWeight: 800, marginTop: 4 }}>{fmtMoney(profit.revenue)}</div>
+                <div style={{ color: '#b8bcc8', fontSize: 13 }}>Doanh thu thuần</div>
+                <div style={{ color: '#33FFCC', fontSize: 22, fontWeight: 800, marginTop: 4 }}>{fmtMoney(profit.netRevenue ?? profit.revenue)}</div>
+                {profit.refunded > 0 && (
+                  <div style={{ color: '#6b7085', fontSize: 12, marginTop: 2 }}>{fmtMoney(profit.revenue)} trừ hoàn {fmtMoney(profit.refunded)}</div>
+                )}
               </div>
               <div style={statCardStyle}>
                 <div style={{ color: '#b8bcc8', fontSize: 13 }}>Chi phí nhập hàng</div>
                 <div style={{ color: '#ffd166', fontSize: 22, fontWeight: 800, marginTop: 4 }}>− {fmtMoney(profit.importCost)}</div>
+              </div>
+              <div style={statCardStyle}>
+                <div style={{ color: '#b8bcc8', fontSize: 13 }}>Chi phí vận chuyển</div>
+                <div style={{ color: '#ffd166', fontSize: 22, fontWeight: 800, marginTop: 4 }}>− {fmtMoney(profit.shippingCost || 0)}</div>
               </div>
               <div style={statCardStyle}>
                 <div style={{ color: '#b8bcc8', fontSize: 13 }}>Lợi nhuận</div>
@@ -360,7 +389,7 @@ const AdminRevenueScreen = () => {
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, color: '#e0e0e0' }}>
                   <thead>
                     <tr style={{ background: '#0f0f23', color: '#33FFCC' }}>
-                      {['Tháng', 'Doanh thu', 'Chi phí nhập', 'Lợi nhuận', 'Biên'].map((h, i) => (
+                      {['Tháng', 'Doanh thu thuần', 'Chi phí nhập', 'Vận chuyển', 'Lợi nhuận', 'Biên'].map((h, i) => (
                         <th key={h} style={{ padding: '10px 8px', textAlign: i === 0 ? 'left' : 'right' }}>{h}</th>
                       ))}
                     </tr>
@@ -369,8 +398,9 @@ const AdminRevenueScreen = () => {
                     {profit.monthly.map((m) => (
                       <tr key={m.key} style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
                         <td style={{ padding: '10px 8px' }}>{m.label}</td>
-                        <td style={{ padding: '10px 8px', textAlign: 'right' }}>{fmtMoney(m.revenue)}</td>
+                        <td style={{ padding: '10px 8px', textAlign: 'right' }}>{fmtMoney(m.netRevenue ?? m.revenue)}</td>
                         <td style={{ padding: '10px 8px', textAlign: 'right' }}>{fmtMoney(m.importCost)}</td>
+                        <td style={{ padding: '10px 8px', textAlign: 'right' }}>{fmtMoney(m.shippingCost || 0)}</td>
                         <td style={{ padding: '10px 8px', textAlign: 'right', color: m.profit >= 0 ? '#4cdb80' : '#ff6b6b', fontWeight: 700 }}>{fmtMoney(m.profit)}</td>
                         <td style={{ padding: '10px 8px', textAlign: 'right' }}>{m.margin === null ? '—' : `${m.margin}%`}</td>
                       </tr>

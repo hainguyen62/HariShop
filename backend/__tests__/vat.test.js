@@ -1,4 +1,4 @@
-import { DEFAULT_RATES, rateAt, resolveVat, summarizeVat, taxDateOf, validateTaxSettings, vnDateString } from '../utils/vat.js'
+import { DEFAULT_RATES, rateAt, resolveVat, summarizeRevenueVat, summarizeVat, taxDateOf, validateTaxSettings, vnDateString } from '../utils/vat.js'
 
 describe('rateAt với bảng mặc định', () => {
   it('trước 01/7/2025 là 10%, từ 01/7/2025 đến hết 31/12/2026 là 8%, từ 01/01/2027 là 10%', () => {
@@ -92,5 +92,31 @@ describe('summarizeVat', () => {
 
   test('danh sách rỗng', () => {
     expect(summarizeVat([], settings)).toMatchObject({ orderCount: 0, gross: 0, net: 0, vat: 0, byRate: [] })
+  })
+})
+
+describe('summarizeRevenueVat', () => {
+  const settings = { mode: 'deduction', rates: DEFAULT_RATES }
+  const order = (totalPrice, deliveredAt) => ({ totalPrice, deliveredAt: new Date(deliveredAt) })
+
+  test('trừ tiền hoàn theo thuế suất của đơn gốc', () => {
+    const orders = [order(10800000, '2026-08-01T05:00:00Z'), order(1100000, '2027-02-01T05:00:00Z')]
+    const refunds = [{ amount: 5400000, order: order(10800000, '2026-08-01T05:00:00Z') }]
+    const r = summarizeRevenueVat(orders, refunds, settings)
+    expect(r).toMatchObject({ orderCount: 2, refundCount: 1, gross: 11900000, refunded: 5400000, netRevenue: 6500000 })
+    expect(r.byRate[0]).toMatchObject({ ratePct: 8, gross: 10800000, refunded: 5400000, netRevenue: 5400000, net: 5000000, vat: 400000 })
+    expect(r.byRate[1]).toMatchObject({ ratePct: 10, net: 1000000, vat: 100000 })
+    expect(r.net + r.vat).toBe(r.netRevenue)
+  })
+
+  test('khoản hoàn thiếu thông tin đơn gốc vẫn tính được', () => {
+    const r = summarizeRevenueVat([], [{ amount: 1080000 }], settings, new Date('2026-09-01T05:00:00Z'))
+    expect(r.refunded).toBe(1080000)
+    expect(r.vat).toBe(-80000)
+  })
+
+  test('chế độ không tách VAT', () => {
+    const r = summarizeRevenueVat([order(5000000, '2026-08-01T05:00:00Z')], [{ amount: 1000000, order: order(5000000, '2026-08-01T05:00:00Z') }], { mode: 'none', rates: DEFAULT_RATES })
+    expect(r).toMatchObject({ mode: 'none', netRevenue: 4000000, net: 4000000, vat: 0 })
   })
 })

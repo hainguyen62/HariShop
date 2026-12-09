@@ -40,4 +40,4 @@ export const fetchTaxSettings = (token) => wrap(axios.get('/api/einvoices/tax-se
 
 export const saveTaxSettings = (token, body) => wrap(axios.put('/api/einvoices/tax-settings', body, authConfig(token)))
 
-export const fetchVatSummary = (token, months) => wrap(axios.get('/api/einvoices/vat-summary', authConfig(token, { params: { months } })), (d) => Array.isArray(d.byRate))
+export const fetchVatSummary = (token, params) => wrap(axios.get('/api/einvoices/vat-summary', authConfig(token, { params })), (d) => Array.isArray(d.byRate))

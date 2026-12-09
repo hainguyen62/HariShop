@@ -4,7 +4,6 @@ import { useSelector } from 'react-redux'
 import Meta from '../components/Meta'
 import Message from '../components/Message'
 import Loader from '../components/Loader'
-import VatSummaryCard from '../components/VatSummaryCard'
 import { fetchEInvoices, issueEInvoice, cancelEInvoice, downloadEInvoicePdf, fetchTaxSettings, saveTaxSettings } from '../actions/eInvoiceActions'
 
 const cardStyle = { background: '#1a1a2e', border: '1px solid rgba(51,255,204,0.15)', borderRadius: 16, padding: 20, marginBottom: 24 }
@@ -152,7 +151,6 @@ const AdminEInvoicesScreen = () => {
       <p style={{ color: '#b8bcc8', fontSize: 13 }}>
         Khách gửi yêu cầu từ trang chi tiết đơn hàng, cửa hàng bấm Phát hành để lập hóa đơn. Mặc định dùng nhà cung cấp mô phỏng, hóa đơn có ghi rõ không có giá trị pháp lý.
       </p>
-      <VatSummaryCard token={token} />
       <TaxSettingsCard token={token} />
       <div style={cardStyle}>
         <div style={{ marginBottom: 12 }}>

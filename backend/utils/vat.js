@@ -95,3 +95,51 @@ export const summarizeVat = (orders, settings, now = new Date()) => {
     byRate: [...byRate.values()].sort((a, b) => a.ratePct - b.ratePct),
   }
 }
+
+// Doanh thu thuần và thuế GTGT của kỳ: đơn giao thành công trừ tiền đã hoàn cho khách qua đổi trả
+// refunds: [{ amount, order }], thuế của khoản hoàn tính theo ngày tính thuế của đơn gốc
+export const summarizeRevenueVat = (orders, refunds, settings, now = new Date()) => {
+  const rows = new Map()
+  const rowOf = (ratePct) => {
+    if (!rows.has(ratePct)) rows.set(ratePct, { ratePct, orderCount: 0, gross: 0, refunded: 0, netRevenue: 0, net: 0, vat: 0 })
+    return rows.get(ratePct)
+  }
+  const netOf = (g, ratePct) => Math.round(g / (1 + ratePct / 100))
+  const t = { gross: 0, refunded: 0, netRevenue: 0, net: 0, vat: 0 }
+
+  for (const order of orders) {
+    const { ratePct } = resolveVat(order, settings, now)
+    const g = Math.round(Number(order.totalPrice) || 0)
+    const n = netOf(g, ratePct)
+    const row = rowOf(ratePct)
+    row.orderCount += 1
+    row.gross += g
+    row.net += n
+    row.vat += g - n
+    t.gross += g
+    t.net += n
+    t.vat += g - n
+  }
+  for (const refund of refunds) {
+    const { ratePct } = resolveVat(refund.order || {}, settings, now)
+    const g = Math.round(Number(refund.amount) || 0)
+    const n = netOf(g, ratePct)
+    const row = rowOf(ratePct)
+    row.refunded += g
+    row.net -= n
+    row.vat -= g - n
+    t.refunded += g
+    t.net -= n
+    t.vat -= g - n
+  }
+  const list = [...rows.values()].sort((a, b) => a.ratePct - b.ratePct)
+  list.forEach((row) => { row.netRevenue = row.gross - row.refunded })
+  t.netRevenue = t.gross - t.refunded
+  return {
+    mode: settings && settings.mode === 'none' ? 'none' : 'deduction',
+    orderCount: orders.length,
+    refundCount: refunds.length,
+    ...t,
+    byRate: list,
+  }
+}

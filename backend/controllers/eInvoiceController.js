@@ -4,7 +4,9 @@ import Order from '../models/orderModel.js'
 import EInvoice from '../models/eInvoiceModel.js'
 import { canIssueInvoice } from '../utils/invoice.js'
 import { validateBuyer, buildInvoiceLines, canCancel } from '../utils/eInvoice.js'
-import { resolveVat, validateTaxSettings, summarizeVat, DEFAULT_RATES } from '../utils/vat.js'
+import ReturnRequest from '../models/returnRequestModel.js'
+import { resolvePeriodRange } from '../utils/reportPeriod.js'
+import { resolveVat, validateTaxSettings, summarizeRevenueVat, DEFAULT_RATES } from '../utils/vat.js'
 import TaxSetting from '../models/taxSettingModel.js'
 import { buildEInvoicePdf } from '../utils/eInvoicePdf.js'
 import { getProvider } from '../services/einvoice/index.js'
@@ -205,19 +207,21 @@ const updateTaxSettings = asyncHandler(async (req, res) => {
   res.json({ ...check.value, currentRatePct: today.ratePct, currentNote: today.note })
 })
 
-// @desc    Admin xem doanh thu và thuế GTGT của các đơn đã giao trong N tháng gần đây
-// @route   GET /api/einvoices/vat-summary?months=
+// @desc    Admin xem doanh thu thuần và thuế GTGT của một kỳ, cùng bộ lọc kỳ với trang thống kê doanh thu
+// @route   GET /api/einvoices/vat-summary?period=&month=&year=&quarter=&startDate=&endDate=
 const getVatSummary = asyncHandler(async (req, res) => {
-  const months = Number(req.query.months)
-  const safeMonths = Number.isFinite(months) && months > 0 && months <= 60 ? months : 1
-  const fromDate = new Date()
-  fromDate.setMonth(fromDate.getMonth() - safeMonths)
+  const { start, end, label } = resolvePeriodRange(req.query)
   const orders = await Order.find({
     $or: [{ status: 'delivered' }, { status: { $exists: false }, isDelivered: true }],
-    deliveredAt: { $gte: fromDate },
+    deliveredAt: { $gte: start, $lte: end },
   }).select('totalPrice deliveredAt paidAt createdAt').lean()
-  const summary = summarizeVat(orders, await loadTaxSettings())
-  res.json({ months: safeMonths, fromDate: fromDate.toISOString(), ...summary })
+  const refunds = await ReturnRequest.find({
+    status: 'completed',
+    'refund.amount': { $gt: 0 },
+    completedAt: { $gte: start, $lte: end },
+  }).populate('order', 'deliveredAt paidAt createdAt').select('refund.amount order').lean()
+  const summary = summarizeRevenueVat(orders, refunds.map((r) => ({ amount: r.refund.amount, order: r.order })), await loadTaxSettings())
+  res.json({ label, ...summary })
 })
 
 export { getVatSummary, requestInvoice, getInvoiceOfOrder, issueInvoice, cancelInvoice, listInvoices, downloadPdf, getTaxSettings, updateTaxSettings }
