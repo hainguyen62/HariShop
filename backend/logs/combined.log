@@ -4785,3 +4785,4 @@ Error: Not authorized, token failed
     at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
     at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
     at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+[2026-12-14 12:34:29] INFO: Server running in development mode on port 5000

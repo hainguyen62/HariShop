@@ -9,7 +9,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
 let tokenCache = { value: '', expiresAt: 0 }
 let accountCache = { id: '', at: 0 }
-export const resetCache = () => { tokenCache = { value: '', expiresAt: 0 }; accountCache = { id: '', at: 0 } }
+export const resetCache = () => { tokenCache = { value: '', expiresAt: 0 }; accountCache = { id: '', at: 0 }; pdfCache.clear() }
 
 const credentials = () => {
   const id = process.env.SEPAY_EINVOICE_CLIENT_ID
@@ -24,12 +24,12 @@ const apiError = (res, body) => {
   return Object.assign(new Error(`SePay: ${typeof msg === 'string' ? msg : JSON.stringify(msg)}`), { status: res.status })
 }
 
-const rawFetch = async (path, { method = 'GET', headers = {}, body } = {}) => {
+const rawFetch = async (path, { method = 'GET', headers = {}, body, timeout } = {}) => {
   const res = await fetch(`${baseUrl()}${path}`, {
     method,
     headers: { Accept: 'application/json', ...(body ? { 'Content-Type': 'application/json' } : {}), ...headers },
     body: body ? JSON.stringify(body) : undefined,
-    signal: AbortSignal.timeout(Number(process.env.SEPAY_EINVOICE_TIMEOUT_MS) || 20000),
+    signal: AbortSignal.timeout(timeout || Number(process.env.SEPAY_EINVOICE_TIMEOUT_MS) || 20000),
   })
   const data = await res.json().catch(() => null)
   return { res, data }
@@ -188,14 +188,35 @@ export const cancel = async () => {
   throw new Error('SePay chưa có API hủy hóa đơn, hãy hủy hoặc lập hóa đơn thay thế trên trang quản trị SePay')
 }
 
-// Tải file PDF do SePay tạo, trả về Buffer. providerRef không phải tracking_code thì lấy qua pdf_url
-export const downloadPdf = async (providerRef) => {
-  const { res, data } = await call(`/v1/invoices/${encodeURIComponent(providerRef)}/download?type=pdf`)
+const pdfCache = new Map()
+const isTimeout = (e) => e?.name === 'TimeoutError' || e?.name === 'AbortError'
+
+const fetchPdf = async (providerRef, timeout) => {
+  const { res, data } = await call(`/v1/invoices/${encodeURIComponent(providerRef)}/download?type=pdf`, { timeout })
   const content = data?.data?.content
   if (res.ok && content) return Buffer.from(content, 'base64')
   const url = (await findExisting(providerRef))?.pdf_url
   if (!url) throw apiError(res, data)
-  const file = await fetch(url, { signal: AbortSignal.timeout(20000) })
+  const file = await fetch(url, { signal: AbortSignal.timeout(timeout) })
   if (!file.ok) throw apiError(file, null)
   return Buffer.from(await file.arrayBuffer())
+}
+
+// Tải file PDF do SePay tạo, thử lại một lần khi quá hạn và nhớ kết quả 1 giờ để lần mở sau không phải chờ
+export const downloadPdf = async (providerRef) => {
+  const hit = pdfCache.get(providerRef)
+  if (hit && Date.now() - hit.at < 3600e3) return hit.buf
+  const timeout = Number(process.env.SEPAY_DOWNLOAD_TIMEOUT_MS) || 60000
+  let buf
+  for (let attempt = 0; !buf; attempt += 1) {
+    try {
+      buf = await fetchPdf(providerRef, timeout)
+    } catch (e) {
+      if (!isTimeout(e)) throw e
+      if (attempt >= 1) throw new Error(`SePay không phản hồi trong ${Math.round(timeout / 1000)} giây khi tải file hóa đơn, hãy thử lại sau`)
+    }
+  }
+  if (pdfCache.size >= 50) pdfCache.delete(pdfCache.keys().next().value)
+  pdfCache.set(providerRef, { buf, at: Date.now() })
+  return buf
 }
