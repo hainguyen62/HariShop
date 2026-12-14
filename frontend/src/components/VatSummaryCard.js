@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import Loader from './Loader'
 import Message from './Message'
-import { fetchVatSummary } from '../actions/eInvoiceActions'
+import { fetchVatSummary, downloadVatReport } from '../actions/eInvoiceActions'
 
-const box = { background: '#1a1a2e', border: '1px solid rgba(51,255,204,0.15)', borderRadius: 16, padding: 20, marginBottom: 20 }
+const box = { background: '#1a1a2e', border: '1px solid rgba(133,201,203,0.15)', borderRadius: 16, padding: 20, marginBottom: 20 }
 const money = (n) => `${(Number(n) || 0).toLocaleString('vi-VN')}đ`
 
 const Stat = ({ label, value, color = '#eef0f7', hint }) => (
@@ -26,7 +26,20 @@ const VatSummaryCard = ({ token, params }) => {
   const [data, setData] = useState(null)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
+  const [exporting, setExporting] = useState(false)
   const key = JSON.stringify(params)
+
+  const exportReport = async () => {
+    setExporting(true)
+    setError('')
+    try {
+      await downloadVatReport(token, params, data?.label)
+    } catch (e) {
+      setError(e.message)
+    } finally {
+      setExporting(false)
+    }
+  }
 
   useEffect(() => {
     let alive = true
@@ -42,7 +55,12 @@ const VatSummaryCard = ({ token, params }) => {
 
   return (
     <div style={box}>
-      <h5 style={{ color: '#ffffff', fontWeight: 700, marginBottom: 4 }}>Thuế GTGT trên doanh thu{data ? ` — ${data.label}` : ''}</h5>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 8 }}>
+        <h5 style={{ color: '#ffffff', fontWeight: 700, marginBottom: 4 }}>Thuế GTGT trên doanh thu{data ? ` — ${data.label}` : ''}</h5>
+        <button type='button' className='btn btn-sm btn-outline-info' disabled={exporting || loading} onClick={exportReport}>
+          <i className='fas fa-file-excel me-2'></i>{exporting ? 'Đang xuất...' : 'Xuất báo cáo thuế'}
+        </button>
+      </div>
       <div style={{ color: '#8a8fa3', fontSize: 12, marginBottom: 14 }}>
         Doanh thu thuần là đơn giao thành công trừ tiền đã hoàn cho khách qua đổi trả. Thuế tính từ giá bán đã gồm thuế, mỗi đơn theo mức thuế tại ngày giao hàng trong bảng thuế ở trang Hóa Đơn Điện Tử.
       </div>

@@ -42,7 +42,7 @@ const Product = ({ product }) => {
   return (
     <div style={{
       background: '#1a1a2e',
-      border: flashSaleActive ? '1px solid rgba(255,107,107,0.35)' : '1px solid rgba(51,255,204,0.15)',
+      border: flashSaleActive ? '1px solid rgba(255,107,107,0.35)' : '1px solid rgba(133,201,203,0.15)',
       borderRadius: '16px',
       overflow: 'hidden',
       height: '100%',
@@ -90,13 +90,13 @@ const Product = ({ product }) => {
           {/* Hot badge */}
           <div style={{ position: 'absolute', top: '12px', right: '12px', zIndex: 2 }}>
             <span style={{
-              background: '#33FFCC',
+              background: '#85C9CB',
               color: '#0f0f23',
               fontWeight: '700',
               padding: '4px 12px',
               borderRadius: '20px',
               fontSize: '12px',
-              boxShadow: '0 4px 12px rgba(51,255,204,0.3)',
+              boxShadow: '0 4px 12px rgba(133,201,203,0.3)',
             }}>
               Hot
             </span>
@@ -110,14 +110,14 @@ const Product = ({ product }) => {
             style={{
               position: 'absolute', bottom: '12px', right: '12px', zIndex: 2,
               width: '32px', height: '32px', borderRadius: '50%',
-              background: isInCompare ? '#33FFCC' : 'rgba(15,15,35,0.75)',
-              border: `1px solid ${isInCompare ? '#33FFCC' : 'rgba(51,255,204,0.4)'}`,
+              background: isInCompare ? '#85C9CB' : 'rgba(15,15,35,0.75)',
+              border: `1px solid ${isInCompare ? '#85C9CB' : 'rgba(133,201,203,0.4)'}`,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               cursor: (!isInCompare && compareFull) ? 'not-allowed' : 'pointer',
               opacity: (!isInCompare && compareFull) ? 0.5 : 1,
             }}
           >
-            <i className='fas fa-balance-scale' style={{ color: isInCompare ? '#0f0f23' : '#33FFCC', fontSize: '13px' }}></i>
+            <i className='fas fa-balance-scale' style={{ color: isInCompare ? '#0f0f23' : '#85C9CB', fontSize: '13px' }}></i>
           </button>
         </div>
       </Link>
@@ -162,7 +162,7 @@ const Product = ({ product }) => {
             </div>
           ) : (
             <h4 style={{
-              color: '#33FFCC',
+              color: '#85C9CB',
               margin: '0 0 4px 0',
               fontWeight: '600',
               fontSize: '1.05rem',
@@ -195,7 +195,7 @@ const Product = ({ product }) => {
           style={{
             display: 'block',
             marginTop: '14px',
-            background: 'linear-gradient(135deg, #33FFCC, #00D4AA)',
+            background: 'linear-gradient(135deg, #85C9CB, #53B3B6)',
             color: '#0f0f23',
             fontWeight: '800',
             padding: '11px 0',
@@ -203,16 +203,16 @@ const Product = ({ product }) => {
             textDecoration: 'none',
             fontSize: '14px',
             textAlign: 'center',
-            boxShadow: '0 4px 15px rgba(51,255,204,0.25)',
+            boxShadow: '0 4px 15px rgba(133,201,203,0.25)',
             transition: 'all 0.25s ease',
             letterSpacing: '0.3px',
           }}
           onMouseEnter={(e) => {
-            e.currentTarget.style.boxShadow = '0 8px 24px rgba(51,255,204,0.4)'
+            e.currentTarget.style.boxShadow = '0 8px 24px rgba(133,201,203,0.4)'
             e.currentTarget.style.transform = 'translateY(-1px)'
           }}
           onMouseLeave={(e) => {
-            e.currentTarget.style.boxShadow = '0 4px 15px rgba(51,255,204,0.25)'
+            e.currentTarget.style.boxShadow = '0 4px 15px rgba(133,201,203,0.25)'
             e.currentTarget.style.transform = 'translateY(0)'
           }}
         >

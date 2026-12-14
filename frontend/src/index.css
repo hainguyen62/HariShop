@@ -1,13 +1,14 @@
-/* HariShop Modern Theme - Fixed Contrast #33FFCC */
+/* HariShop Modern Theme - Fixed Contrast #85C9CB */
 @import './theme.css';
 @import './theme/contrast.css';
 @import './theme/themeFixes.css';
+@import './theme/rounded.css';
 
 :root {
   /* COLORS - Fixed contrast */
-  --primary: #33FFCC;
-  --primary-dark: #00D4AA;
-  --primary-light: #66FFE6;
+  --primary: #85C9CB;
+  --primary-dark: #53B3B6;
+  --primary-light: #B7DFE1;
   
   /* backgrounds */
   --bg-main-dark: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 100%);
@@ -23,8 +24,8 @@
   --text-primary-light: #1e293b; /* Dark for light mode */
   --text-secondary: #94a3b8;
   
-  --shadow-primary: 0 20px 40px rgba(51, 255, 204, 0.2);
-  --shadow-glow: 0 0 20px rgba(51, 255, 204, 0.5);
+  --shadow-primary: 0 20px 40px rgba(133, 201, 203, 0.2);
+  --shadow-glow: 0 0 20px rgba(133, 201, 203, 0.5);
   --border-radius: 16px;
   --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -45,16 +46,16 @@
 }
 
 :root {
-  --primary: #33FFCC;
-  --primary-dark: #00D4AA;
-  --primary-light: #66FFE6;
+  --primary: #85C9CB;
+  --primary-dark: #53B3B6;
+  --primary-light: #B7DFE1;
   --bg-main: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 100%);
   --bg-card: rgba(26, 26, 46, 0.9);
   --bg-navbar: rgba(15, 15, 35, 0.95);
   --text-primary: #ffffff;
   --text-secondary: #b8bcc8;
-  --shadow-primary: 0 20px 40px rgba(51, 255, 204, 0.2);
-  --shadow-glow: 0 0 20px rgba(51, 255, 204, 0.5);
+  --shadow-primary: 0 20px 40px rgba(133, 201, 203, 0.2);
+  --shadow-glow: 0 0 20px rgba(133, 201, 203, 0.5);
   --border-radius: 16px;
   --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -300,13 +301,13 @@ h3 {
   border-radius: 12px;
   font-size: 14px;
   letter-spacing: 0.3px;
-  box-shadow: 0 4px 15px rgba(51, 255, 204, 0.35);
+  box-shadow: 0 4px 15px rgba(133, 201, 203, 0.35);
   transition: var(--transition);
 }
 
 .hero-carousel-slide:hover .hero-carousel-cta {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(51, 255, 204, 0.5);
+  box-shadow: 0 8px 24px rgba(133, 201, 203, 0.5);
 }
 
 .hero-carousel-slide:hover .hero-carousel-img {
@@ -377,7 +378,7 @@ h3 {
   height: 56px;
   margin: 40px auto;
   border-radius: 50%;
-  border: 4px solid rgba(51, 255, 204, 0.18);
+  border: 4px solid rgba(133, 201, 203, 0.18);
   border-top-color: var(--primary);
   animation: spin-modern 0.9s linear infinite;
 }
@@ -391,7 +392,7 @@ h3 {
   padding: 16px 20px;
   margin-bottom: 1.5rem;
   font-weight: 500;
-  border: 1px solid rgba(51,255,204,0.35);
+  border: 1px solid rgba(133,201,203,0.35);
 }
 
 .message-danger {
@@ -407,9 +408,9 @@ h3 {
 }
 
 .message-info {
-  background: rgba(51, 255, 204, 0.12);
-  border-color: rgba(51, 255, 204, 0.35);
-  color: #33FFCC;
+  background: rgba(133, 201, 203, 0.12);
+  border-color: rgba(133, 201, 203, 0.35);
+  color: #85C9CB;
 }
 
 .message-warning {
@@ -437,7 +438,7 @@ h3 {
   color: #ffffff;
   padding: 8px 12px;
   border-radius: 8px;
-  border: 1px solid #33FFCC;
+  border: 1px solid #85C9CB;
   font-size: 13px;
   white-space: nowrap;
   z-index: 1000;
@@ -481,13 +482,13 @@ h3 {
   background: linear-gradient(135deg, var(--primary), var(--primary-light));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  text-shadow: 0 0 10px rgba(51,255,204,0.5);
+  text-shadow: 0 0 10px rgba(133,201,203,0.5);
   transition: var(--transition);
 }
 
 .logo-gradient:hover {
   transform: scale(1.05);
-  filter: drop-shadow(0 0 15px rgba(51,255,204,0.7));
+  filter: drop-shadow(0 0 15px rgba(133,201,203,0.7));
 }
 
 .search-wrapper {
@@ -504,7 +505,7 @@ h3 {
 }
 
 .nav-link-pro:hover {
-  background: rgba(51,255,204,0.1);
+  background: rgba(133,201,203,0.1);
   transform: translateY(-1px);
   color: var(--primary) !important;
 }
@@ -530,7 +531,7 @@ h3 {
 }
 
 .theme-toggle:hover {
-  background: rgba(51,255,204,0.2);
+  background: rgba(133,201,203,0.2);
   transform: scale(1.1);
 }
 
@@ -568,7 +569,7 @@ h3 {
 }
 
 .dropdown-item-pro:hover {
-  background: rgba(51,255,204,0.1);
+  background: rgba(133,201,203,0.1);
   padding-left: 2rem;
 }
 

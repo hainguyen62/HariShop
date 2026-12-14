@@ -21,7 +21,7 @@ const sectionStyle = {
 
 const Section = ({ icon, title, children }) => (
   <div style={sectionStyle}>
-    <h5 style={{ color: '#33FFCC', fontWeight: 700, marginBottom: 14 }}>
+    <h5 style={{ color: '#85C9CB', fontWeight: 700, marginBottom: 14 }}>
       <i className={`${icon} me-2`}></i>{title}
     </h5>
     <div style={{ color: '#d0d3dd', fontSize: 14, lineHeight: 1.8 }}>
@@ -36,7 +36,7 @@ const Table = ({ head, rows }) => (
   <div style={{ overflowX: 'auto' }}>
     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
       <thead>
-        <tr>{head.map((h) => <th key={h} style={{ ...cellStyle, color: '#33FFCC', textAlign: 'left' }}>{h}</th>)}</tr>
+        <tr>{head.map((h) => <th key={h} style={{ ...cellStyle, color: '#85C9CB', textAlign: 'left' }}>{h}</th>)}</tr>
       </thead>
       <tbody>
         {rows.map((r) => (
@@ -57,7 +57,7 @@ const WarrantyPolicyScreen = () => {
   return (
     <div style={{ maxWidth: 760, margin: '0 auto' }}>
       <h2 style={{ color: '#ffffff', fontWeight: 700, marginBottom: 8 }}>
-        <i className='fas fa-shield-alt me-2' style={{ color: '#33FFCC' }}></i>
+        <i className='fas fa-shield-alt me-2' style={{ color: '#85C9CB' }}></i>
         Chính sách bảo hành và đổi trả
       </h2>
       <p style={{ color: '#8a8fa3', fontSize: 14, marginBottom: 24 }}>
@@ -78,7 +78,7 @@ const WarrantyPolicyScreen = () => {
         </p>
         <p style={{ marginBottom: 0 }}>
           Bạn tra cứu ngày hết hạn tại trang{' '}
-          <Link to='/bao-hanh' style={{ color: '#33FFCC' }}>Tra cứu bảo hành</Link>, nhập mã đơn hàng và số điện thoại đã đặt.
+          <Link to='/bao-hanh' style={{ color: '#85C9CB' }}>Tra cứu bảo hành</Link>, nhập mã đơn hàng và số điện thoại đã đặt.
         </p>
       </Section>
 
@@ -147,9 +147,9 @@ const WarrantyPolicyScreen = () => {
 
       <Section icon='fas fa-list-ol' title='7. Quy trình yêu cầu đổi trả hoặc bảo hành'>
         <ol style={{ paddingLeft: 20, marginBottom: 0 }}>
-          <li>Tra cứu tại trang <Link to='/bao-hanh' style={{ color: '#33FFCC' }}>Tra cứu bảo hành</Link> để xác nhận máy còn trong thời hạn.</li>
+          <li>Tra cứu tại trang <Link to='/bao-hanh' style={{ color: '#85C9CB' }}>Tra cứu bảo hành</Link> để xác nhận máy còn trong thời hạn.</li>
           <li>Vào chi tiết đơn hàng đã giao, bấm "Yêu cầu đổi trả hoặc bảo hành" và gửi yêu cầu trực tuyến: chọn máy, tick các tình trạng máy đang gặp (không lên nguồn, vỡ màn hình, vào nước, lỗi pin, lỗi camera...), mô tả thêm bằng lời, đính kèm ảnh hoặc video lỗi, và điền thông tin liên hệ (họ tên, số điện thoại, email, địa chỉ nhận hàng, khung giờ tiện liên hệ).</li>
-          <li>HariShop liên hệ xác nhận và hướng dẫn cách gửi máy. Các mục bạn tick chỉ để phân loại ban đầu, kết quả cuối cùng dựa trên kiểm tra thực tế. Theo dõi tiến trình tại <Link to='/my-returns' style={{ color: '#33FFCC' }}>Yêu cầu của tôi</Link>.</li>
+          <li>HariShop liên hệ xác nhận và hướng dẫn cách gửi máy. Các mục bạn tick chỉ để phân loại ban đầu, kết quả cuối cùng dựa trên kiểm tra thực tế. Theo dõi tiến trình tại <Link to='/my-returns' style={{ color: '#85C9CB' }}>Yêu cầu của tôi</Link>.</li>
           <li>Bạn mang máy đến điểm tiếp nhận hoặc gửi theo mục 6, kèm mã đơn hàng.</li>
           <li>Nhân viên kỹ thuật kiểm tra và lập biên bản trong {POLICY.inspectDays} ngày làm việc kể từ khi nhận máy. Lỗi cần hãng thẩm định thì thời gian chờ tối đa {POLICY.repairDays} ngày, bạn được thông báo mỗi khi có thay đổi.</li>
           <li>Đủ điều kiện: HariShop sửa, thay linh kiện, đổi máy hoặc hoàn tiền miễn phí theo mục 3 và 4. Không đủ điều kiện: HariShop báo giá và chỉ tiến hành khi bạn đồng ý.</li>

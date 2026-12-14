@@ -107,7 +107,7 @@ const ProductScreen = ({ history, match }) => {
 
   const cardStyle = {
     background: '#1a1a2e',
-    border: '1px solid rgba(51,255,204,0.15)',
+    border: '1px solid rgba(133,201,203,0.15)',
     borderRadius: '16px',
     padding: '2.5rem',
     boxShadow: '0 12px 40px rgba(0,0,0,0.4)'
@@ -124,8 +124,8 @@ const ProductScreen = ({ history, match }) => {
           padding: '8px 20px',
           marginBottom: '28px',
           borderRadius: '8px',
-          border: '1px solid #33FFCC',
-          color: '#33FFCC',
+          border: '1px solid #85C9CB',
+          color: '#85C9CB',
           textDecoration: 'none',
           fontSize: '14px',
           fontWeight: '600',
@@ -156,17 +156,17 @@ const ProductScreen = ({ history, match }) => {
                     maxHeight: '420px',
                     objectFit: 'contain',
                     borderRadius: '16px',
-                    boxShadow: '0 12px 40px rgba(51,255,204,0.2)',
+                    boxShadow: '0 12px 40px rgba(133,201,203,0.2)',
                     background: '#0f0f23',
                     padding: '24px',
-                    border: '1px solid rgba(51,255,204,0.15)'
+                    border: '1px solid rgba(133,201,203,0.15)'
                   }}
                 />
                 <span style={{
                   position: 'absolute',
                   top: '14px',
                   left: '14px',
-                  background: '#33FFCC',
+                  background: '#85C9CB',
                   color: '#0f0f23',
                   padding: '4px 14px',
                   borderRadius: '20px',
@@ -208,7 +208,7 @@ const ProductScreen = ({ history, match }) => {
                     </div>
                   ) : (
                     <span 
-                      style={{ color: '#33FFCC', fontSize: '1.4rem', fontWeight: '700', wordBreak: 'break-all' }}
+                      style={{ color: '#85C9CB', fontSize: '1.4rem', fontWeight: '700', wordBreak: 'break-all' }}
                     >
                       {shownPrice.base?.toLocaleString('vi-VN')}đ
                     </span>
@@ -226,13 +226,13 @@ const ProductScreen = ({ history, match }) => {
 
             {/* Card đặt hàng */}
             <Col md={3}>
-              <div style={{ ...cardStyle, border: '1px solid rgba(51,255,204,0.35)', position: 'sticky', top: '100px', padding: '1.2rem 1.5rem' }}>
-                <h5 style={{ color: '#33FFCC', fontWeight: '700', marginBottom: '16px', fontSize: '1.1rem' }}>Đặt hàng</h5>
+              <div style={{ ...cardStyle, border: '1px solid rgba(133,201,203,0.35)', position: 'sticky', top: '100px', padding: '1.2rem 1.5rem' }}>
+                <h5 style={{ color: '#85C9CB', fontWeight: '700', marginBottom: '16px', fontSize: '1.1rem' }}>Đặt hàng</h5>
 
                 {/* Giá */}
                 <div style={{
-                  background: 'rgba(51,255,204,0.08)',
-                  border: '2px solid #33FFCC',
+                  background: 'rgba(133,201,203,0.08)',
+                  border: '2px solid #85C9CB',
                   borderRadius: '12px',
                   padding: '14px',
                   textAlign: 'center',
@@ -253,7 +253,7 @@ const ProductScreen = ({ history, match }) => {
                     </>
                   ) : (
                     <span 
-                      style={{ color: '#33FFCC', fontSize: '1.1rem', fontWeight: '700', marginTop: '4px', display: 'block', wordBreak: 'break-all' }}
+                      style={{ color: '#85C9CB', fontSize: '1.1rem', fontWeight: '700', marginTop: '4px', display: 'block', wordBreak: 'break-all' }}
                     >
                       {shownPrice.base?.toLocaleString('vi-VN')}đ
                     </span>
@@ -316,7 +316,7 @@ const ProductScreen = ({ history, match }) => {
                       onChange={(e) => setQty(Number(e.target.value))}
                       style={{
                         background: '#0f0f23',
-                        border: '1px solid #33FFCC',
+                        border: '1px solid #85C9CB',
                         color: '#ffffff',
                         borderRadius: '8px',
                         padding: '8px 10px',
@@ -363,10 +363,10 @@ const ProductScreen = ({ history, match }) => {
                             padding: '7px 14px',
                             borderRadius: '20px',
                             border: color === c.name
-                              ? '2px solid #33FFCC'
+                              ? '2px solid #85C9CB'
                               : '2px solid rgba(255,255,255,0.2)',
                             background: color === c.name
-                              ? 'rgba(51,255,204,0.12)'
+                              ? 'rgba(133,201,203,0.12)'
                               : 'rgba(255,255,255,0.05)',
                             color: c.countInStock === 0 ? '#555' : '#eef0f7',
                             opacity: c.countInStock === 0 ? 0.5 : 1,
@@ -434,7 +434,7 @@ const ProductScreen = ({ history, match }) => {
                     })()}
                     style={{
                       width: '100%',
-                      background: successAddToCart ? '#28a745' : 'linear-gradient(135deg, #33FFCC, #00D4AA)',
+                      background: successAddToCart ? '#28a745' : 'linear-gradient(135deg, #85C9CB, #53B3B6)',
                       border: 'none',
                       color: '#0f0f23',
                       fontWeight: '700',
@@ -442,7 +442,7 @@ const ProductScreen = ({ history, match }) => {
                       borderRadius: '12px',
                       fontSize: '15px',
                       marginBottom: '12px',
-                      boxShadow: '0 6px 20px rgba(51,255,204,0.4)',
+                      boxShadow: '0 6px 20px rgba(133,201,203,0.4)',
                       cursor: loading || product.countInStock === 0 || qty > product.countInStock ? 'not-allowed' : 'pointer'
                     }}
                   >
@@ -459,13 +459,13 @@ const ProductScreen = ({ history, match }) => {
                   style={{
                     width: '100%',
                     background: 'transparent',
-                    border: '2px solid #33FFCC',
-                    color: '#33FFCC',
+                    border: '2px solid #85C9CB',
+                    color: '#85C9CB',
                     fontWeight: '700',
                     padding: '14px',
                     borderRadius: '12px',
                     fontSize: '15px',
-                    boxShadow: '0 4px 15px rgba(51,255,204,0.2)',
+                    boxShadow: '0 4px 15px rgba(133,201,203,0.2)',
                     transition: 'all 0.3s ease'
                   }}
                 >
@@ -479,11 +479,11 @@ const ProductScreen = ({ history, match }) => {
           {product.specs && Object.values(product.specs).some((v) => v) && (
             <div style={{ ...cardStyle, marginTop: '16px' }}>
               <h3 style={{
-                color: '#33FFCC',
+                color: '#85C9CB',
                 fontWeight: '700',
                 marginBottom: '20px',
                 paddingBottom: '16px',
-                borderBottom: '2px solid rgba(51,255,204,0.2)',
+                borderBottom: '2px solid rgba(133,201,203,0.2)',
               }}>
                 <i className='fas fa-microchip me-2'></i>Thông Số Kỹ Thuật
               </h3>
@@ -528,11 +528,11 @@ const ProductScreen = ({ history, match }) => {
           {/* ===== REVIEWS ===== */}
           <div style={{ ...cardStyle, marginTop: '16px' }}>
             <h3 style={{
-              color: '#33FFCC',
+              color: '#85C9CB',
               fontWeight: '700',
               marginBottom: '28px',
               paddingBottom: '16px',
-              borderBottom: '2px solid rgba(51,255,204,0.2)',
+              borderBottom: '2px solid rgba(133,201,203,0.2)',
             }}>
               <i className='fas fa-star me-2'></i>Đánh Giá Sản Phẩm
             </h3>
@@ -575,10 +575,10 @@ const ProductScreen = ({ history, match }) => {
               {/* Form đánh giá */}
               <Col md={6}>
                 <div style={{
-                  background: 'rgba(51,255,204,0.04)',
+                  background: 'rgba(133,201,203,0.04)',
                   borderRadius: '12px',
                   padding: '24px',
-                  border: '1px solid rgba(51,255,204,0.2)',
+                  border: '1px solid rgba(133,201,203,0.2)',
                 }}>
                   <h5 style={{ color: '#ffffff', fontWeight: '600', marginBottom: '20px' }}>
                     ✍️ Viết đánh giá của bạn
@@ -598,7 +598,7 @@ const ProductScreen = ({ history, match }) => {
                           onChange={(e) => setRating(e.target.value)}
                           style={{
                             background: '#0f0f23',
-                            border: '1px solid rgba(51,255,204,0.4)',
+                            border: '1px solid rgba(133,201,203,0.4)',
                             color: '#ffffff',
                             borderRadius: '8px',
                           }}
@@ -622,7 +622,7 @@ const ProductScreen = ({ history, match }) => {
                           placeholder='Chia sẻ trải nghiệm của bạn về sản phẩm...'
                           style={{
                             background: '#0f0f23',
-                            border: '1px solid rgba(51,255,204,0.4)',
+                            border: '1px solid rgba(133,201,203,0.4)',
                             color: '#ffffff',
                             borderRadius: '8px',
                             resize: 'none',
@@ -634,7 +634,7 @@ const ProductScreen = ({ history, match }) => {
                         disabled={loadingProductReview}
                         type='submit'
                         style={{
-                          background: '#33FFCC',
+                          background: '#85C9CB',
                           border: 'none',
                           color: '#0f0f23',
                           fontWeight: '700',
@@ -649,7 +649,7 @@ const ProductScreen = ({ history, match }) => {
                   ) : (
                     <Message>
                       Vui lòng{' '}
-                      <Link to='/login' style={{ color: '#33FFCC', fontWeight: '600' }}>
+                      <Link to='/login' style={{ color: '#85C9CB', fontWeight: '600' }}>
                         đăng nhập
                       </Link>{' '}
                       để viết đánh giá

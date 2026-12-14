@@ -31,7 +31,7 @@ const ReviewSummary = ({ productId }) => {
   if (loading) {
     return (
       <div style={{ color: '#8a8fa3', fontSize: '13px', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-        <i className='fas fa-spinner fa-spin' style={{ color: '#33FFCC' }}></i>
+        <i className='fas fa-spinner fa-spin' style={{ color: '#85C9CB' }}></i>
         AI đang tổng hợp đánh giá...
       </div>
     )
@@ -56,12 +56,12 @@ const ReviewSummary = ({ productId }) => {
 
   return (
     <div style={{
-      background: 'rgba(51,255,204,0.05)', border: '1px solid rgba(51,255,204,0.25)',
+      background: 'rgba(133,201,203,0.05)', border: '1px solid rgba(133,201,203,0.25)',
       borderRadius: '14px', padding: '18px 20px', marginBottom: '24px',
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
-        <i className='fas fa-robot' style={{ color: '#33FFCC' }}></i>
-        <span style={{ color: '#33FFCC', fontWeight: '700', fontSize: '14px' }}>AI tổng hợp đánh giá</span>
+        <i className='fas fa-robot' style={{ color: '#85C9CB' }}></i>
+        <span style={{ color: '#85C9CB', fontWeight: '700', fontSize: '14px' }}>AI tổng hợp đánh giá</span>
       </div>
 
       {summary && (

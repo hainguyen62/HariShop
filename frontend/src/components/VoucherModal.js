@@ -87,9 +87,9 @@ const VoucherModal = ({ show, onHide, orderAmount, shippingFee = 0, categories =
     <Modal show={show} onHide={onHide} centered scrollable contentClassName='voucher-modal-content'>
       <Modal.Header
         closeButton
-        style={{ background: '#1a1a2e', borderBottom: '1px solid rgba(51,255,204,0.2)' }}
+        style={{ background: '#1a1a2e', borderBottom: '1px solid rgba(133,201,203,0.2)' }}
       >
-        <Modal.Title style={{ color: '#33FFCC', fontWeight: 700, fontSize: '1.1rem' }}>
+        <Modal.Title style={{ color: '#85C9CB', fontWeight: 700, fontSize: '1.1rem' }}>
           <i className='fas fa-ticket-alt me-2'></i>Voucher của HariShop
         </Modal.Title>
       </Modal.Header>
@@ -103,7 +103,7 @@ const VoucherModal = ({ show, onHide, orderAmount, shippingFee = 0, categories =
             onChange={(e) => setManualCode(e.target.value)}
             placeholder='Nhập mã voucher'
             style={{
-              flex: 1, background: '#0f0f23', border: '1px solid rgba(51,255,204,0.4)',
+              flex: 1, background: '#0f0f23', border: '1px solid rgba(133,201,203,0.4)',
               borderRadius: 8, padding: '10px 14px', color: '#fff', fontSize: 14, outline: 'none',
             }}
           />
@@ -111,7 +111,7 @@ const VoucherModal = ({ show, onHide, orderAmount, shippingFee = 0, categories =
             onClick={handleApplyManualCode}
             disabled={manualLoading}
             style={{
-              background: '#33FFCC', border: 'none', borderRadius: 8, padding: '10px 20px',
+              background: '#85C9CB', border: 'none', borderRadius: 8, padding: '10px 20px',
               color: '#0f0f23', fontWeight: 700, fontSize: 14, cursor: 'pointer', flexShrink: 0,
               opacity: manualLoading ? 0.6 : 1,
             }}
@@ -141,8 +141,8 @@ const VoucherModal = ({ show, onHide, orderAmount, shippingFee = 0, categories =
                   onClick={() => handlePickCard(v)}
                   style={{
                     position: 'relative',
-                    border: isPicked ? '2px solid #33FFCC' : '1px solid rgba(255,255,255,0.12)',
-                    background: isEligible ? 'rgba(51,255,204,0.06)' : 'rgba(255,255,255,0.03)',
+                    border: isPicked ? '2px solid #85C9CB' : '1px solid rgba(255,255,255,0.12)',
+                    background: isEligible ? 'rgba(133,201,203,0.06)' : 'rgba(255,255,255,0.03)',
                     borderRadius: 12,
                     padding: '14px 16px',
                     cursor: isEligible ? 'pointer' : 'not-allowed',
@@ -165,7 +165,7 @@ const VoucherModal = ({ show, onHide, orderAmount, shippingFee = 0, categories =
                         🔥 Tiết kiệm nhất
                       </span>
                     )}
-                    <div style={{ color: isEligible ? '#33FFCC' : '#8c93a6', fontWeight: 700, fontSize: 15 }}>
+                    <div style={{ color: isEligible ? '#85C9CB' : '#8c93a6', fontWeight: 700, fontSize: 15 }}>
                       🏷 {v.name || v.code} — {typeLabel(v)}
                     </div>
                     <div style={{ color: '#b8bcc8', fontSize: 12.5, marginTop: 2 }}>
@@ -193,9 +193,9 @@ const VoucherModal = ({ show, onHide, orderAmount, shippingFee = 0, categories =
                     onClick={(e) => { e.stopPropagation(); handlePickCard(v) }}
                     style={{
                       flexShrink: 0,
-                      border: isPicked ? 'none' : '1px solid #33FFCC',
-                      background: isPicked ? '#33FFCC' : 'transparent',
-                      color: isPicked ? '#0f0f23' : isEligible ? '#33FFCC' : '#8c93a6',
+                      border: isPicked ? 'none' : '1px solid #85C9CB',
+                      background: isPicked ? '#85C9CB' : 'transparent',
+                      color: isPicked ? '#0f0f23' : isEligible ? '#85C9CB' : '#8c93a6',
                       borderRadius: 8,
                       padding: '6px 16px',
                       fontSize: 13,
@@ -212,7 +212,7 @@ const VoucherModal = ({ show, onHide, orderAmount, shippingFee = 0, categories =
         )}
       </Modal.Body>
 
-      <Modal.Footer style={{ background: '#1a1a2e', borderTop: '1px solid rgba(51,255,204,0.2)' }}>
+      <Modal.Footer style={{ background: '#1a1a2e', borderTop: '1px solid rgba(133,201,203,0.2)' }}>
         <button
           onClick={onHide}
           style={{
@@ -225,7 +225,7 @@ const VoucherModal = ({ show, onHide, orderAmount, shippingFee = 0, categories =
         <button
           onClick={handleConfirm}
           style={{
-            background: '#33FFCC', border: 'none', borderRadius: 8, padding: '8px 22px',
+            background: '#85C9CB', border: 'none', borderRadius: 8, padding: '8px 22px',
             color: '#0f0f23', fontWeight: 700, cursor: 'pointer',
           }}
         >

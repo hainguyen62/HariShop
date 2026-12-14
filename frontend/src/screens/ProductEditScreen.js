@@ -12,7 +12,7 @@ import BackButton from '../components/BackButton'
 const inputStyle = {
   background: '#0f0f23',
   color: '#eef0f7',
-  borderColor: 'rgba(51,255,204,0.35)',
+  borderColor: 'rgba(133,201,203,0.35)',
 }
 
 const ProductEditScreen = ({ match, history }) => {
@@ -324,7 +324,7 @@ const ProductEditScreen = ({ match, history }) => {
               <Form.Label>
                 Giá
                 {colors.length > 0 && (
-                  <span style={{ marginLeft: 10, fontSize: 12, color: '#33FFCC', fontWeight: 'normal' }}>
+                  <span style={{ marginLeft: 10, fontSize: 12, color: '#85C9CB', fontWeight: 'normal' }}>
                     Tự lấy giá thấp nhất trong các màu, sửa giá ở từng màu bên dưới
                   </span>
                 )}
@@ -484,7 +484,7 @@ const ProductEditScreen = ({ match, history }) => {
               <Form.Label>
                 Màu sắc & Số lượng tồn kho
                 {colors.length > 0 && (
-                  <span style={{ marginLeft: 10, fontSize: 12, color: '#33FFCC', fontWeight: 'normal' }}>
+                  <span style={{ marginLeft: 10, fontSize: 12, color: '#85C9CB', fontWeight: 'normal' }}>
                     Tổng: {totalStock} sản phẩm
                   </span>
                 )}
@@ -500,7 +500,7 @@ const ProductEditScreen = ({ match, history }) => {
                         display: 'flex', alignItems: 'center', gap: 8,
                         background: '#1a1a35', padding: '8px 12px',
                         borderRadius: 8, marginBottom: 6,
-                        border: '1px solid rgba(51,255,204,0.2)',
+                        border: '1px solid rgba(133,201,203,0.2)',
                       }}
                     >
                       <div style={{
@@ -516,7 +516,7 @@ const ProductEditScreen = ({ match, history }) => {
                             <img
                               src={c.image}
                               alt={c.name}
-                              style={{ width: 32, height: 32, borderRadius: 6, objectFit: 'cover', border: '1px solid rgba(51,255,204,0.4)' }}
+                              style={{ width: 32, height: 32, borderRadius: 6, objectFit: 'cover', border: '1px solid rgba(133,201,203,0.4)' }}
                             />
                           ) : (
                             <div style={{
@@ -536,7 +536,7 @@ const ProductEditScreen = ({ match, history }) => {
                           />
                         </label>
                         {uploadingColorIndex === i && (
-                          <div style={{ position: 'absolute', top: -4, right: -4, fontSize: 10, color: '#33FFCC' }}>
+                          <div style={{ position: 'absolute', top: -4, right: -4, fontSize: 10, color: '#85C9CB' }}>
                             <i className='fas fa-spinner fa-spin'></i>
                           </div>
                         )}
@@ -579,10 +579,10 @@ const ProductEditScreen = ({ match, history }) => {
               {/* Form thêm màu mới */}
               <div style={{
                 background: '#0f0f23',
-                border: '1px dashed rgba(51,255,204,0.35)',
+                border: '1px dashed rgba(133,201,203,0.35)',
                 borderRadius: 8, padding: 12,
               }}>
-                <div style={{ fontSize: 12, color: '#33FFCC', marginBottom: 8 }}>
+                <div style={{ fontSize: 12, color: '#85C9CB', marginBottom: 8 }}>
                   + Thêm màu mới
                 </div>
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'flex-end' }}>
@@ -607,7 +607,7 @@ const ProductEditScreen = ({ match, history }) => {
                       style={{
                         width: 48, height: 38, padding: 2,
                         background: '#0f0f23',
-                        border: '1px solid rgba(51,255,204,0.35)',
+                        border: '1px solid rgba(133,201,203,0.35)',
                         borderRadius: 4, cursor: 'pointer',
                       }}
                     />
@@ -642,14 +642,14 @@ const ProductEditScreen = ({ match, history }) => {
                         <img
                           src={colorImage}
                           alt='preview'
-                          style={{ width: 38, height: 38, borderRadius: 6, objectFit: 'cover', border: '1px solid rgba(51,255,204,0.4)' }}
+                          style={{ width: 38, height: 38, borderRadius: 6, objectFit: 'cover', border: '1px solid rgba(133,201,203,0.4)' }}
                         />
                       ) : (
                         <div style={{
                           width: 38, height: 38, borderRadius: 6,
-                          border: '1px dashed rgba(51,255,204,0.35)',
+                          border: '1px dashed rgba(133,201,203,0.35)',
                           display: 'flex', alignItems: 'center', justifyContent: 'center',
-                          fontSize: 14, color: '#33FFCC', background: '#0f0f23',
+                          fontSize: 14, color: '#85C9CB', background: '#0f0f23',
                         }}>
                           {colorImageUploading ? <i className='fas fa-spinner fa-spin'></i> : <i className='fas fa-plus'></i>}
                         </div>
@@ -681,9 +681,9 @@ const ProductEditScreen = ({ match, history }) => {
               {colors.length > 0 && (
                 <div style={{
                   marginTop: 10, padding: '8px 12px',
-                  background: 'rgba(51,255,204,0.05)',
-                  border: '1px solid rgba(51,255,204,0.2)',
-                  borderRadius: 6, fontSize: 13, color: '#33FFCC',
+                  background: 'rgba(133,201,203,0.05)',
+                  border: '1px solid rgba(133,201,203,0.2)',
+                  borderRadius: 6, fontSize: 13, color: '#85C9CB',
                 }}>
                   📦 Tổng tồn kho: <strong>{totalStock}</strong> sản phẩm ({colors.length} màu)
                 </div>
@@ -698,7 +698,7 @@ const ProductEditScreen = ({ match, history }) => {
                 gridTemplateColumns: '1fr 1fr',
                 gap: 12,
                 background: '#0f0f23',
-                border: '1px solid rgba(51,255,204,0.2)',
+                border: '1px solid rgba(133,201,203,0.2)',
                 borderRadius: 8,
                 padding: 14,
               }}>

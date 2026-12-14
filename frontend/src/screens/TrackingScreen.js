@@ -48,14 +48,14 @@ const TrackingScreen = ({ match }) => {
     <div>
       <div style={{ marginBottom: '18px', display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
         <Link to={orderId ? `/order/${orderId}` : '/'} style={{
-          color: '#33FFCC', textDecoration: 'none',
-          border: '1px solid #33FFCC', borderRadius: '8px',
+          color: '#85C9CB', textDecoration: 'none',
+          border: '1px solid #85C9CB', borderRadius: '8px',
           padding: '6px 16px', fontSize: '14px',
         }}>
           <i className='fas fa-arrow-left me-2'></i>Quay lại
         </Link>
         <h2 style={{ color: '#ffffff', fontWeight: '700', margin: 0, fontSize: '1.3rem' }}>
-          <i className='fas fa-route me-2' style={{ color: '#33FFCC' }}></i>
+          <i className='fas fa-route me-2' style={{ color: '#85C9CB' }}></i>
           Theo dõi vận chuyển
         </h2>
       </div>
@@ -67,7 +67,7 @@ const TrackingScreen = ({ match }) => {
         <div style={{
           background: '#1a1a2e',
           borderRadius: '16px',
-          border: '1px solid rgba(51,255,204,0.15)',
+          border: '1px solid rgba(133,201,203,0.15)',
           padding: '18px 20px',
           marginBottom: '16px',
         }}>
@@ -94,7 +94,7 @@ const TrackingScreen = ({ match }) => {
       <div style={{
         background: '#1a1a2e',
         borderRadius: '16px',
-        border: '1px solid rgba(51,255,204,0.15)',
+        border: '1px solid rgba(133,201,203,0.15)',
         padding: '18px 20px',
         marginBottom: '16px',
       }}>
@@ -102,7 +102,7 @@ const TrackingScreen = ({ match }) => {
         <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
           <select value={manualCarrier} onChange={(e) => setManualCarrier(e.target.value)} style={{
             background: '#0f0f23', color: '#ffffff',
-            border: '1px solid rgba(51,255,204,0.25)', borderRadius: '10px',
+            border: '1px solid rgba(133,201,203,0.25)', borderRadius: '10px',
             padding: '10px 12px',
           }}>
             <option value='ghn'>GHN</option>
@@ -113,12 +113,12 @@ const TrackingScreen = ({ match }) => {
             style={{
               flex: 1, minWidth: '220px',
               background: '#0f0f23', color: '#ffffff',
-              border: '1px solid rgba(51,255,204,0.25)', borderRadius: '10px',
+              border: '1px solid rgba(133,201,203,0.25)', borderRadius: '10px',
               padding: '10px 12px',
             }}
           />
           <button onClick={manualTrack} style={{
-            background: '#33FFCC', color: '#0f0f23',
+            background: '#85C9CB', color: '#0f0f23',
             border: 'none', borderRadius: '10px',
             padding: '10px 16px', fontWeight: '700',
           }}>
@@ -130,7 +130,7 @@ const TrackingScreen = ({ match }) => {
       <div style={{
         background: '#1a1a2e',
         borderRadius: '16px',
-        border: '1px solid rgba(51,255,204,0.15)',
+        border: '1px solid rgba(133,201,203,0.15)',
         padding: '18px 20px',
       }}>
         <div style={{ color: '#ffffff', fontWeight: '700', marginBottom: '12px' }}>Lộ trình</div>
@@ -146,12 +146,12 @@ const TrackingScreen = ({ match }) => {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             {events.map((ev, idx) => (
               <div key={idx} style={{
-                background: 'rgba(51,255,204,0.06)',
-                border: '1px solid rgba(51,255,204,0.15)',
+                background: 'rgba(133,201,203,0.06)',
+                border: '1px solid rgba(133,201,203,0.15)',
                 borderRadius: '12px',
                 padding: '12px 14px',
               }}>
-                <div style={{ color: '#33FFCC', fontWeight: '700' }}>{ev.status || 'Cập nhật'}</div>
+                <div style={{ color: '#85C9CB', fontWeight: '700' }}>{ev.status || 'Cập nhật'}</div>
                 <div style={{ color: '#ffffff', marginTop: '4px' }}>{ev.description || ''}</div>
                 <div style={{ color: '#b8bcc8', fontSize: '12px', marginTop: '6px' }}>
                   {[ev.location, ev.time ? new Date(ev.time).toLocaleString('vi-VN') : null].filter(Boolean).join(' • ')}

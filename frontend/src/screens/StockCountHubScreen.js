@@ -28,16 +28,16 @@ const StockCountHubScreen = ({ location, history }) => {
     <div>
       <Meta title='Kiểm kê kho' />
       <h2 style={{ color: '#ffffff', fontWeight: 700, marginBottom: 16 }}>
-        <i className='fas fa-clipboard-check me-2' style={{ color: '#33FFCC' }}></i>Kiểm kê kho
+        <i className='fas fa-clipboard-check me-2' style={{ color: '#85C9CB' }}></i>Kiểm kê kho
       </h2>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 20 }}>
         {TABS.map((t) => (
           <button
             key={t.key} type='button' onClick={() => go(t.key)}
             style={{
-              background: tab === t.key ? '#33FFCC' : 'transparent',
-              color: tab === t.key ? '#0f0f23' : '#33FFCC',
-              border: '1px solid #33FFCC', borderRadius: 999, padding: '8px 18px', fontWeight: 700, fontSize: 14,
+              background: tab === t.key ? '#85C9CB' : 'transparent',
+              color: tab === t.key ? '#0f0f23' : '#85C9CB',
+              border: '1px solid #85C9CB', borderRadius: 999, padding: '8px 18px', fontWeight: 700, fontSize: 14,
             }}
           >
             <i className={`fas ${t.icon} me-2`}></i>{t.label}

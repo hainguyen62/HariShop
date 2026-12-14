@@ -15,10 +15,10 @@ const TermsModal = ({ show, onHide }) => {
         closeButton
         style={{
           background: '#1a1a2e',
-          borderBottom: '1px solid rgba(51,255,204,0.2)',
+          borderBottom: '1px solid rgba(133,201,203,0.2)',
         }}
       >
-        <Modal.Title style={{ color: '#33FFCC', fontWeight: '700', fontSize: '1.1rem' }}>
+        <Modal.Title style={{ color: '#85C9CB', fontWeight: '700', fontSize: '1.1rem' }}>
           <i className='fas fa-file-contract me-2'></i>
           Điều khoản và Chính sách — HariShop
         </Modal.Title>
@@ -161,10 +161,10 @@ const TermsModal = ({ show, onHide }) => {
           HariShop qua:
           <ul style={{ paddingLeft: '20px', marginTop: '8px', marginBottom: 0 }}>
             <li style={{ marginBottom: '6px' }}>
-              📧 Email: <span style={{ color: '#33FFCC' }}>support@harishop.vn</span>
+              📧 Email: <span style={{ color: '#85C9CB' }}>support@harishop.vn</span>
             </li>
             <li style={{ marginBottom: '6px' }}>
-              📞 Hotline: <span style={{ color: '#33FFCC' }}>1800 xxxx</span> (8:00–22:00 hàng ngày)
+              📞 Hotline: <span style={{ color: '#85C9CB' }}>1800 xxxx</span> (8:00–22:00 hàng ngày)
             </li>
             <li>
               🏠 Địa chỉ: TP. Hồ Chí Minh, Việt Nam
@@ -176,14 +176,14 @@ const TermsModal = ({ show, onHide }) => {
       <Modal.Footer
         style={{
           background: '#1a1a2e',
-          borderTop: '1px solid rgba(51,255,204,0.2)',
+          borderTop: '1px solid rgba(133,201,203,0.2)',
           justifyContent: 'center',
         }}
       >
         <Button
           onClick={onHide}
           style={{
-            background: '#33FFCC',
+            background: '#85C9CB',
             border: 'none',
             color: '#0f0f23',
             fontWeight: '700',
@@ -204,12 +204,12 @@ const TermsModal = ({ show, onHide }) => {
 const Section = ({ title, children, last }) => (
   <div style={{ marginBottom: last ? 0 : '24px' }}>
     <h6 style={{
-      color: '#33FFCC',
+      color: '#85C9CB',
       fontWeight: '700',
       fontSize: '14px',
       marginBottom: '10px',
       paddingBottom: '6px',
-      borderBottom: '1px solid rgba(51,255,204,0.15)',
+      borderBottom: '1px solid rgba(133,201,203,0.15)',
     }}>
       {title}
     </h6>

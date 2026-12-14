@@ -162,7 +162,7 @@ span[style*="border-radius"][style*="padding"],
 
 /* Breadcrumb đọc được trên nền tối */
 .breadcrumb { background: transparent; }
-.breadcrumb-item a { color: #33FFCC; }
+.breadcrumb-item a { color: #85C9CB; }
 .breadcrumb-item a:hover { color: #fff; }
 .breadcrumb-item + .breadcrumb-item::before { color: #8a8fa3; }
 .breadcrumb-item.active { color: #b8bcc8; }

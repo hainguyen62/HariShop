@@ -132,7 +132,7 @@ const CartScreen = ({ match, location, history }) => {
 
   const cardStyle = {
     background: '#1a1a2e',
-    border: '1px solid rgba(51,255,204,0.15)',
+    border: '1px solid rgba(133,201,203,0.15)',
     borderRadius: '16px',
     padding: '2.5rem',
     boxShadow: '0 10px 40px rgba(0,0,0,0.4)'
@@ -142,7 +142,7 @@ const CartScreen = ({ match, location, history }) => {
     <div>
       <div style={{ marginBottom: '28px' }}>
         <h1 style={{ color: '#ffffff', fontWeight: '700', fontSize: '1.8rem', marginBottom: '4px' }}>
-          <i className='fas fa-shopping-cart me-3' style={{ color: '#33FFCC' }}></i>
+          <i className='fas fa-shopping-cart me-3' style={{ color: '#85C9CB' }}></i>
           Giỏ Hàng
         </h1>
         <p style={{ color: '#b8bcc8', margin: 0 }}>
@@ -175,7 +175,7 @@ const CartScreen = ({ match, location, history }) => {
           {cartItems.length === 0 ? (
             <Message>
               {userInfo ? 'Giỏ hàng của bạn đang trống.' : 'Vui lòng đăng nhập để xem và thêm sản phẩm vào giỏ hàng.'}{' '}
-              <Link to={userInfo ? '/' : '/login?redirect=/cart'} style={{ color: '#33FFCC', fontWeight: '600' }}>
+              <Link to={userInfo ? '/' : '/login?redirect=/cart'} style={{ color: '#85C9CB', fontWeight: '600' }}>
                 {userInfo ? 'Tiếp tục mua sắm' : 'Đăng nhập'}
               </Link>
             </Message>
@@ -233,7 +233,7 @@ const CartScreen = ({ match, location, history }) => {
                         background: '#0f0f23',
                         borderRadius: '12px',
                         padding: '8px',
-                        border: '1px solid rgba(51,255,204,0.15)',
+                        border: '1px solid rgba(133,201,203,0.15)',
                       }}
                     />
                   </div>
@@ -258,7 +258,7 @@ const CartScreen = ({ match, location, history }) => {
                     <div style={{ color: '#b8bcc8', fontSize: '13px', marginBottom: '4px' }}>
                       Phân loại: {item.color || 'Mặc định'}
                     </div>
-                    <div style={{ color: '#33FFCC', fontWeight: '700', fontSize: '15px' }}>
+                    <div style={{ color: '#85C9CB', fontWeight: '700', fontSize: '15px' }}>
                       {item.price.toLocaleString('vi-VN')}đ
                     </div>
                     {/* MỚI (B8): đếm ngược Flash Sale — nằm dưới giá; khi hết giờ tự đồng bộ lại giá ngay */}
@@ -285,7 +285,7 @@ const CartScreen = ({ match, location, history }) => {
                       }
                       style={{
                         background: '#0f0f23',
-                        border: '1px solid #33FFCC',
+                        border: '1px solid #85C9CB',
                         color: '#ffffff',
                         borderRadius: '8px',
                         padding: '6px 10px',
@@ -337,8 +337,8 @@ const CartScreen = ({ match, location, history }) => {
         </Col>
 
         <Col md={4}>
-          <div style={{ ...cardStyle, border: '1px solid rgba(51,255,204,0.35)', position: 'sticky', top: '100px' }}>
-            <h4 style={{ color: '#33FFCC', fontWeight: '700', marginBottom: '24px' }}>
+          <div style={{ ...cardStyle, border: '1px solid rgba(133,201,203,0.35)', position: 'sticky', top: '100px' }}>
+            <h4 style={{ color: '#85C9CB', fontWeight: '700', marginBottom: '24px' }}>
               Tóm tắt đơn hàng
             </h4>
 
@@ -354,15 +354,15 @@ const CartScreen = ({ match, location, history }) => {
             </div>
 
             <div style={{
-              background: 'rgba(51,255,204,0.08)',
-              border: '2px solid #33FFCC',
+              background: 'rgba(133,201,203,0.08)',
+              border: '2px solid #85C9CB',
               borderRadius: '12px',
               padding: '16px',
               textAlign: 'center',
               marginBottom: '24px',
             }}>
               <div style={{ color: '#b8bcc8', fontSize: '13px', marginBottom: '6px' }}>Tổng thanh toán</div>
-              <div style={{ color: '#33FFCC', fontSize: '1.6rem', fontWeight: '700' }}>
+              <div style={{ color: '#85C9CB', fontSize: '1.6rem', fontWeight: '700' }}>
                 {totalPrice.toLocaleString('vi-VN')}đ
               </div>
             </div>
@@ -372,7 +372,7 @@ const CartScreen = ({ match, location, history }) => {
               onClick={checkoutHandler}
               style={{
                 width: '100%',
-                background: selectedCartObjects.length === 0 ? 'rgba(68,68,68,0.5)' : 'linear-gradient(135deg, #33FFCC, #00D4AA)',
+                background: selectedCartObjects.length === 0 ? 'rgba(68,68,68,0.5)' : 'linear-gradient(135deg, #85C9CB, #53B3B6)',
                 border: 'none',
                 color: '#0f0f23',
                 fontWeight: '700',
@@ -381,7 +381,7 @@ const CartScreen = ({ match, location, history }) => {
                 fontSize: '16px',
                 marginBottom: '16px',
                 cursor: selectedCartObjects.length === 0 ? 'not-allowed' : 'pointer',
-                boxShadow: selectedCartObjects.length === 0 ? 'none' : '0 6px 20px rgba(51,255,204,0.4)',
+                boxShadow: selectedCartObjects.length === 0 ? 'none' : '0 6px 20px rgba(133,201,203,0.4)',
                 transition: 'all 0.3s ease'
               }}
               disabled={selectedCartObjects.length === 0}
@@ -395,22 +395,22 @@ const CartScreen = ({ match, location, history }) => {
               style={{
                 display: 'block',
                 textAlign: 'center',
-                color: '#33FFCC',
+                color: '#85C9CB',
                 textDecoration: 'none',
                 fontSize: '15px',
                 padding: '12px',
-                border: '2px solid #33FFCC',
+                border: '2px solid #85C9CB',
                 borderRadius: '12px',
                 fontWeight: '600',
                 transition: 'all 0.3s ease'
               }}
               onMouseEnter={(e) => {
-                e.target.style.background = '#33FFCC';
+                e.target.style.background = '#85C9CB';
                 e.target.style.color = '#0f0f23';
               }}
               onMouseLeave={(e) => {
                 e.target.style.background = 'transparent';
-                e.target.style.color = '#33FFCC';
+                e.target.style.color = '#85C9CB';
               }}
             >
               <i className='fas fa-arrow-left me-2'></i>

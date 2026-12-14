@@ -373,7 +373,7 @@ const CheckoutScreen = ({ history, location }) => {
   const sectionStyle = {
     background: '#1a1a2e',
     borderRadius: '16px',
-    border: '1px solid rgba(51,255,204,0.15)',
+    border: '1px solid rgba(133,201,203,0.15)',
     padding: '24px',
     marginBottom: '20px',
   }
@@ -385,14 +385,14 @@ const CheckoutScreen = ({ history, location }) => {
     <div>
       <div style={{ marginBottom: '28px', display: 'flex', alignItems: 'center', gap: '16px' }}>
         <Link to='/cart' style={{
-          color: '#33FFCC', textDecoration: 'none',
-          border: '1px solid #33FFCC', borderRadius: '8px',
+          color: '#85C9CB', textDecoration: 'none',
+          border: '1px solid #85C9CB', borderRadius: '8px',
           padding: '6px 16px', fontSize: '14px',
         }}>
           <i className='fas fa-arrow-left me-2'></i>Giỏ hàng
         </Link>
         <h2 style={{ color: '#ffffff', fontWeight: '700', margin: 0, fontSize: '1.6rem' }}>
-          <i className='fas fa-clipboard-list me-2' style={{ color: '#33FFCC' }}></i>
+          <i className='fas fa-clipboard-list me-2' style={{ color: '#85C9CB' }}></i>
           Đặt Hàng
         </h2>
       </div>
@@ -411,7 +411,7 @@ const CheckoutScreen = ({ history, location }) => {
               {' '}
               <span
                 onClick={() => history.push('/cart')}
-                style={{ textDecoration: 'underline', cursor: 'pointer', color: '#33FFCC', fontWeight: '600' }}
+                style={{ textDecoration: 'underline', cursor: 'pointer', color: '#85C9CB', fontWeight: '600' }}
               >
                 Quay lại giỏ hàng
               </span>
@@ -426,12 +426,12 @@ const CheckoutScreen = ({ history, location }) => {
           {/* 1. ĐỊA CHỈ GIAO HÀNG */}
           <div style={sectionStyle}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-              <h5 style={{ color: '#33FFCC', fontWeight: '700', margin: 0 }}>
+              <h5 style={{ color: '#85C9CB', fontWeight: '700', margin: 0 }}>
                 <i className='fas fa-map-marker-alt me-2'></i>Địa chỉ giao hàng
               </h5>
               <button onClick={() => setShowAddressList(!showAddressList)} style={{
-                background: 'transparent', border: '1px solid #33FFCC',
-                color: '#33FFCC', borderRadius: '8px',
+                background: 'transparent', border: '1px solid #85C9CB',
+                color: '#85C9CB', borderRadius: '8px',
                 padding: '4px 14px', fontSize: '13px', cursor: 'pointer',
               }}>
                 Thay đổi
@@ -440,8 +440,8 @@ const CheckoutScreen = ({ history, location }) => {
 
             {selectedAddress ? (
               <div style={{
-                background: 'rgba(51,255,204,0.06)', borderRadius: '12px',
-                padding: '16px', border: '1px solid rgba(51,255,204,0.2)',
+                background: 'rgba(133,201,203,0.06)', borderRadius: '12px',
+                padding: '16px', border: '1px solid rgba(133,201,203,0.2)',
               }}>
                 <div style={{ display: 'flex', gap: '24px', flexWrap: 'wrap', alignItems: 'flex-start' }}>
                   <div>
@@ -458,8 +458,8 @@ const CheckoutScreen = ({ history, location }) => {
                   </div>
                   {selectedAddress.isDefault && (
                     <span style={{
-                      background: 'rgba(51,255,204,0.15)', color: '#33FFCC',
-                      border: '1px solid #33FFCC', borderRadius: '20px',
+                      background: 'rgba(133,201,203,0.15)', color: '#85C9CB',
+                      border: '1px solid #85C9CB', borderRadius: '20px',
                       padding: '2px 12px', fontSize: '12px', alignSelf: 'center',
                     }}>
                       Mặc định
@@ -470,7 +470,7 @@ const CheckoutScreen = ({ history, location }) => {
             ) : (
               <Message>
                 Bạn chưa có địa chỉ.{' '}
-                <Link to='/addresslist' style={{ color: '#33FFCC' }}>Thêm địa chỉ</Link>
+                <Link to='/addresslist' style={{ color: '#85C9CB' }}>Thêm địa chỉ</Link>
               </Message>
             )}
 
@@ -480,8 +480,8 @@ const CheckoutScreen = ({ history, location }) => {
                   <div key={addr._id}
                     onClick={() => { setSelectedAddress(addr); setShowAddressList(false) }}
                     style={{
-                      background: selectedAddress?._id === addr._id ? 'rgba(51,255,204,0.1)' : 'rgba(255,255,255,0.03)',
-                      border: `1px solid ${selectedAddress?._id === addr._id ? '#33FFCC' : 'rgba(255,255,255,0.08)'}`,
+                      background: selectedAddress?._id === addr._id ? 'rgba(133,201,203,0.1)' : 'rgba(255,255,255,0.03)',
+                      border: `1px solid ${selectedAddress?._id === addr._id ? '#85C9CB' : 'rgba(255,255,255,0.08)'}`,
                       borderRadius: '10px', padding: '12px 16px',
                       marginBottom: '8px', cursor: 'pointer',
                     }}
@@ -497,7 +497,7 @@ const CheckoutScreen = ({ history, location }) => {
                         </div>
                       </div>
                       {addr.isDefault && (
-                        <span style={{ color: '#33FFCC', fontSize: '12px', flexShrink: 0, marginLeft: '12px' }}>
+                        <span style={{ color: '#85C9CB', fontSize: '12px', flexShrink: 0, marginLeft: '12px' }}>
                           Mặc định
                         </span>
                       )}
@@ -510,8 +510,8 @@ const CheckoutScreen = ({ history, location }) => {
 
           {/* 2. SẢN PHẨM */}
           <div style={sectionStyle}>
-            <h5 style={{ color: '#33FFCC', fontWeight: '700', marginBottom: '16px' }}>
-              <i className='fas fa-bolt me-2' style={isBuyNow ? { color: '#33FFCC' } : {}}></i>
+            <h5 style={{ color: '#85C9CB', fontWeight: '700', marginBottom: '16px' }}>
+              <i className='fas fa-bolt me-2' style={isBuyNow ? { color: '#85C9CB' } : {}}></i>
               {isBuyNow ? 'Mua Ngay' : 'Sản phẩm'} ({effectiveCartItems.length})
             </h5>
             {effectiveCartItems.map((item, index) => (
@@ -523,7 +523,7 @@ const CheckoutScreen = ({ history, location }) => {
                 <img src={item.image} alt={item.name} style={{
                   width: '70px', height: '70px', objectFit: 'contain',
                   background: '#0f0f23', borderRadius: '10px', padding: '6px',
-                  border: '1px solid rgba(51,255,204,0.15)', flexShrink: 0,
+                  border: '1px solid rgba(133,201,203,0.15)', flexShrink: 0,
                 }} />
                 <div style={{ flex: 1 }}>
                   <div style={{ color: '#ffffff', fontWeight: '600', fontSize: '14px', marginBottom: '4px' }}>
@@ -532,12 +532,12 @@ const CheckoutScreen = ({ history, location }) => {
                   {/* ── MỚI: hiển thị màu đã chọn ── */}
                   {item.color && (
                     <div style={{ color: '#b8bcc8', fontSize: '12px', marginBottom: '2px' }}>
-                      Màu: <span style={{ color: '#33FFCC' }}>{item.color}</span>
+                      Màu: <span style={{ color: '#85C9CB' }}>{item.color}</span>
                     </div>
                   )}
                   <div style={{ color: '#b8bcc8', fontSize: '13px' }}>x{item.qty}</div>
                 </div>
-                <span style={{ color: '#33FFCC', fontWeight: '700', fontSize: '15px', flexShrink: 0 }}>
+                <span style={{ color: '#85C9CB', fontWeight: '700', fontSize: '15px', flexShrink: 0 }}>
                   {(item.qty * item.price).toLocaleString('vi-VN')}đ
                 </span>
               </div>
@@ -546,7 +546,7 @@ const CheckoutScreen = ({ history, location }) => {
 
           {/* 3. VOUCHER */}
           <div style={sectionStyle}>
-            <h5 style={{ color: '#33FFCC', fontWeight: '700', marginBottom: '16px' }}>
+            <h5 style={{ color: '#85C9CB', fontWeight: '700', marginBottom: '16px' }}>
               <i className='fas fa-ticket-alt me-2'></i>Voucher của Shop
             </h5>
 
@@ -573,8 +573,8 @@ const CheckoutScreen = ({ history, location }) => {
               <button
                 onClick={() => setShowVoucherModal(true)}
                 style={{
-                  background: 'transparent', border: '1px solid #33FFCC', borderRadius: 8,
-                  padding: '8px 18px', color: '#33FFCC', fontWeight: 700, fontSize: 13,
+                  background: 'transparent', border: '1px solid #85C9CB', borderRadius: 8,
+                  padding: '8px 18px', color: '#85C9CB', fontWeight: 700, fontSize: 13,
                   cursor: 'pointer', flexShrink: 0, whiteSpace: 'nowrap',
                 }}
               >
@@ -595,14 +595,14 @@ const CheckoutScreen = ({ history, location }) => {
 
           {/* 4. LỜI NHẮN */}
           <div style={sectionStyle}>
-            <h5 style={{ color: '#33FFCC', fontWeight: '700', marginBottom: '16px' }}>
+            <h5 style={{ color: '#85C9CB', fontWeight: '700', marginBottom: '16px' }}>
               <i className='fas fa-comment-dots me-2'></i>Lời nhắn cho shop
             </h5>
             <textarea value={shopMessage} onChange={(e) => setShopMessage(e.target.value)}
               placeholder='Nhập lời nhắn cho shop (không bắt buộc)...' rows={3}
               style={{
                 width: '100%', background: '#0f0f23',
-                border: '1px solid rgba(51,255,204,0.4)',
+                border: '1px solid rgba(133,201,203,0.4)',
                 borderRadius: '10px', padding: '12px 14px',
                 color: '#ffffff', fontSize: '14px', resize: 'none', outline: 'none',
               }}
@@ -612,12 +612,12 @@ const CheckoutScreen = ({ history, location }) => {
           {/* 5. VẬN CHUYỂN */}
           <div style={sectionStyle}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-              <h5 style={{ color: '#33FFCC', fontWeight: '700', margin: 0 }}>
+              <h5 style={{ color: '#85C9CB', fontWeight: '700', margin: 0 }}>
                 <i className='fas fa-truck me-2'></i>Phương thức vận chuyển
               </h5>
               <button onClick={() => setShowDeliveryOptions(!showDeliveryOptions)} style={{
-                background: 'transparent', border: '1px solid #33FFCC',
-                color: '#33FFCC', borderRadius: '8px',
+                background: 'transparent', border: '1px solid #85C9CB',
+                color: '#85C9CB', borderRadius: '8px',
                 padding: '4px 14px', fontSize: '13px', cursor: 'pointer',
               }}>
                 {showDeliveryOptions ? 'Thu gọn' : 'Thay đổi'}
@@ -632,7 +632,7 @@ const CheckoutScreen = ({ history, location }) => {
               <div style={{ color: '#ff6b6b', fontSize: '13px', marginBottom: '10px' }}>{quotesError}</div>
             )}
             <div style={{
-              background: 'rgba(51,255,204,0.06)', border: '1px solid rgba(51,255,204,0.25)',
+              background: 'rgba(133,201,203,0.06)', border: '1px solid rgba(133,201,203,0.25)',
               borderRadius: '10px', padding: '14px 16px',
               display: 'flex', justifyContent: 'space-between', alignItems: 'center',
             }}>
@@ -644,7 +644,7 @@ const CheckoutScreen = ({ history, location }) => {
                   <span style={{ color: '#b8bcc8', fontSize: '13px', marginLeft: '10px' }}>{selectedQuote.etaLabel}</span>
                 )}
               </div>
-              <span style={{ color: '#33FFCC', fontWeight: '700' }}>{deliveryFee.toLocaleString('vi-VN')}đ</span>
+              <span style={{ color: '#85C9CB', fontWeight: '700' }}>{deliveryFee.toLocaleString('vi-VN')}đ</span>
             </div>
             {showDeliveryOptions && (
               <div style={{ marginTop: '12px' }}>
@@ -654,8 +654,8 @@ const CheckoutScreen = ({ history, location }) => {
                     <div key={id}
                       onClick={() => { setDeliveryMethod(id); setShowDeliveryOptions(false) }}
                       style={{
-                        background: deliveryMethod === id ? 'rgba(51,255,204,0.1)' : 'rgba(255,255,255,0.03)',
-                        border: `1px solid ${deliveryMethod === id ? '#33FFCC' : 'rgba(255,255,255,0.08)'}`,
+                        background: deliveryMethod === id ? 'rgba(133,201,203,0.1)' : 'rgba(255,255,255,0.03)',
+                        border: `1px solid ${deliveryMethod === id ? '#85C9CB' : 'rgba(255,255,255,0.08)'}`,
                         borderRadius: '10px', padding: '12px 16px', marginBottom: '8px',
                         cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center',
                       }}
@@ -663,8 +663,8 @@ const CheckoutScreen = ({ history, location }) => {
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                         <div style={{
                           width: '18px', height: '18px', borderRadius: '50%',
-                          border: `2px solid ${deliveryMethod === id ? '#33FFCC' : '#555'}`,
-                          background: deliveryMethod === id ? '#33FFCC' : 'transparent', flexShrink: 0,
+                          border: `2px solid ${deliveryMethod === id ? '#85C9CB' : '#555'}`,
+                          background: deliveryMethod === id ? '#85C9CB' : 'transparent', flexShrink: 0,
                         }}></div>
                         <div>
                           <div style={{ color: '#ffffff', fontWeight: '600', fontSize: '14px' }}>
@@ -673,7 +673,7 @@ const CheckoutScreen = ({ history, location }) => {
                           <div style={{ color: '#b8bcc8', fontSize: '12px' }}>{opt.etaLabel || '—'}</div>
                         </div>
                       </div>
-                      <div style={{ color: '#33FFCC', fontWeight: '700' }}>{Number(opt.fee || 0).toLocaleString('vi-VN')}đ</div>
+                      <div style={{ color: '#85C9CB', fontWeight: '700' }}>{Number(opt.fee || 0).toLocaleString('vi-VN')}đ</div>
                     </div>
                   )
                 })}
@@ -683,7 +683,7 @@ const CheckoutScreen = ({ history, location }) => {
 
           {/* 6. THANH TOÁN */}
           <div style={sectionStyle}>
-            <h5 style={{ color: '#33FFCC', fontWeight: '700', marginBottom: '16px' }}>
+            <h5 style={{ color: '#85C9CB', fontWeight: '700', marginBottom: '16px' }}>
               <i className='fas fa-credit-card me-2'></i>Phương thức thanh toán
               {selectedQuote.carrier === 'ghn' && (
                 <span style={{ color: '#b8bcc8', fontSize: '13px', marginLeft: '8px' }}>
@@ -718,8 +718,8 @@ const CheckoutScreen = ({ history, location }) => {
                 <div
                   onClick={() => !isDisabled && setPaymentMethod(opt.id)}
                   style={{
-                    background: paymentMethod === opt.id ? 'rgba(51,255,204,0.1)' : 'rgba(255,255,255,0.03)',
-                    border: `1px solid ${paymentMethod === opt.id ? '#33FFCC' : 'rgba(255,255,255,0.08)'}`,
+                    background: paymentMethod === opt.id ? 'rgba(133,201,203,0.1)' : 'rgba(255,255,255,0.03)',
+                    border: `1px solid ${paymentMethod === opt.id ? '#85C9CB' : 'rgba(255,255,255,0.08)'}`,
                     borderRadius: '10px',
                     padding: '14px 16px',
                     marginBottom: '8px',
@@ -735,15 +735,15 @@ const CheckoutScreen = ({ history, location }) => {
                       width: '18px',
                       height: '18px',
                       borderRadius: '50%',
-                      border: `2px solid ${paymentMethod === opt.id ? '#33FFCC' : '#555'}`,
-                      background: paymentMethod === opt.id ? '#33FFCC' : 'transparent',
+                      border: `2px solid ${paymentMethod === opt.id ? '#85C9CB' : '#555'}`,
+                      background: paymentMethod === opt.id ? '#85C9CB' : 'transparent',
                       flexShrink: 0,
                     }}
                   ></div>
                   <i
                     className={isDisabled ? 'fas fa-lock' : opt.icon}
                     style={{
-                      color: paymentMethod === opt.id ? '#33FFCC' : '#b8bcc8',
+                      color: paymentMethod === opt.id ? '#85C9CB' : '#b8bcc8',
                       width: '20px',
                     }}
                   ></i>
@@ -756,8 +756,8 @@ const CheckoutScreen = ({ history, location }) => {
                 {/* ── Thông báo QR sẽ hiện sau khi đặt hàng ── */}
                 {paymentMethod === opt.id && opt.id === 'online' && (
                   <div style={{
-                    background: 'rgba(51,255,204,0.06)',
-                    border: '1px solid rgba(51,255,204,0.2)',
+                    background: 'rgba(133,201,203,0.06)',
+                    border: '1px solid rgba(133,201,203,0.2)',
                     borderRadius: '10px',
                     padding: '14px 16px',
                     marginBottom: '8px',
@@ -765,9 +765,9 @@ const CheckoutScreen = ({ history, location }) => {
                     color: '#b8bcc8',
                     fontSize: '13px',
                   }}>
-                    <i className='fas fa-qrcode me-2' style={{ color: '#33FFCC' }}></i>
+                    <i className='fas fa-qrcode me-2' style={{ color: '#85C9CB' }}></i>
                     Mã QR thanh toán sẽ hiển thị sau khi bạn nhấn{' '}
-                    <strong style={{ color: '#33FFCC' }}>Đặt Hàng</strong>
+                    <strong style={{ color: '#85C9CB' }}>Đặt Hàng</strong>
                   </div>
                 )}
               </div>
@@ -781,10 +781,10 @@ const CheckoutScreen = ({ history, location }) => {
         <Col lg={4}>
           <div style={{
             background: '#1a1a2e', borderRadius: '16px',
-            border: '1px solid rgba(51,255,204,0.35)',
+            border: '1px solid rgba(133,201,203,0.35)',
             padding: '24px', position: 'sticky', top: '100px',
           }}>
-            <h5 style={{ color: '#33FFCC', fontWeight: '700', marginBottom: '20px' }}>Chi tiết thanh toán</h5>
+            <h5 style={{ color: '#85C9CB', fontWeight: '700', marginBottom: '20px' }}>Chi tiết thanh toán</h5>
 
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px' }}>
               <span style={{ color: '#b8bcc8', fontSize: '14px' }}>Tổng tiền hàng</span>
@@ -806,11 +806,11 @@ const CheckoutScreen = ({ history, location }) => {
             <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', margin: '16px 0' }}></div>
 
             <div style={{
-              background: 'rgba(51,255,204,0.08)', border: '2px solid #33FFCC',
+              background: 'rgba(133,201,203,0.08)', border: '2px solid #85C9CB',
               borderRadius: '12px', padding: '16px', textAlign: 'center', marginBottom: '20px',
             }}>
               <div style={{ color: '#b8bcc8', fontSize: '12px', marginBottom: '4px' }}>Tổng thanh toán</div>
-              <div style={{ color: '#33FFCC', fontSize: '1.8rem', fontWeight: '700' }}>
+              <div style={{ color: '#85C9CB', fontSize: '1.8rem', fontWeight: '700' }}>
                 {quotesLoading ? '...' : `${totalPrice.toLocaleString('vi-VN')}đ`}
               </div>
             </div>
@@ -827,7 +827,7 @@ const CheckoutScreen = ({ history, location }) => {
                 checked={agreeTerms}
                 onChange={(e) => setAgreeTerms(e.target.checked)}
                 style={{
-                  marginTop: '3px', accentColor: '#33FFCC',
+                  marginTop: '3px', accentColor: '#85C9CB',
                   width: '16px', height: '16px', flexShrink: 0, cursor: 'pointer',
                 }}
               />
@@ -841,7 +841,7 @@ const CheckoutScreen = ({ history, location }) => {
                 <span
                   onClick={() => setShowTermsModal(true)}
                   style={{
-                    color: '#33FFCC', textDecoration: 'underline',
+                    color: '#85C9CB', textDecoration: 'underline',
                     fontWeight: '700', fontSize: '13px',
                     cursor: 'pointer', width: 'fit-content',
                   }}
@@ -881,7 +881,7 @@ const CheckoutScreen = ({ history, location }) => {
                       disabled={isDisabled}
                       style={{
                         width: '100%',
-                        background: isDisabled ? '#444' : '#33FFCC',
+                        background: isDisabled ? '#444' : '#85C9CB',
                         border: 'none', borderRadius: '12px', padding: '16px',
                         color: '#0f0f23', fontWeight: '700', fontSize: '17px',
                         cursor: isDisabled ? 'not-allowed' : 'pointer',

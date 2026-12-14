@@ -24,6 +24,7 @@ const eInvoiceSchema = mongoose.Schema(
     series:        { type: String, default: '' },
     invoiceNo:     { type: String, default: '' },
     lookupCode:    { type: String, default: '' },
+    providerRef:   { type: String, default: '' },
     issuedAt:      { type: Date },
     cancelledAt:   { type: Date },
     cancelReason:  { type: String, default: '' },

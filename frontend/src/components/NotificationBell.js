@@ -16,7 +16,7 @@ import {
 
 const TYPE_ICON = {
   // Admin
-  new_order:        { icon: 'fas fa-shopping-bag',     color: '#33FFCC' },
+  new_order:        { icon: 'fas fa-shopping-bag',     color: '#85C9CB' },
   order_delivered:  { icon: 'fas fa-check-circle',     color: '#4cdb80' },
   cancel_request:   { icon: 'fas fa-times-circle',     color: '#ff6b6b' },
   refund_request:   { icon: 'fas fa-hand-holding-usd', color: '#ffd166' },
@@ -25,7 +25,7 @@ const TYPE_ICON = {
   payment_overpaid:  { icon: 'fas fa-coins',                color: '#ffd166' },
   stock_aging:       { icon: 'fas fa-hourglass-half',       color: '#ffd166' },
   // Khách hàng
-  order_placed:     { icon: 'fas fa-receipt',          color: '#33FFCC' },
+  order_placed:     { icon: 'fas fa-receipt',          color: '#85C9CB' },
   order_status:     { icon: 'fas fa-box',              color: '#5eb3f6' },
   refund_completed: { icon: 'fas fa-undo',             color: '#4cdb80' },
   cancel_approved:  { icon: 'fas fa-ban',              color: '#ff6b6b' },
@@ -128,7 +128,7 @@ const NotificationBell = ({ scope = 'admin' }) => {
       {open && (
         <div style={{
           position: 'absolute', top: '110%', right: 0, width: 340, maxWidth: '90vw',
-          background: '#1a1a2e', border: '1px solid rgba(51,255,204,0.25)',
+          background: '#1a1a2e', border: '1px solid rgba(133,201,203,0.25)',
           borderRadius: 14, boxShadow: '0 12px 32px rgba(0,0,0,0.5)',
           zIndex: 1000, overflow: 'hidden',
         }}>
@@ -141,7 +141,7 @@ const NotificationBell = ({ scope = 'admin' }) => {
               <button
                 onClick={handleMarkAllRead}
                 style={{
-                  background: 'transparent', border: 'none', color: '#33FFCC',
+                  background: 'transparent', border: 'none', color: '#85C9CB',
                   fontSize: 12, cursor: 'pointer',
                 }}
               >
@@ -169,7 +169,7 @@ const NotificationBell = ({ scope = 'admin' }) => {
                     className='notification-item'
                     style={{
                       display: 'flex', gap: 10, padding: '12px 16px', cursor: 'pointer',
-                      background: n.isRead ? 'transparent' : 'rgba(51,255,204,0.06)',
+                      background: n.isRead ? 'transparent' : 'rgba(133,201,203,0.06)',
                       borderBottom: '1px solid rgba(255,255,255,0.05)',
                       position: 'relative',
                     }}
@@ -198,7 +198,7 @@ const NotificationBell = ({ scope = 'admin' }) => {
                     </div>
                     {!n.isRead && (
                       <div style={{
-                        width: 8, height: 8, borderRadius: '50%', background: '#33FFCC',
+                        width: 8, height: 8, borderRadius: '50%', background: '#85C9CB',
                         flexShrink: 0, marginTop: 4,
                       }} />
                     )}

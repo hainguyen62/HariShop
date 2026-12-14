@@ -69,7 +69,7 @@ const Rating = ({ value, text, color }) => {
 }
 
 Rating.defaultProps = {
-  color: '#33FFCC',
+  color: '#85C9CB',
 }
 
 export default Rating

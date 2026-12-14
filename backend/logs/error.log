@@ -4056,3 +4056,370 @@ Error: Not Found - /sw.js
     at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
     at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
     at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+[2026-12-09 16:23:44] ERROR: [GET /sw.js] Not Found - /sw.js
+Error: Not Found - /sw.js
+    at notFound (file:///E:/HariShop_mern/backend/middleware/errorMiddleware.js:4:17)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+    at logger (E:\HariShop_mern\node_modules\.pnpm\morgan@1.11.0\node_modules\morgan\index.js:170:5)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+    at initialize (E:\HariShop_mern\node_modules\.pnpm\passport@0.7.0\node_modules\passport\lib\middleware\initialize.js:98:5)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+[2026-12-09 16:29:57] ERROR: [GET /sw.js] Not Found - /sw.js
+Error: Not Found - /sw.js
+    at notFound (file:///E:/HariShop_mern/backend/middleware/errorMiddleware.js:4:17)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+    at logger (E:\HariShop_mern\node_modules\.pnpm\morgan@1.11.0\node_modules\morgan\index.js:170:5)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+    at initialize (E:\HariShop_mern\node_modules\.pnpm\passport@0.7.0\node_modules\passport\lib\middleware\initialize.js:98:5)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+[2026-12-09 16:41:51] ERROR: [GET /sw.js] Not Found - /sw.js
+Error: Not Found - /sw.js
+    at notFound (file:///E:/HariShop_mern/backend/middleware/errorMiddleware.js:4:17)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+    at logger (E:\HariShop_mern\node_modules\.pnpm\morgan@1.11.0\node_modules\morgan\index.js:170:5)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+    at initialize (E:\HariShop_mern\node_modules\.pnpm\passport@0.7.0\node_modules\passport\lib\middleware\initialize.js:98:5)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+[2026-12-12 17:57:45] ERROR: [GET /sw.js] Not Found - /sw.js
+Error: Not Found - /sw.js
+    at notFound (file:///E:/HariShop_mern/backend/middleware/errorMiddleware.js:4:17)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+    at logger (E:\HariShop_mern\node_modules\.pnpm\morgan@1.11.0\node_modules\morgan\index.js:170:5)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+    at initialize (E:\HariShop_mern\node_modules\.pnpm\passport@0.7.0\node_modules\passport\lib\middleware\initialize.js:98:5)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+[2026-12-12 18:01:12] ERROR: [GET /sw.js] Not Found - /sw.js
+Error: Not Found - /sw.js
+    at notFound (file:///E:/HariShop_mern/backend/middleware/errorMiddleware.js:4:17)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+    at logger (E:\HariShop_mern\node_modules\.pnpm\morgan@1.11.0\node_modules\morgan\index.js:170:5)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+    at initialize (E:\HariShop_mern\node_modules\.pnpm\passport@0.7.0\node_modules\passport\lib\middleware\initialize.js:98:5)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+[2026-12-12 18:17:00] ERROR: [GET /api/notifications/unread-count] Not authorized, token failed
+Error: Not authorized, token failed
+    at file:///E:/HariShop_mern/backend/middleware/authMiddleware.js:41:13
+    at asyncUtilWrap (E:\HariShop_mern\node_modules\.pnpm\express-async-handler@1.2.0\node_modules\express-async-handler\index.js:3:20)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\route.js:149:13)
+    at Route.dispatch (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\route.js:119:3)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:284:15
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+    at router.handle (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:175:3)
+    at router (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:47:12)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+[2026-12-12 18:32:00] ERROR: [GET /api/notifications/unread-count] Not authorized, token failed
+Error: Not authorized, token failed
+    at file:///E:/HariShop_mern/backend/middleware/authMiddleware.js:41:13
+    at asyncUtilWrap (E:\HariShop_mern\node_modules\.pnpm\express-async-handler@1.2.0\node_modules\express-async-handler\index.js:3:20)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\route.js:149:13)
+    at Route.dispatch (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\route.js:119:3)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:284:15
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+    at router.handle (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:175:3)
+    at router (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:47:12)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+[2026-12-12 18:47:00] ERROR: [GET /api/notifications/unread-count] Not authorized, token failed
+Error: Not authorized, token failed
+    at file:///E:/HariShop_mern/backend/middleware/authMiddleware.js:41:13
+    at asyncUtilWrap (E:\HariShop_mern\node_modules\.pnpm\express-async-handler@1.2.0\node_modules\express-async-handler\index.js:3:20)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\route.js:149:13)
+    at Route.dispatch (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\route.js:119:3)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:284:15
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+    at router.handle (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:175:3)
+    at router (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:47:12)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+[2026-12-12 19:02:00] ERROR: [GET /api/notifications/unread-count] Not authorized, token failed
+Error: Not authorized, token failed
+    at file:///E:/HariShop_mern/backend/middleware/authMiddleware.js:41:13
+    at asyncUtilWrap (E:\HariShop_mern\node_modules\.pnpm\express-async-handler@1.2.0\node_modules\express-async-handler\index.js:3:20)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\route.js:149:13)
+    at Route.dispatch (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\route.js:119:3)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:284:15
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+    at router.handle (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:175:3)
+    at router (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:47:12)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+[2026-12-12 19:17:00] ERROR: [GET /api/notifications/unread-count] Not authorized, token failed
+Error: Not authorized, token failed
+    at file:///E:/HariShop_mern/backend/middleware/authMiddleware.js:41:13
+    at asyncUtilWrap (E:\HariShop_mern\node_modules\.pnpm\express-async-handler@1.2.0\node_modules\express-async-handler\index.js:3:20)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\route.js:149:13)
+    at Route.dispatch (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\route.js:119:3)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:284:15
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+    at router.handle (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:175:3)
+    at router (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:47:12)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+[2026-12-12 22:56:51] ERROR: [GET /sw.js] Not Found - /sw.js
+Error: Not Found - /sw.js
+    at notFound (file:///E:/HariShop_mern/backend/middleware/errorMiddleware.js:4:17)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+    at logger (E:\HariShop_mern\node_modules\.pnpm\morgan@1.11.0\node_modules\morgan\index.js:170:5)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+    at initialize (E:\HariShop_mern\node_modules\.pnpm\passport@0.7.0\node_modules\passport\lib\middleware\initialize.js:98:5)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+[2026-12-12 23:11:51] ERROR: [GET /api/notifications/unread-count] Not authorized, token failed
+Error: Not authorized, token failed
+    at file:///E:/HariShop_mern/backend/middleware/authMiddleware.js:41:13
+    at asyncUtilWrap (E:\HariShop_mern\node_modules\.pnpm\express-async-handler@1.2.0\node_modules\express-async-handler\index.js:3:20)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\route.js:149:13)
+    at Route.dispatch (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\route.js:119:3)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:284:15
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+    at router.handle (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:175:3)
+    at router (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:47:12)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+[2026-12-14 00:20:03] ERROR: [GET /sw.js] Not Found - /sw.js
+Error: Not Found - /sw.js
+    at notFound (file:///E:/HariShop_mern/backend/middleware/errorMiddleware.js:4:17)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+    at logger (E:\HariShop_mern\node_modules\.pnpm\morgan@1.11.0\node_modules\morgan\index.js:170:5)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+    at initialize (E:\HariShop_mern\node_modules\.pnpm\passport@0.7.0\node_modules\passport\lib\middleware\initialize.js:98:5)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+[2026-12-14 00:30:11] ERROR: [POST /api/einvoices/6b1ed5e2ae2cedf10e3f5fb3/issue] Phát hành thất bại: SePay: Dữ liệu hóa đơn không hợp lệ.
+Error: Phát hành thất bại: SePay: Dữ liệu hóa đơn không hợp lệ.
+    at fail (file:///E:/HariShop_mern/backend/controllers/eInvoiceController.js:37:9)
+    at file:///E:/HariShop_mern/backend/controllers/eInvoiceController.js:132:5
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[2026-12-14 00:32:44] ERROR: [POST /api/einvoices/6b1ed5e2ae2cedf10e3f5fb3/issue] Phát hành thất bại: SePay: Dữ liệu hóa đơn không hợp lệ.
+Error: Phát hành thất bại: SePay: Dữ liệu hóa đơn không hợp lệ.
+    at fail (file:///E:/HariShop_mern/backend/controllers/eInvoiceController.js:37:9)
+    at file:///E:/HariShop_mern/backend/controllers/eInvoiceController.js:132:5
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[2026-12-14 00:33:50] ERROR: [GET /sw.js] Not Found - /sw.js
+Error: Not Found - /sw.js
+    at notFound (file:///E:/HariShop_mern/backend/middleware/errorMiddleware.js:4:17)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+    at logger (E:\HariShop_mern\node_modules\.pnpm\morgan@1.11.0\node_modules\morgan\index.js:170:5)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+    at initialize (E:\HariShop_mern\node_modules\.pnpm\passport@0.7.0\node_modules\passport\lib\middleware\initialize.js:98:5)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+[2026-12-14 00:33:57] ERROR: [POST /api/einvoices/6b1ed5e2ae2cedf10e3f5fb3/issue] Phát hành thất bại: SePay: invoice_series không hợp lệ. Các giá trị được chấp nhận: C26TSE
+Error: Phát hành thất bại: SePay: invoice_series không hợp lệ. Các giá trị được chấp nhận: C26TSE
+    at fail (file:///E:/HariShop_mern/backend/controllers/eInvoiceController.js:37:9)
+    at file:///E:/HariShop_mern/backend/controllers/eInvoiceController.js:132:5
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[2026-12-14 00:35:49] ERROR: [GET /sw.js] Not Found - /sw.js
+Error: Not Found - /sw.js
+    at notFound (file:///E:/HariShop_mern/backend/middleware/errorMiddleware.js:4:17)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+    at logger (E:\HariShop_mern\node_modules\.pnpm\morgan@1.11.0\node_modules\morgan\index.js:170:5)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+    at initialize (E:\HariShop_mern\node_modules\.pnpm\passport@0.7.0\node_modules\passport\lib\middleware\initialize.js:98:5)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+[2026-12-14 00:36:28] ERROR: [POST /api/einvoices/6b1ed5e2ae2cedf10e3f5fb3/issue] Phát hành thất bại: Cast to date failed for value "Invalid Date" (type Date) at path "issuedAt"
+Error: Phát hành thất bại: Cast to date failed for value "Invalid Date" (type Date) at path "issuedAt"
+    at fail (file:///E:/HariShop_mern/backend/controllers/eInvoiceController.js:37:9)
+    at file:///E:/HariShop_mern/backend/controllers/eInvoiceController.js:132:5
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[2026-12-14 00:39:10] ERROR: [GET /sw.js] Not Found - /sw.js
+Error: Not Found - /sw.js
+    at notFound (file:///E:/HariShop_mern/backend/middleware/errorMiddleware.js:4:17)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+    at logger (E:\HariShop_mern\node_modules\.pnpm\morgan@1.11.0\node_modules\morgan\index.js:170:5)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+    at initialize (E:\HariShop_mern\node_modules\.pnpm\passport@0.7.0\node_modules\passport\lib\middleware\initialize.js:98:5)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+[2026-12-14 00:39:38] ERROR: [GET /api/einvoices/6b1ed5e2ae2cedf10e3f5fb3/pdf] Không tải được hóa đơn từ nhà cung cấp: The operation was aborted due to timeout
+Error: Không tải được hóa đơn từ nhà cung cấp: The operation was aborted due to timeout
+    at fail (file:///E:/HariShop_mern/backend/controllers/eInvoiceController.js:37:9)
+    at file:///E:/HariShop_mern/backend/controllers/eInvoiceController.js:189:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[2026-12-14 00:39:39] ERROR: [GET /sw.js] Not Found - /sw.js
+Error: Not Found - /sw.js
+    at notFound (file:///E:/HariShop_mern/backend/middleware/errorMiddleware.js:4:17)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+    at logger (E:\HariShop_mern\node_modules\.pnpm\morgan@1.11.0\node_modules\morgan\index.js:170:5)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+    at initialize (E:\HariShop_mern\node_modules\.pnpm\passport@0.7.0\node_modules\passport\lib\middleware\initialize.js:98:5)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+[2026-12-14 00:48:58] ERROR: [GET /api/notifications/unread-count] Not authorized, token failed
+Error: Not authorized, token failed
+    at file:///E:/HariShop_mern/backend/middleware/authMiddleware.js:41:13
+    at asyncUtilWrap (E:\HariShop_mern\node_modules\.pnpm\express-async-handler@1.2.0\node_modules\express-async-handler\index.js:3:20)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\route.js:149:13)
+    at Route.dispatch (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\route.js:119:3)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:284:15
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+    at router.handle (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:175:3)
+    at router (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:47:12)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+[2026-12-14 00:54:47] ERROR: [GET /api/notifications/unread-count] Not authorized, token failed
+Error: Not authorized, token failed
+    at file:///E:/HariShop_mern/backend/middleware/authMiddleware.js:41:13
+    at asyncUtilWrap (E:\HariShop_mern\node_modules\.pnpm\express-async-handler@1.2.0\node_modules\express-async-handler\index.js:3:20)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\route.js:149:13)
+    at Route.dispatch (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\route.js:119:3)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:284:15
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)
+    at router.handle (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:175:3)
+    at router (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:47:12)
+    at Layer.handle [as handle_request] (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:328:13)
+    at E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:286:9
+    at router.process_params (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:346:12)
+    at next (E:\HariShop_mern\node_modules\.pnpm\express@4.22.2\node_modules\express\lib\router\index.js:280:10)

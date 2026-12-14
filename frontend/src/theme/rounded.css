@@ -1,0 +1,4 @@
+/* Bootstrap theme đặt border-radius: 0 cho nút, ghi đè ở đây */
+body .btn { border-radius: 10px; }
+body .btn-sm, body .btn-group-sm > .btn { border-radius: 8px; }
+body .btn-lg, body .btn-group-lg > .btn { border-radius: 12px; }

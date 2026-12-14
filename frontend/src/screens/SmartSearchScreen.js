@@ -40,7 +40,7 @@ const SmartSearchScreen = ({ location, history }) => {
 
       <div style={{ marginBottom: '20px' }}>
         <div style={{ color: '#b8bcc8', fontSize: '13px', marginBottom: '6px' }}>
-          <i className='fas fa-robot me-2' style={{ color: '#33FFCC' }}></i>
+          <i className='fas fa-robot me-2' style={{ color: '#85C9CB' }}></i>
           Tìm kiếm bằng AI
         </div>
         <h2 style={{ color: '#ffffff', fontWeight: '700', margin: 0, fontSize: '1.4rem' }}>
@@ -50,7 +50,7 @@ const SmartSearchScreen = ({ location, history }) => {
 
       {loading && (
         <div style={{ color: '#b8bcc8', fontSize: '14px', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <i className='fas fa-spinner fa-spin' style={{ color: '#33FFCC' }}></i>
+          <i className='fas fa-spinner fa-spin' style={{ color: '#85C9CB' }}></i>
           AI đang phân tích câu tìm kiếm của bạn...
         </div>
       )}
@@ -61,7 +61,7 @@ const SmartSearchScreen = ({ location, history }) => {
           {' '}
           <span
             onClick={() => history.push(`/?keyword=${encodeURIComponent(query)}`)}
-            style={{ textDecoration: 'underline', cursor: 'pointer', color: '#33FFCC' }}
+            style={{ textDecoration: 'underline', cursor: 'pointer', color: '#85C9CB' }}
           >
             Dùng tìm kiếm thường thay thế
           </span>
@@ -74,8 +74,8 @@ const SmartSearchScreen = ({ location, history }) => {
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
             {understood.map((u, idx) => (
               <span key={idx} style={{
-                background: 'rgba(51,255,204,0.08)', border: '1px solid rgba(51,255,204,0.35)',
-                color: '#33FFCC', borderRadius: '16px', padding: '5px 14px', fontSize: '12.5px', fontWeight: '600',
+                background: 'rgba(133,201,203,0.08)', border: '1px solid rgba(133,201,203,0.35)',
+                color: '#85C9CB', borderRadius: '16px', padding: '5px 14px', fontSize: '12.5px', fontWeight: '600',
               }}>
                 {u}
               </span>
@@ -95,7 +95,7 @@ const SmartSearchScreen = ({ location, history }) => {
               Không tìm thấy sản phẩm nào khớp với yêu cầu này. Bạn có thể thử diễn đạt khác, hoặc{' '}
               <span
                 onClick={() => history.push(`/?keyword=${encodeURIComponent(query)}`)}
-                style={{ textDecoration: 'underline', cursor: 'pointer', color: '#33FFCC' }}
+                style={{ textDecoration: 'underline', cursor: 'pointer', color: '#85C9CB' }}
               >
                 dùng tìm kiếm thường
               </span>.
@@ -117,9 +117,9 @@ const SmartSearchScreen = ({ location, history }) => {
                       key={x + 1}
                       onClick={() => setPage(x + 1)}
                       style={{
-                        background: page === x + 1 ? '#33FFCC' : 'transparent',
+                        background: page === x + 1 ? '#85C9CB' : 'transparent',
                         color: page === x + 1 ? '#0f0f23' : '#b8bcc8',
-                        border: '1px solid rgba(51,255,204,0.35)',
+                        border: '1px solid rgba(133,201,203,0.35)',
                         borderRadius: '8px', padding: '6px 14px', fontSize: '13px',
                         fontWeight: '700', cursor: 'pointer',
                       }}

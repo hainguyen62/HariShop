@@ -164,7 +164,7 @@ const DatHangScreen = ({ history, location }) => {
   return (
     <>
       <h1 style={{ color: '#ffffff', marginBottom: '2rem' }}>
-        <i className='fas fa-shopping-bag me-3' style={{ color: '#33FFCC' }}></i>
+        <i className='fas fa-shopping-bag me-3' style={{ color: '#85C9CB' }}></i>
         Đặt Hàng
       </h1>
 
@@ -173,18 +173,18 @@ const DatHangScreen = ({ history, location }) => {
           <div style={{
             background: '#1a1a2e',
             borderRadius: '16px',
-            border: '1px solid rgba(51,255,204,0.15)',
+            border: '1px solid rgba(133,201,203,0.15)',
             padding: '24px',
             marginBottom: '24px'
           }}>
             {/* Thông tin tài khoản */}
-            <h3 style={{ color: '#33FFCC', marginBottom: '16px' }}>Thông tin tài khoản</h3>
+            <h3 style={{ color: '#85C9CB', marginBottom: '16px' }}>Thông tin tài khoản</h3>
             {user ? (
               <>
                 <p><strong>Tên:</strong> {user.name}</p>
                 <p><strong>Số điện thoại:</strong> {defaultAddress.phone || 'Chưa có'}</p>
                 <p><strong>Địa chỉ mặc định:</strong> {defaultAddress ? `${defaultAddress.fullName} - ${defaultAddress.detail}, ${defaultAddress.ward}, ${defaultAddress.province}` : 'Chưa có'}</p>
-                <Link to="/addresslist" state={{ from: location.pathname }} style={{ color: '#33FFCC' }}>
+                <Link to="/addresslist" state={{ from: location.pathname }} style={{ color: '#85C9CB' }}>
                   Thay đổi địa chỉ <i className="fas fa-edit"></i>
                 </Link>
               </>
@@ -194,9 +194,9 @@ const DatHangScreen = ({ history, location }) => {
           </div>
 
           {/* Sản phẩm */}
-          <Card style={{ background: '#1a1a2e', border: '1px solid rgba(51,255,204,0.15)', borderRadius: '16px' }}>
+          <Card style={{ background: '#1a1a2e', border: '1px solid rgba(133,201,203,0.15)', borderRadius: '16px' }}>
             <Card.Body>
-              <h4 style={{ color: '#33FFCC' }}>Sản phẩm</h4>
+              <h4 style={{ color: '#85C9CB' }}>Sản phẩm</h4>
               {cartItems.map((item, index) => (
                 <ListGroup.Item key={index} style={{ background: 'transparent', border: 'none' }}>
                   <Row>
@@ -231,8 +231,8 @@ const DatHangScreen = ({ history, location }) => {
           </Card>
 
           {/* Voucher */}
-          <div style={{ background: '#1a1a2e', borderRadius: '16px', border: '1px solid rgba(51,255,204,0.15)', padding: '20px', marginTop: '20px' }}>
-            <h5 style={{ color: '#33FFCC' }}>Voucher</h5>
+          <div style={{ background: '#1a1a2e', borderRadius: '16px', border: '1px solid rgba(133,201,203,0.15)', padding: '20px', marginTop: '20px' }}>
+            <h5 style={{ color: '#85C9CB' }}>Voucher</h5>
             <Row>
               <Col md={8}>
                 <Form.Control
@@ -240,11 +240,11 @@ const DatHangScreen = ({ history, location }) => {
                   placeholder="Nhập mã voucher"
                   value={voucherCode}
                   onChange={(e) => setVoucherCode(e.target.value)}
-                  style={{ background: '#0f0f23', border: '1px solid #33FFCC', color: '#fff' }}
+                  style={{ background: '#0f0f23', border: '1px solid #85C9CB', color: '#fff' }}
                 />
               </Col>
               <Col md={4}>
-                <Button variant="outline-success" onClick={applyVoucher} style={{ borderColor: '#33FFCC', color: '#33FFCC' }}>
+                <Button variant="outline-success" onClick={applyVoucher} style={{ borderColor: '#85C9CB', color: '#85C9CB' }}>
                   Áp dụng
                 </Button>
               </Col>
@@ -252,21 +252,21 @@ const DatHangScreen = ({ history, location }) => {
           </div>
 
           {/* Lời nhắn */}
-          <div style={{ background: '#1a1a2e', borderRadius: '16px', border: '1px solid rgba(51,255,204,0.15)', padding: '20px', marginTop: '20px' }}>
-            <h5 style={{ color: '#33FFCC' }}>Lời nhắn cho shop</h5>
+          <div style={{ background: '#1a1a2e', borderRadius: '16px', border: '1px solid rgba(133,201,203,0.15)', padding: '20px', marginTop: '20px' }}>
+            <h5 style={{ color: '#85C9CB' }}>Lời nhắn cho shop</h5>
             <Form.Control
               as="textarea"
               rows={3}
               placeholder="Ghi chú cho shop (tùy chọn)..."
               value={shopMessage}
               onChange={(e) => setShopMessage(e.target.value)}
-              style={{ background: '#0f0f23', border: '1px solid #33FFCC', color: '#fff' }}
+              style={{ background: '#0f0f23', border: '1px solid #85C9CB', color: '#fff' }}
             />
           </div>
 
           {/* Vận chuyển */}
-          <div style={{ background: '#1a1a2e', borderRadius: '16px', border: '1px solid rgba(51,255,204,0.15)', padding: '20px', marginTop: '20px' }}>
-            <h5 style={{ color: '#33FFCC' }}>Phương thức vận chuyển</h5>
+          <div style={{ background: '#1a1a2e', borderRadius: '16px', border: '1px solid rgba(133,201,203,0.15)', padding: '20px', marginTop: '20px' }}>
+            <h5 style={{ color: '#85C9CB' }}>Phương thức vận chuyển</h5>
             {quotesLoading && <div style={{ color: '#b8bcc8', fontSize: '13px', marginBottom: '10px' }}>Đang cập nhật phí vận chuyển...</div>}
             {quotesError && <div style={{ color: '#ff6b6b', fontSize: '13px', marginBottom: '10px' }}>{quotesError}</div>}
             <Form.Control 
@@ -275,7 +275,7 @@ const DatHangScreen = ({ history, location }) => {
               onChange={(e) => setDeliveryMethod(e.target.value)} 
               style={{ 
                 background: '#0f0f23', 
-                border: '1px solid rgba(51,255,204,0.4)', 
+                border: '1px solid rgba(133,201,203,0.4)', 
                 color: '#ffffff',
                 borderRadius: '12px',
                 padding: '12px 16px',
@@ -299,8 +299,8 @@ const DatHangScreen = ({ history, location }) => {
           </div>
 
           {/* Thanh toán */}
-          <div style={{ background: '#1a1a2e', borderRadius: '16px', border: '1px solid rgba(51,255,204,0.15)', padding: '20px', marginTop: '20px' }}>
-            <h5 style={{ color: '#33FFCC' }}>Phương thức thanh toán</h5>
+          <div style={{ background: '#1a1a2e', borderRadius: '16px', border: '1px solid rgba(133,201,203,0.15)', padding: '20px', marginTop: '20px' }}>
+            <h5 style={{ color: '#85C9CB' }}>Phương thức thanh toán</h5>
             <Form.Group>
               <Form.Check
                 type="radio"
@@ -350,10 +350,10 @@ const DatHangScreen = ({ history, location }) => {
 
         {/* Summary */}
         <Col md={4}>
-          <Card style={{ background: '#1a1a2e', border: '1px solid #33FFCC', borderRadius: '16px', position: 'sticky', top: '20px' }}>
+          <Card style={{ background: '#1a1a2e', border: '1px solid #85C9CB', borderRadius: '16px', position: 'sticky', top: '20px' }}>
             <Card.Body>
-              <h3 style={{ color: '#33FFCC', textAlign: 'center' }}>Chi tiết thanh toán</h3>
-              <hr style={{ borderColor: 'rgba(51,255,204,0.3)' }} />
+              <h3 style={{ color: '#85C9CB', textAlign: 'center' }}>Chi tiết thanh toán</h3>
+              <hr style={{ borderColor: 'rgba(133,201,203,0.3)' }} />
 
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
                 <span>Tổng tiền sản phẩm</span>
@@ -383,22 +383,22 @@ const DatHangScreen = ({ history, location }) => {
               </div>
 
               {voucherDiscount > 0 && (
-                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px', color: '#33FFCC' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px', color: '#85C9CB' }}>
                   <span>Giảm giá voucher</span>
                   <span 
                     className="price-text price-tooltip" 
                     data-full-price={'-' + formatVND(voucherDiscount) + 'đ'}
                     title={'-' + formatVND(voucherDiscount) + 'đ'}
-                    style={{color: '#33FFCC'}}
+                    style={{color: '#85C9CB'}}
                   >
                     -{formatVND(voucherDiscount)}đ
                   </span>
                 </div>
               )}
 
-              <hr style={{ borderColor: 'rgba(51,255,204,0.5)' }} />
+              <hr style={{ borderColor: 'rgba(133,201,203,0.5)' }} />
 
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '1.2rem', fontWeight: '700', color: '#33FFCC' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '1.2rem', fontWeight: '700', color: '#85C9CB' }}>
                 <span>Tổng thanh toán</span>
                 <span 
                   className="price-text price-tooltip" 
@@ -417,7 +417,7 @@ const DatHangScreen = ({ history, location }) => {
                 disabled={isButtonDisabled}
                 onClick={placeOrderHandler}
                 style={{
-                  background: isButtonDisabled ? '#444' : '#33FFCC',
+                  background: isButtonDisabled ? '#444' : '#85C9CB',
                   border: 'none',
                   color: '#0f0f23',
                   fontWeight: '700',

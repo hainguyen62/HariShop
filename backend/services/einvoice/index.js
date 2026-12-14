@@ -1,5 +1,7 @@
 import * as mock from './mockProvider.js'
-import * as sinvoice from './sinvoiceProvider.js'
+import * as sepay from './sepayProvider.js'
 
-// Chọn nhà cung cấp bằng biến môi trường EINVOICE_PROVIDER (mock hoặc sinvoice), mặc định mock
-export const getProvider = () => ((process.env.EINVOICE_PROVIDER || 'mock').trim() === 'sinvoice' ? sinvoice : mock)
+// Chọn nhà cung cấp bằng biến môi trường EINVOICE_PROVIDER (mock hoặc sepay), mặc định mock
+const providers = { mock, sepay }
+export const getProviderByName = (n) => providers[n] || null
+export const getProvider = () => providers[(process.env.EINVOICE_PROVIDER || 'mock').trim()] || mock

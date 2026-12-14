@@ -9,7 +9,7 @@ const Footer = () => {
     <>
       <footer className="py-5 fade-in-up" style={{ 
         background: 'var(--bg-card)', 
-        borderTop: '1px solid rgba(51,255,204,0.2)',
+        borderTop: '1px solid rgba(133,201,203,0.2)',
         marginTop: '4rem'
       }}>
         <Container>
@@ -67,7 +67,7 @@ const Footer = () => {
 
       {/* Zalo Modal */}
       <Modal show={showZalo} onHide={() => setShowZalo(false)} centered>
-        <Modal.Header closeButton style={{ background: '#1a1a2e', color: '#ffffff', borderBottom: '1px solid #33FFCC' }}>
+        <Modal.Header closeButton style={{ background: '#1a1a2e', color: '#ffffff', borderBottom: '1px solid #85C9CB' }}>
           <Modal.Title>Quét mã Zalo</Modal.Title>
         </Modal.Header>
         <Modal.Body style={{ background: '#1a1a2e', textAlign: 'center' }}>

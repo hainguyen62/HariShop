@@ -12,7 +12,7 @@ import VatSummaryCard from '../components/VatSummaryCard'
 
 const cardStyle = {
   background: '#1a1a2e',
-  border: '1px solid rgba(51,255,204,0.15)',
+  border: '1px solid rgba(133,201,203,0.15)',
   borderRadius: '16px',
   padding: '20px',
 }
@@ -27,7 +27,7 @@ const statCardStyle = {
 const inputStyle = {
   background: '#0f0f23',
   color: '#eef0f7',
-  border: '1px solid rgba(51,255,204,0.35)',
+  border: '1px solid rgba(133,201,203,0.35)',
   borderRadius: 8,
   padding: '8px 12px',
   fontSize: 13,
@@ -170,7 +170,7 @@ const AdminRevenueScreen = () => {
       <BackButton fallback='/admin/productlist' />
 
       <h1 style={{ color: '#ffffff', fontWeight: 700, marginBottom: 20 }}>
-        <i className='fas fa-chart-line me-2' style={{ color: '#33FFCC' }}></i>
+        <i className='fas fa-chart-line me-2' style={{ color: '#85C9CB' }}></i>
         Thống Kê Doanh Thu
       </h1>
 
@@ -245,7 +245,7 @@ const AdminRevenueScreen = () => {
         <button
           onClick={fetchData}
           style={{
-            background: '#33FFCC', border: 'none', borderRadius: 8,
+            background: '#85C9CB', border: 'none', borderRadius: 8,
             padding: '9px 20px', color: '#0f0f23', fontWeight: 700,
             fontSize: 13, cursor: 'pointer', height: 'fit-content',
           }}
@@ -306,7 +306,7 @@ const AdminRevenueScreen = () => {
           <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginBottom: 20 }}>
             <div style={statCardStyle}>
               <div style={{ color: '#b8bcc8', fontSize: 13 }}>Tổng doanh thu</div>
-              <div style={{ color: '#33FFCC', fontSize: 24, fontWeight: 800, marginTop: 4 }}>
+              <div style={{ color: '#85C9CB', fontSize: 24, fontWeight: 800, marginTop: 4 }}>
                 {stats.totalRevenue?.toLocaleString('vi-VN') || 0}đ
               </div>
               <div style={{ color: '#6b7085', fontSize: 12, marginTop: 2 }}>{data.label}</div>
@@ -354,12 +354,12 @@ const AdminRevenueScreen = () => {
               Lợi nhuận — {data.label}
             </h5>
             <div style={{ color: '#8a8fa3', fontSize: 12, marginBottom: 14 }}>
-              Doanh thu thuần (đơn giao thành công trừ tiền đã hoàn cho khách) trừ chi phí nhập hàng và chi phí vận chuyển (cước trả hãng, phí thu hộ COD, ước tính theo phí lúc đặt) trong cùng kỳ. <Link to='/admin/imports' style={{ color: '#33FFCC' }}>Quản lý nhập hàng</Link>
+              Doanh thu thuần (đơn giao thành công trừ tiền đã hoàn cho khách) trừ chi phí nhập hàng và chi phí vận chuyển (cước trả hãng, phí thu hộ COD, ước tính theo phí lúc đặt) trong cùng kỳ. <Link to='/admin/imports' style={{ color: '#85C9CB' }}>Quản lý nhập hàng</Link>
             </div>
             <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginBottom: 16 }}>
               <div style={statCardStyle}>
                 <div style={{ color: '#b8bcc8', fontSize: 13 }}>Doanh thu thuần</div>
-                <div style={{ color: '#33FFCC', fontSize: 22, fontWeight: 800, marginTop: 4 }}>{fmtMoney(profit.netRevenue ?? profit.revenue)}</div>
+                <div style={{ color: '#85C9CB', fontSize: 22, fontWeight: 800, marginTop: 4 }}>{fmtMoney(profit.netRevenue ?? profit.revenue)}</div>
                 {profit.refunded > 0 && (
                   <div style={{ color: '#6b7085', fontSize: 12, marginTop: 2 }}>{fmtMoney(profit.revenue)} trừ hoàn {fmtMoney(profit.refunded)}</div>
                 )}
@@ -388,7 +388,7 @@ const AdminRevenueScreen = () => {
               <div style={{ overflowX: 'auto' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, color: '#e0e0e0' }}>
                   <thead>
-                    <tr style={{ background: '#0f0f23', color: '#33FFCC' }}>
+                    <tr style={{ background: '#0f0f23', color: '#85C9CB' }}>
                       {['Tháng', 'Doanh thu thuần', 'Chi phí nhập', 'Vận chuyển', 'Lợi nhuận', 'Biên'].map((h, i) => (
                         <th key={h} style={{ padding: '10px 8px', textAlign: i === 0 ? 'left' : 'right' }}>{h}</th>
                       ))}
@@ -429,12 +429,12 @@ const AdminRevenueScreen = () => {
               <div style={{ marginBottom: 14 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: '#b8bcc8', marginBottom: 4 }}>
                   <span>{comparison.current?.label}</span>
-                  <span style={{ color: '#33FFCC', fontWeight: 700 }}>{currentTotal.toLocaleString('vi-VN')}đ</span>
+                  <span style={{ color: '#85C9CB', fontWeight: 700 }}>{currentTotal.toLocaleString('vi-VN')}đ</span>
                 </div>
                 <div style={{ background: '#0f0f23', borderRadius: 6, height: 10, overflow: 'hidden' }}>
                   <div style={{
                     width: `${(currentTotal / maxCompare) * 100}%`, height: '100%',
-                    background: 'linear-gradient(90deg, #33FFCC, #00D4AA)',
+                    background: 'linear-gradient(90deg, #85C9CB, #53B3B6)',
                   }} />
                 </div>
               </div>
@@ -499,7 +499,7 @@ const AdminRevenueScreen = () => {
                       </div>
                       <div style={{ color: '#6b7085', fontSize: 12 }}>Đã bán: {p.qty} sản phẩm</div>
                     </div>
-                    <div style={{ color: '#33FFCC', fontWeight: 700, fontSize: 15, whiteSpace: 'nowrap' }}>
+                    <div style={{ color: '#85C9CB', fontWeight: 700, fontSize: 15, whiteSpace: 'nowrap' }}>
                       {p.revenue.toLocaleString('vi-VN')}đ
                     </div>
                   </div>

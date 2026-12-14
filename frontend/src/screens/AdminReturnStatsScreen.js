@@ -10,14 +10,14 @@ import {
 
 const card = { background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 14, padding: 16 }
 const input = { background: '#0f0f23', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 8, padding: '6px 10px', color: '#fff', fontSize: 14, outline: 'none' }
-const th = { padding: '6px 8px', color: '#33FFCC', textAlign: 'left', fontSize: 13, borderBottom: '1px solid rgba(255,255,255,0.12)' }
+const th = { padding: '6px 8px', color: '#85C9CB', textAlign: 'left', fontSize: 13, borderBottom: '1px solid rgba(255,255,255,0.12)' }
 const td = { padding: '6px 8px', color: '#d0d3dd', fontSize: 13, borderBottom: '1px solid rgba(255,255,255,0.06)' }
 
 const Bars = ({ title, rows, labels }) => {
   const max = Math.max(1, ...rows.map((r) => r.count))
   return (
     <div style={card}>
-      <div style={{ color: '#33FFCC', fontWeight: 600, marginBottom: 10 }}>{title}</div>
+      <div style={{ color: '#85C9CB', fontWeight: 600, marginBottom: 10 }}>{title}</div>
       {rows.length === 0 && <div style={{ color: '#8a8fa3', fontSize: 13 }}>Chưa có dữ liệu</div>}
       {rows.map((r) => (
         <div key={r.key || 'none'} style={{ marginBottom: 8 }}>
@@ -25,7 +25,7 @@ const Bars = ({ title, rows, labels }) => {
             <span>{labels[r.key] || r.key || 'Chưa xác định'}</span><b>{r.count}</b>
           </div>
           <div style={{ height: 6, borderRadius: 4, background: 'rgba(255,255,255,0.08)' }}>
-            <div style={{ height: 6, borderRadius: 4, width: `${(r.count / max) * 100}%`, background: '#33FFCC' }} />
+            <div style={{ height: 6, borderRadius: 4, width: `${(r.count / max) * 100}%`, background: '#85C9CB' }} />
           </div>
         </div>
       ))}
@@ -33,7 +33,7 @@ const Bars = ({ title, rows, labels }) => {
   )
 }
 
-const Tile = ({ label, value, sub, color = '#33FFCC' }) => (
+const Tile = ({ label, value, sub, color = '#85C9CB' }) => (
   <div style={{ ...card, flex: '1 1 180px' }}>
     <div style={{ color: '#b8bcc8', fontSize: 13 }}>{label}</div>
     <div style={{ color, fontSize: 22, fontWeight: 800, marginTop: 4 }}>{value}</div>
@@ -94,7 +94,7 @@ const AdminReturnStatsScreen = () => {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 12 }}>
             <div style={card}>
-              <div style={{ color: '#33FFCC', fontWeight: 600, marginBottom: 8 }}>Sản phẩm bị đổi trả nhiều nhất</div>
+              <div style={{ color: '#85C9CB', fontWeight: 600, marginBottom: 8 }}>Sản phẩm bị đổi trả nhiều nhất</div>
               <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead><tr><th style={th}>Sản phẩm</th><th style={th}>Yêu cầu</th><th style={th}>Đã bán</th><th style={th}>Tỷ lệ</th></tr></thead>
                 <tbody>
@@ -109,7 +109,7 @@ const AdminReturnStatsScreen = () => {
               </table>
             </div>
             <div style={card}>
-              <div style={{ color: '#33FFCC', fontWeight: 600, marginBottom: 8 }}>Lô nhập có nhiều yêu cầu nhất</div>
+              <div style={{ color: '#85C9CB', fontWeight: 600, marginBottom: 8 }}>Lô nhập có nhiều yêu cầu nhất</div>
               <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead><tr><th style={th}>Lô</th><th style={th}>Yêu cầu</th><th style={th}>Số máy</th><th style={th}>Tỷ lệ</th></tr></thead>
                 <tbody>

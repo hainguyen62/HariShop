@@ -67,10 +67,10 @@ const MyReturnsScreen = () => {
     <div style={{ maxWidth: 800, margin: '0 auto' }}>
       <h2 style={{ color: '#fff', fontWeight: 700, marginBottom: 6 }}>Yêu cầu đổi trả và bảo hành của tôi</h2>
       <p style={{ color: '#8a8fa3', fontSize: 14, marginBottom: 18 }}>
-        Chọn đơn đã giao để tạo yêu cầu mới. Xem điều kiện tại <Link to='/chinh-sach-bao-hanh' style={{ color: '#33FFCC' }}>chính sách bảo hành và đổi trả</Link>.
+        Chọn đơn đã giao để tạo yêu cầu mới. Xem điều kiện tại <Link to='/chinh-sach-bao-hanh' style={{ color: '#85C9CB' }}>chính sách bảo hành và đổi trả</Link>.
       </p>
 
-      <h5 style={{ color: '#33FFCC', fontWeight: 700, marginBottom: 10 }}>Tạo yêu cầu mới</h5>
+      <h5 style={{ color: '#85C9CB', fontWeight: 700, marginBottom: 10 }}>Tạo yêu cầu mới</h5>
       {orders.length === 0 ? (
         <div style={{ color: '#b8bcc8', fontSize: 14, marginBottom: 22 }}>Chưa có đơn hàng nào đã giao để tạo yêu cầu.</div>
       ) : (
@@ -86,7 +86,7 @@ const MyReturnsScreen = () => {
                 {o.orderItems.map((it) => it.name).join(', ')}
                 <div style={{ color: '#b8bcc8', fontSize: 13 }}>Đơn {o._id.slice(-8).toUpperCase()} · đặt {o.createdAt?.substring(0, 10)}</div>
               </div>
-              <Link to={`/doi-tra/${o._id}`} style={{ background: '#33FFCC', color: '#0f0f23', borderRadius: 8, padding: '8px 16px', fontSize: 13, fontWeight: 700, textDecoration: 'none', whiteSpace: 'nowrap' }}>
+              <Link to={`/doi-tra/${o._id}`} style={{ background: '#85C9CB', color: '#0f0f23', borderRadius: 8, padding: '8px 16px', fontSize: 13, fontWeight: 700, textDecoration: 'none', whiteSpace: 'nowrap' }}>
                 <i className='fas fa-undo me-2'></i>Tạo yêu cầu
               </Link>
             </div>
@@ -94,7 +94,7 @@ const MyReturnsScreen = () => {
         </div>
       )}
 
-      <h5 style={{ color: '#33FFCC', fontWeight: 700, marginBottom: 10 }}>Yêu cầu đã gửi</h5>
+      <h5 style={{ color: '#85C9CB', fontWeight: 700, marginBottom: 10 }}>Yêu cầu đã gửi</h5>
       {error && <Message variant='danger'>{error}</Message>}
       {loading ? <Loader /> : list.length === 0 ? (
         <div style={{ color: '#b8bcc8' }}>Bạn chưa có yêu cầu nào.</div>
@@ -124,8 +124,8 @@ const MyReturnsScreen = () => {
                 </div>
 
                 {r.inspection?.done && s.outcome && (
-                  <div style={{ marginTop: 12, padding: 12, borderRadius: 10, background: 'rgba(51,255,204,0.06)', border: '1px solid rgba(51,255,204,0.2)' }}>
-                    <div style={{ color: '#33FFCC', fontWeight: 600 }}>Kết quả kiểm tra: {OUTCOME_LABELS[s.outcome] || s.outcome}</div>
+                  <div style={{ marginTop: 12, padding: 12, borderRadius: 10, background: 'rgba(133,201,203,0.06)', border: '1px solid rgba(133,201,203,0.2)' }}>
+                    <div style={{ color: '#85C9CB', fontWeight: 600 }}>Kết quả kiểm tra: {OUTCOME_LABELS[s.outcome] || s.outcome}</div>
                     {s.reason && <div>{s.reason}</div>}
                     {s.outcome === 'refund' && (
                       <div>
@@ -138,8 +138,8 @@ const MyReturnsScreen = () => {
                 )}
 
                 {r.shipping.ghnOrderCode && (
-                  <div style={{ marginTop: 12, padding: 12, borderRadius: 10, background: 'rgba(51,255,204,0.06)', border: '1px solid rgba(51,255,204,0.2)' }}>
-                    <div style={{ color: '#33FFCC', fontWeight: 600 }}>Vận đơn GHN: {r.shipping.ghnOrderCode}</div>
+                  <div style={{ marginTop: 12, padding: 12, borderRadius: 10, background: 'rgba(133,201,203,0.06)', border: '1px solid rgba(133,201,203,0.2)' }}>
+                    <div style={{ color: '#85C9CB', fontWeight: 600 }}>Vận đơn GHN: {r.shipping.ghnOrderCode}</div>
                     {r.shipping.ghnStatusLabel && <div>Trạng thái: {r.shipping.ghnStatusLabel}</div>}
                     {r.shipping.pickupFrom ? (
                       <div>Dự kiến shipper lấy hàng: <b>{pickupText(r.shipping.pickupFrom, r.shipping.pickupTo)}</b></div>
@@ -181,7 +181,7 @@ const MyReturnsScreen = () => {
 
                 {(r.refund?.amount > 0 || (r.kind === 'return' && !['rejected', 'cancelled'].includes(r.status))) && (
                   <div style={{ marginTop: 12, padding: 12, borderRadius: 10, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)' }}>
-                    <div style={{ color: '#33FFCC', fontWeight: 600, marginBottom: 4 }}>Hoàn tiền</div>
+                    <div style={{ color: '#85C9CB', fontWeight: 600, marginBottom: 4 }}>Hoàn tiền</div>
                     {r.refund?.amount > 0 && <div>{money(r.refund.amount)} · {REFUND_STATUS_LABELS[r.refund.status]}{r.refund.paidAt ? ` lúc ${dateTime(r.refund.paidAt)}` : ''}</div>}
                     {r.refund?.accountNumber ? (
                       <div>Tài khoản nhận: {r.refund.accountHolder} · {r.refund.bankName} · {r.refund.accountNumber}</div>
@@ -203,7 +203,7 @@ const MyReturnsScreen = () => {
                 )}
 
                 <div style={{ marginTop: 14 }}>
-                  <div style={{ color: '#33FFCC', fontWeight: 600, marginBottom: 6 }}>Tiến trình</div>
+                  <div style={{ color: '#85C9CB', fontWeight: 600, marginBottom: 6 }}>Tiến trình</div>
                   {r.history.map((h, i) => (
                     <div key={i} style={{ fontSize: 13, color: '#b8bcc8' }}>
                       {dateTime(h.at)} · {STATUS_LABELS[h.status]}{h.note ? ` · ${h.note}` : ''}

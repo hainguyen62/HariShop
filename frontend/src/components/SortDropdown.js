@@ -15,7 +15,7 @@ const SortDropdown = ({ sort, setSort, compact = false }) => {
         onChange={(e) => setSort(e.target.value)}
         style={{
           background: '#0f0f23',
-          border: '1px solid rgba(51,255,204,0.4)',
+          border: '1px solid rgba(133,201,203,0.4)',
           color: '#ffffff',
           borderRadius: '12px',
           padding: compact ? '8px 12px' : '12px 16px',

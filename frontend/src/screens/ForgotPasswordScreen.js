@@ -28,7 +28,7 @@ const ForgotPasswordScreen = () => {
   return (
     <FormContainer>
       <h1 style={{ color: '#ffffff', fontWeight: '700', marginBottom: '1.5rem' }}>
-        <i className='fas fa-key me-3' style={{ color: '#33FFCC' }}></i>Quên Mật Khẩu
+        <i className='fas fa-key me-3' style={{ color: '#85C9CB' }}></i>Quên Mật Khẩu
       </h1>
       {error && <Message variant='danger'>{error}</Message>}
       {success && <Message variant='success'>Mật khẩu mới đã được gửi vào email của bạn!</Message>}
@@ -47,7 +47,7 @@ const ForgotPasswordScreen = () => {
               onChange={(e) => setEmail(e.target.value)}
               style={{
                 background: '#0f0f23',
-                border: '1px solid rgba(51,255,204,0.4)',
+                border: '1px solid rgba(133,201,203,0.4)',
                 color: '#ffffff',
                 borderRadius: '12px',
                 padding: '14px 16px'
@@ -62,14 +62,14 @@ const ForgotPasswordScreen = () => {
             type='submit' 
             style={{
               width: '100%',
-              background: '#33FFCC',
+              background: '#85C9CB',
               border: 'none',
               color: '#0f0f23',
               fontWeight: '700',
               padding: '16px',
               borderRadius: '12px',
               fontSize: '16px',
-              boxShadow: '0 6px 20px rgba(51,255,204,0.4)'
+              boxShadow: '0 6px 20px rgba(133,201,203,0.4)'
             }}
           >
             <i className='fas fa-paper-plane me-2'></i>Gửi Mật Khẩu Mới
@@ -80,7 +80,7 @@ const ForgotPasswordScreen = () => {
       <Row style={{ marginTop: '2rem' }}>
         <Col style={{ textAlign: 'center', color: '#b8bcc8' }}>
           <Link to='/login' style={{ 
-            color: '#33FFCC', 
+            color: '#85C9CB', 
             fontWeight: '600',
             textDecoration: 'none'
           }}>

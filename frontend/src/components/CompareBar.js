@@ -20,13 +20,13 @@ const CompareBar = () => {
   return (
     <div style={{
       position: 'fixed', left: 0, right: 0, bottom: 0, zIndex: 1040,
-      background: '#1a1a2e', borderTop: '1px solid rgba(51,255,204,0.35)',
+      background: '#1a1a2e', borderTop: '1px solid rgba(133,201,203,0.35)',
       boxShadow: '0 -8px 24px rgba(0,0,0,0.4)',
       padding: '12px 20px',
       display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap',
     }}>
       <div style={{ color: '#b8bcc8', fontSize: '13px', whiteSpace: 'nowrap' }}>
-        <i className='fas fa-balance-scale me-2' style={{ color: '#33FFCC' }}></i>
+        <i className='fas fa-balance-scale me-2' style={{ color: '#85C9CB' }}></i>
         So sánh ({compareItems.length}/{COMPARE_MAX_ITEMS})
       </div>
 
@@ -34,7 +34,7 @@ const CompareBar = () => {
         {compareItems.map((item) => (
           <div key={item._id} style={{
             display: 'flex', alignItems: 'center', gap: '8px',
-            background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(51,255,204,0.2)',
+            background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(133,201,203,0.2)',
             borderRadius: '10px', padding: '4px 10px 4px 4px',
           }}>
             <img src={item.image} alt={item.name} style={{
@@ -71,7 +71,7 @@ const CompareBar = () => {
           onClick={() => history.push('/compare')}
           disabled={compareItems.length < 2}
           style={{
-            background: compareItems.length < 2 ? '#3a3a55' : '#33FFCC',
+            background: compareItems.length < 2 ? '#3a3a55' : '#85C9CB',
             color: compareItems.length < 2 ? '#8a8fa3' : '#0f0f23',
             border: 'none', borderRadius: '10px', padding: '9px 20px',
             fontSize: '13px', fontWeight: '700',

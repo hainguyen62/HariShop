@@ -11,10 +11,10 @@ import {
 } from '../utils/returnLabels'
 
 const input = { background: '#0f0f23', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 8, padding: '7px 10px', color: '#fff', fontSize: 14, outline: 'none', width: '100%' }
-const th = { padding: '8px 10px', color: '#33FFCC', textAlign: 'left', fontSize: 13, borderBottom: '1px solid rgba(255,255,255,0.12)' }
+const th = { padding: '8px 10px', color: '#85C9CB', textAlign: 'left', fontSize: 13, borderBottom: '1px solid rgba(255,255,255,0.12)' }
 const td = { padding: '8px 10px', color: '#d0d3dd', fontSize: 13, borderBottom: '1px solid rgba(255,255,255,0.06)', verticalAlign: 'top' }
 const sec = { marginTop: 14, color: '#d0d3dd', fontSize: 14 }
-const secTitle = { color: '#33FFCC', fontWeight: 600, marginBottom: 6 }
+const secTitle = { color: '#85C9CB', fontWeight: 600, marginBottom: 6 }
 
 const EMPTY_INSPECTION = { imei: '', sealed: false, boxComplete: true, accountSignedOut: true, appearance: 'perfect', missing: '', technicalResult: '', note: '' }
 
@@ -244,7 +244,7 @@ const AdminReturnsScreen = () => {
                     </div>
                   )}
                   {s.outcome && (
-                    <div style={{ marginTop: 10, padding: 10, borderRadius: 8, background: 'rgba(51,255,204,0.06)', border: '1px solid rgba(51,255,204,0.2)' }}>
+                    <div style={{ marginTop: 10, padding: 10, borderRadius: 8, background: 'rgba(133,201,203,0.06)', border: '1px solid rgba(133,201,203,0.2)' }}>
                       <b>Đề xuất xử lý: {OUTCOME_LABELS[s.outcome] || s.outcome}</b>
                       {s.reason && <div>{s.reason}</div>}
                       {s.outcome === 'refund' && <div>Phí {s.feePercent}% = {money(s.feeAmount)} · Hoàn {money(s.refundAmount)}</div>}

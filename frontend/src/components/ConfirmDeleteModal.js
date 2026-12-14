@@ -30,7 +30,7 @@ const ConfirmDeleteModal = ({
         style={{
           width: 'min(520px, 100%)',
           background: '#0f0f23',
-          border: '1px solid rgba(51,255,204,0.35)',
+          border: '1px solid rgba(133,201,203,0.35)',
           borderRadius: 16,
           boxShadow: '0 10px 30px rgba(0,0,0,0.35)',
           padding: '18px 18px 16px',

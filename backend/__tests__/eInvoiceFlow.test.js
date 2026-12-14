@@ -100,11 +100,11 @@ describe('luồng hóa đơn điện tử', () => {
 
   it('phát hành lỗi thì chuyển failed và cho phép thử lại', async () => {
     const r1 = await call(requestInvoice, { params: { orderId: ORDER_ID }, body: buyer })
-    process.env.EINVOICE_PROVIDER = 'sinvoice'
+    process.env.EINVOICE_PROVIDER = 'sepay'
     const bad = await call(issueInvoice, { params: { id: r1.res.body._id }, user: ADMIN })
     expect(bad.res.statusCode).toBe(502)
     expect(store.invoices[0].status).toBe('failed')
-    expect(store.invoices[0].errorMessage).toContain('S-Invoice')
+    expect(store.invoices[0].errorMessage).toContain('SePay')
 
     process.env.EINVOICE_PROVIDER = 'mock'
     const retry = await call(issueInvoice, { params: { id: r1.res.body._id }, user: ADMIN })

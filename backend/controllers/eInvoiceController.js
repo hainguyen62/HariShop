@@ -7,9 +7,10 @@ import { validateBuyer, buildInvoiceLines, canCancel } from '../utils/eInvoice.j
 import ReturnRequest from '../models/returnRequestModel.js'
 import { resolvePeriodRange } from '../utils/reportPeriod.js'
 import { resolveVat, validateTaxSettings, summarizeRevenueVat, DEFAULT_RATES } from '../utils/vat.js'
+import { buildVatReportRows, buildVatReportWorkbook } from '../utils/vatReport.js'
 import TaxSetting from '../models/taxSettingModel.js'
 import { buildEInvoicePdf } from '../utils/eInvoicePdf.js'
-import { getProvider } from '../services/einvoice/index.js'
+import { getProvider, getProviderByName } from '../services/einvoice/index.js'
 import { getCurrentOrderStatus } from '../config/orderStatusConfig.js'
 
 const loadTaxSettings = async () => {
@@ -83,7 +84,7 @@ const requestInvoice = asyncHandler(async (req, res) => {
   const data = { order: order._id, buyer: check.value, status: 'requested', ...body, requestedBy: req.user._id, errorMessage: '' }
   // Hóa đơn đã hủy được lập lại trên cùng bản ghi vì mỗi đơn chỉ có một bản ghi
   const inv = existing
-    ? await EInvoice.findOneAndUpdate({ _id: existing._id, status: 'cancelled' }, { $set: { ...data, invoiceNo: '', lookupCode: '', issuedAt: null, cancelledAt: null, cancelReason: '' } }, { returnDocument: 'after' })
+    ? await EInvoice.findOneAndUpdate({ _id: existing._id, status: 'cancelled' }, { $set: { ...data, invoiceNo: '', lookupCode: '', providerRef: '', issuedAt: null, cancelledAt: null, cancelReason: '' } }, { returnDocument: 'after' })
     : await EInvoice.create(data)
   if (!inv) fail(res, 409, 'Đơn hàng này đã có yêu cầu hoặc hóa đơn')
   res.status(201).json(view(inv, order))
@@ -179,7 +180,17 @@ const downloadPdf = asyncHandler(async (req, res) => {
   const isOwner = order && order.user && String(order.user) === String(req.user._id)
   if (!req.user.isAdmin && !isOwner) fail(res, 403, 'Không có quyền xem hóa đơn này')
   if (!['issued', 'cancelled'].includes(inv.status) || !inv.invoiceNo) fail(res, 400, 'Hóa đơn chưa được phát hành')
-  const buf = await buildEInvoicePdf(inv)
+  const remote = inv.providerRef ? getProviderByName(inv.provider) : null
+  let buf
+  if (remote?.downloadPdf) {
+    try {
+      buf = await remote.downloadPdf(inv.providerRef)
+    } catch (e) {
+      fail(res, 502, `Không tải được hóa đơn từ nhà cung cấp: ${e.message}`)
+    }
+  } else {
+    buf = await buildEInvoicePdf(inv)
+  }
   res.setHeader('Content-Type', 'application/pdf')
   res.setHeader('Content-Disposition', `attachment; filename="hoa-don-${inv.invoiceNo}.pdf"`)
   res.send(buf)
@@ -207,21 +218,49 @@ const updateTaxSettings = asyncHandler(async (req, res) => {
   res.json({ ...check.value, currentRatePct: today.ratePct, currentNote: today.note })
 })
 
-// @desc    Admin xem doanh thu thuần và thuế GTGT của một kỳ, cùng bộ lọc kỳ với trang thống kê doanh thu
-// @route   GET /api/einvoices/vat-summary?period=&month=&year=&quarter=&startDate=&endDate=
-const getVatSummary = asyncHandler(async (req, res) => {
-  const { start, end, label } = resolvePeriodRange(req.query)
+// Đơn giao thành công và khoản đã hoàn trong kỳ, dùng chung cho thống kê và xuất Excel
+const loadVatPeriod = async (query) => {
+  const { start, end, label } = resolvePeriodRange(query)
   const orders = await Order.find({
     $or: [{ status: 'delivered' }, { status: { $exists: false }, isDelivered: true }],
     deliveredAt: { $gte: start, $lte: end },
-  }).select('totalPrice deliveredAt paidAt createdAt').lean()
-  const refunds = await ReturnRequest.find({
+  }).select('orderCode shippingAddress totalPrice deliveredAt paidAt createdAt').lean()
+  const requests = await ReturnRequest.find({
     status: 'completed',
     'refund.amount': { $gt: 0 },
     completedAt: { $gte: start, $lte: end },
-  }).populate('order', 'deliveredAt paidAt createdAt').select('refund.amount order').lean()
-  const summary = summarizeRevenueVat(orders, refunds.map((r) => ({ amount: r.refund.amount, order: r.order })), await loadTaxSettings())
+  }).populate('order', 'orderCode deliveredAt paidAt createdAt').lean()
+  const refunds = requests.map((r) => ({
+    code: r.requestCode || r.code || `#${String(r._id).slice(-6).toUpperCase()}`,
+    completedAt: r.completedAt,
+    amount: r.refund.amount,
+    order: r.order,
+  }))
+  const settings = await loadTaxSettings()
+  const summary = summarizeRevenueVat(orders, refunds, settings)
+  return { start, end, label, orders, refunds, settings, summary }
+}
+
+// @desc    Admin xem doanh thu thuần và thuế GTGT của một kỳ, cùng bộ lọc kỳ với trang thống kê doanh thu
+// @route   GET /api/einvoices/vat-summary?period=&month=&year=&quarter=&startDate=&endDate=
+const getVatSummary = asyncHandler(async (req, res) => {
+  const { label, summary } = await loadVatPeriod(req.query)
   res.json({ label, ...summary })
 })
 
-export { getVatSummary, requestInvoice, getInvoiceOfOrder, issueInvoice, cancelInvoice, listInvoices, downloadPdf, getTaxSettings, updateTaxSettings }
+// @desc    Admin xuất báo cáo thuế GTGT của kỳ ra Excel
+// @route   GET /api/einvoices/vat-summary/export
+const exportVatReport = asyncHandler(async (req, res) => {
+  const { start, end, label, orders, refunds, settings, summary } = await loadVatPeriod(req.query)
+  const invoices = await EInvoice.find({ status: 'issued', issuedAt: { $gte: start, $lte: end } })
+    .sort({ issuedAt: 1 }).populate('order', 'orderCode').lean()
+  const { orderRows, refundRows } = buildVatReportRows({ orders, refunds, settings })
+  const wb = buildVatReportWorkbook({ label, settings, summary, orderRows, refundRows, invoices })
+  const buf = Buffer.from(await wb.xlsx.writeBuffer())
+  const day = new Date().toISOString().slice(0, 10)
+  res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+  res.setHeader('Content-Disposition', `attachment; filename="bao-cao-thue-gtgt-${day}.xlsx"`)
+  res.end(buf)
+})
+
+export { getVatSummary, exportVatReport, requestInvoice, getInvoiceOfOrder, issueInvoice, cancelInvoice, listInvoices, downloadPdf, getTaxSettings, updateTaxSettings }

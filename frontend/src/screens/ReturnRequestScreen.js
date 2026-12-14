@@ -9,7 +9,7 @@ import { KIND_LABELS, REASON_LABELS, money } from '../utils/returnLabels'
 const box = { background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 14, padding: 20, marginBottom: 18 }
 const input = { width: '100%', background: '#0f0f23', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 10, padding: '10px 14px', color: '#fff', fontSize: 14, outline: 'none' }
 const label = { color: '#b8bcc8', fontSize: 13, marginBottom: 4, display: 'block' }
-const h5 = { color: '#33FFCC', fontWeight: 700, marginBottom: 12, fontSize: 16 }
+const h5 = { color: '#85C9CB', fontWeight: 700, marginBottom: 12, fontSize: 16 }
 
 const ReturnRequestScreen = ({ match, history, location }) => {
   const orderId = match.params.id
@@ -136,12 +136,12 @@ const ReturnRequestScreen = ({ match, history, location }) => {
 
   return (
     <div style={{ maxWidth: 760, margin: '0 auto' }}>
-      <Link to={`/order/${orderId}`} style={{ color: '#33FFCC', fontSize: 14 }}>
+      <Link to={`/order/${orderId}`} style={{ color: '#85C9CB', fontSize: 14 }}>
         <i className='fas fa-arrow-left me-2'></i>Quay lại đơn hàng
       </Link>
       <h2 style={{ color: '#fff', fontWeight: 700, margin: '12px 0 6px' }}>Yêu cầu đổi trả hoặc bảo hành</h2>
       <p style={{ color: '#8a8fa3', fontSize: 14, marginBottom: 20 }}>
-        Xem <Link to='/chinh-sach-bao-hanh' style={{ color: '#33FFCC' }}>chính sách bảo hành và đổi trả</Link> trước khi gửi yêu cầu.
+        Xem <Link to='/chinh-sach-bao-hanh' style={{ color: '#85C9CB' }}>chính sách bảo hành và đổi trả</Link> trước khi gửi yêu cầu.
       </p>
       {error && <Message variant='danger'>{error}</Message>}
 
@@ -156,7 +156,7 @@ const ReturnRequestScreen = ({ match, history, location }) => {
               <label key={u.unitId || `${u.itemIndex}-${i}`} style={{
                 display: 'flex', gap: 12, alignItems: 'center', padding: 10, marginBottom: 8, borderRadius: 10, cursor: usable ? 'pointer' : 'not-allowed',
                 opacity: usable ? 1 : 0.55,
-                border: `1px solid ${selected === u ? '#33FFCC' : 'rgba(255,255,255,0.1)'}`,
+                border: `1px solid ${selected === u ? '#85C9CB' : 'rgba(255,255,255,0.1)'}`,
               }}>
                 <input type='radio' name='unit' disabled={!usable} checked={selected === u} onChange={() => pick(u)} />
                 <img src={u.image} alt='' style={{ width: 48, height: 48, objectFit: 'contain', background: '#0f0f23', borderRadius: 8 }} />

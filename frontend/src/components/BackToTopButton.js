@@ -22,12 +22,12 @@ const BackToTopButton = () => {
       style={{
         position: 'fixed', left: '24px', bottom: '24px', zIndex: 1045,
         width: '48px', height: '48px', borderRadius: '50%',
-        background: '#1a1a2e', border: '1px solid rgba(51,255,204,0.35)',
+        background: '#1a1a2e', border: '1px solid rgba(133,201,203,0.35)',
         boxShadow: '0 6px 20px rgba(0,0,0,0.4)',
         cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center',
       }}
     >
-      <i className='fas fa-arrow-up' style={{ color: '#33FFCC', fontSize: '18px' }}></i>
+      <i className='fas fa-arrow-up' style={{ color: '#85C9CB', fontSize: '18px' }}></i>
     </button>
   )
 }

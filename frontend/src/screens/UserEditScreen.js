@@ -71,7 +71,7 @@ const UserEditScreen = ({ match, history }) => {
                 placeholder='Enter name'
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                style={{ color: '#eef0f7', background: '#0f0f23', borderColor: 'rgba(51,255,204,0.35)' }}
+                style={{ color: '#eef0f7', background: '#0f0f23', borderColor: 'rgba(133,201,203,0.35)' }}
               ></Form.Control>
             </Form.Group>
 
@@ -84,7 +84,7 @@ const UserEditScreen = ({ match, history }) => {
                 required
                 isInvalid={email && !validateEmail(email)}
                 onChange={(e) => setEmail(e.target.value)}
-                style={{ color: '#eef0f7', background: '#0f0f23', borderColor: 'rgba(51,255,204,0.35)' }}
+                style={{ color: '#eef0f7', background: '#0f0f23', borderColor: 'rgba(133,201,203,0.35)' }}
               />
               <Form.Control.Feedback type='invalid'>
                 Email không đúng định dạng

@@ -12,7 +12,7 @@ const RESEND_COOLDOWN_SECONDS = 60
 
 const inputStyle = {
   background: '#0f0f23',
-  border: '1px solid rgba(51,255,204,0.4)',
+  border: '1px solid rgba(133,201,203,0.4)',
   color: '#ffffff',
   borderRadius: '12px',
   padding: '14px 16px',
@@ -83,11 +83,11 @@ const VerifyOtpScreen = ({ location, history }) => {
   return (
     <FormContainer>
       <h1 style={{ color: '#ffffff', fontWeight: '700', marginBottom: '0.5rem' }}>
-        <i className='fas fa-envelope-open-text me-3' style={{ color: '#33FFCC' }}></i>
+        <i className='fas fa-envelope-open-text me-3' style={{ color: '#85C9CB' }}></i>
         Xác Nhận Email
       </h1>
       <p style={{ color: '#b8bcc8', marginBottom: '1.5rem' }}>
-        Mã OTP gồm 6 chữ số đã được gửi đến <strong style={{ color: '#33FFCC' }}>{email}</strong>.
+        Mã OTP gồm 6 chữ số đã được gửi đến <strong style={{ color: '#85C9CB' }}>{email}</strong>.
         Mã có hiệu lực trong 10 phút.
       </p>
 
@@ -116,7 +116,7 @@ const VerifyOtpScreen = ({ location, history }) => {
           style={{
             width: '100%',
             background:
-              otp.length !== 6 || loading ? '#666' : 'linear-gradient(135deg, #33FFCC, #00D4AA)',
+              otp.length !== 6 || loading ? '#666' : 'linear-gradient(135deg, #85C9CB, #53B3B6)',
             border: 'none',
             color: '#0f0f23',
             fontWeight: '700',
@@ -138,8 +138,8 @@ const VerifyOtpScreen = ({ location, history }) => {
           style={{
             width: '100%',
             background: 'transparent',
-            border: '1px solid rgba(51,255,204,0.4)',
-            color: cooldown > 0 ? '#666' : '#33FFCC',
+            border: '1px solid rgba(133,201,203,0.4)',
+            color: cooldown > 0 ? '#666' : '#85C9CB',
             fontWeight: '600',
             padding: '14px',
             borderRadius: '12px',
@@ -155,7 +155,7 @@ const VerifyOtpScreen = ({ location, history }) => {
 
       <Row style={{ marginTop: '2rem' }}>
         <Col style={{ textAlign: 'center', color: '#b8bcc8' }}>
-          Nhập sai email? <Link to='/register' style={{ color: '#33FFCC' }}>Đăng ký lại</Link>
+          Nhập sai email? <Link to='/register' style={{ color: '#85C9CB' }}>Đăng ký lại</Link>
         </Col>
       </Row>
     </FormContainer>

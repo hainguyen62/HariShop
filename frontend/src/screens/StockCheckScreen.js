@@ -8,7 +8,7 @@ import { fetchCountProduct, createStockCount } from '../actions/stockCountAction
 
 const cardStyle = {
   background: '#1a1a2e',
-  border: '1px solid rgba(51,255,204,0.15)',
+  border: '1px solid rgba(133,201,203,0.15)',
   borderRadius: 16,
   padding: 20,
 }
@@ -16,7 +16,7 @@ const inputStyle = {
   width: 110,
   background: '#0f0f23',
   color: '#eef0f7',
-  border: '1px solid rgba(51,255,204,0.35)',
+  border: '1px solid rgba(133,201,203,0.35)',
   borderRadius: 8,
   padding: '8px 10px',
   fontSize: 15,
@@ -96,11 +96,11 @@ const StockCheckScreen = ({ match }) => {
   return (
     <>
       <Meta title='Kiểm kê sản phẩm' />
-      <Link to='/admin/stock-count' style={{ color: '#33FFCC', fontSize: 14 }}>
+      <Link to='/admin/stock-count' style={{ color: '#85C9CB', fontSize: 14 }}>
         <i className='fas fa-arrow-left me-2'></i>Danh sách kiểm kê
       </Link>
       <h2 style={{ color: '#ffffff', fontWeight: 700, margin: '12px 0 20px' }}>
-        <i className='fas fa-clipboard-check me-2' style={{ color: '#33FFCC' }}></i>Kiểm kê sản phẩm
+        <i className='fas fa-clipboard-check me-2' style={{ color: '#85C9CB' }}></i>Kiểm kê sản phẩm
       </h2>
 
       {error && <Message variant='danger'>{error}</Message>}
@@ -119,7 +119,7 @@ const StockCheckScreen = ({ match }) => {
             {product.image && <img src={product.image} alt={product.name} style={{ width: 56, height: 56, objectFit: 'cover', borderRadius: 10 }} />}
             <div>
               <div style={{ color: '#fff', fontWeight: 700, fontSize: 18 }}>{product.name}</div>
-              {product.productCode && <div style={{ color: '#33FFCC', fontSize: 13 }}>{product.productCode}</div>}
+              {product.productCode && <div style={{ color: '#85C9CB', fontSize: 13 }}>{product.productCode}</div>}
               <div style={{ color: '#b8bcc8', fontSize: 13 }}>
                 Tồn hệ thống: <strong style={{ color: '#eef0f7' }}>{product.countInStock}</strong>
                 {product.lastCount && <> · Kiểm kê gần nhất: {new Date(product.lastCount.countedAt).toLocaleDateString('vi-VN')}</>}
@@ -130,7 +130,7 @@ const StockCheckScreen = ({ match }) => {
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', color: '#e0e0e0', fontSize: 14 }}>
               <thead>
-                <tr style={{ background: '#0f0f23', color: '#33FFCC' }}>
+                <tr style={{ background: '#0f0f23', color: '#85C9CB' }}>
                   <th style={{ ...cell, textAlign: 'left' }}>Màu</th>
                   <th style={{ ...cell, textAlign: 'right' }}>Tồn hệ thống</th>
                   <th style={{ ...cell, textAlign: 'right' }}>Số đếm thực tế</th>
@@ -171,11 +171,11 @@ const StockCheckScreen = ({ match }) => {
 
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center', marginTop: 18 }}>
             <button type='button' disabled={saving} onClick={() => submit(false)}
-              style={{ background: 'transparent', border: '1px solid #33FFCC', borderRadius: 8, padding: '10px 20px', color: '#33FFCC', fontWeight: 700, cursor: saving ? 'wait' : 'pointer' }}>
+              style={{ background: 'transparent', border: '1px solid #85C9CB', borderRadius: 8, padding: '10px 20px', color: '#85C9CB', fontWeight: 700, cursor: saving ? 'wait' : 'pointer' }}>
               Lưu phiếu, giữ nguyên tồn kho
             </button>
             <button type='button' disabled={saving} onClick={() => submit(true)}
-              style={{ background: '#33FFCC', border: 'none', borderRadius: 8, padding: '10px 20px', color: '#0f0f23', fontWeight: 700, cursor: saving ? 'wait' : 'pointer' }}>
+              style={{ background: '#85C9CB', border: 'none', borderRadius: 8, padding: '10px 20px', color: '#0f0f23', fontWeight: 700, cursor: saving ? 'wait' : 'pointer' }}>
               Lưu và chỉnh tồn kho theo số đếm
             </button>
             {filled.length > 0 && (

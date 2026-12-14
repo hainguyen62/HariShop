@@ -78,7 +78,7 @@ const QrScanner = ({ onScan, active = true }) => {
   if (error) return <div style={{ color: '#ff9b9b', fontSize: 13 }}>{error}</div>
 
   return (
-    <div style={{ position: 'relative', maxWidth: 420, borderRadius: 12, overflow: 'hidden', border: '1px solid rgba(51,255,204,0.35)' }}>
+    <div style={{ position: 'relative', maxWidth: 420, borderRadius: 12, overflow: 'hidden', border: '1px solid rgba(133,201,203,0.35)' }}>
       <video ref={videoRef} muted playsInline style={{ width: '100%', display: 'block', background: '#000' }} />
       <canvas ref={canvasRef} style={{ display: 'none' }} />
     </div>

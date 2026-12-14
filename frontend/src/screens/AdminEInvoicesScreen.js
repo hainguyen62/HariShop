@@ -6,7 +6,7 @@ import Message from '../components/Message'
 import Loader from '../components/Loader'
 import { fetchEInvoices, issueEInvoice, cancelEInvoice, downloadEInvoicePdf, fetchTaxSettings, saveTaxSettings } from '../actions/eInvoiceActions'
 
-const cardStyle = { background: '#1a1a2e', border: '1px solid rgba(51,255,204,0.15)', borderRadius: 16, padding: 20, marginBottom: 24 }
+const cardStyle = { background: '#1a1a2e', border: '1px solid rgba(133,201,203,0.15)', borderRadius: 16, padding: 20, marginBottom: 24 }
 const th = { padding: '10px 8px', textAlign: 'left', whiteSpace: 'nowrap' }
 const td = { padding: '10px 8px', verticalAlign: 'top' }
 const money = (n) => `${(Number(n) || 0).toLocaleString('vi-VN')}đ`
@@ -19,7 +19,31 @@ const STATUS = {
   cancelled: { label: 'Đã hủy', color: '#8a8fa3' },
 }
 
-const inputStyle = { colorScheme: 'dark', background: '#0f0f23', color: '#eef0f7', border: '1px solid rgba(51,255,204,0.35)', borderRadius: 8, padding: '6px 10px' }
+const todayVN = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date())
+const fmtDate = (d) => (d ? d.split('-').reverse().join('/') : '')
+const dayBefore = (d) => new Date(Date.parse(`${d}T00:00:00Z`) - 86400000).toISOString().slice(0, 10)
+
+// Mỗi dòng: active (đang áp dụng), past (đã hết hiệu lực), future (chưa tới ngày), invalid (chưa nhập ngày)
+const classifyRates = (rates, today) => {
+  const dates = rates.map((r) => r.from).filter(Boolean).sort()
+  const activeFrom = [...dates].reverse().find((d) => d <= today) || dates[0]
+  return rates.map((r) => {
+    if (!r.from) return { state: 'invalid', until: '' }
+    const next = dates.find((d) => d > r.from)
+    const until = next ? dayBefore(next) : ''
+    if (r.from === activeFrom) return { state: 'active', until }
+    return { state: r.from < activeFrom ? 'past' : 'future', until }
+  })
+}
+
+const POLICY_BADGE = {
+  active: { label: 'Đang áp dụng', style: { background: '#85C9CB', color: '#0f0f23', boxShadow: '0 4px 12px rgba(133,201,203,0.3)' } },
+  past: { label: 'Đã hết hiệu lực', style: { background: 'transparent', color: '#8a8fa3', border: '1px solid #4a4f63' } },
+  future: { label: 'Sắp áp dụng', style: { background: 'transparent', color: '#ffd166', border: '1px dashed #ffd166' } },
+  invalid: { label: 'Chưa nhập ngày', style: { background: 'transparent', color: '#ff9f6b', border: '1px solid #ff9f6b' } },
+}
+
+const inputStyle = { colorScheme: 'dark', background: '#0f0f23', color: '#eef0f7', border: '1px solid rgba(133,201,203,0.35)', borderRadius: 8, padding: '6px 10px' }
 
 const TaxSettingsCard = ({ token }) => {
   const [mode, setMode] = useState('deduction')
@@ -58,13 +82,29 @@ const TaxSettingsCard = ({ token }) => {
 
   if (loading) return <div style={cardStyle}><Loader /></div>
 
+  const today = todayVN()
+  const rows = classifyRates(rates, today)
+  const activeIdx = rows.findIndex((r) => r.state === 'active')
+  const active = activeIdx >= 0 ? rates[activeIdx] : null
+
   return (
     <div style={cardStyle}>
-      <h5 style={{ color: '#33FFCC' }}>Thuế GTGT áp dụng cho hóa đơn</h5>
+      <h5 style={{ color: '#85C9CB' }}>Thuế GTGT áp dụng cho hóa đơn</h5>
       <p style={{ color: '#b8bcc8', fontSize: 13 }}>
         Giá bán trên HariShop được coi là đã gồm thuế. Mức thuế của hóa đơn lấy theo ngày giao hàng (nếu chưa có thì ngày thanh toán, rồi ngày tạo đơn), dòng có hiệu lực sau cùng không quá ngày đó được chọn.
-        {current !== null && mode === 'deduction' && <> Mức đang áp dụng hôm nay: <b>{current}%</b>.</>}
       </p>
+      {mode === 'deduction' && active && (
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap', background: 'rgba(133,201,203,0.1)', border: '1px solid #85C9CB', borderRadius: 12, padding: '12px 16px', marginBottom: 16 }}>
+          <div style={{ fontSize: 34, fontWeight: 800, color: '#85C9CB', lineHeight: 1 }}>{Number(active.ratePct)}%</div>
+          <div>
+            <div style={{ color: '#85C9CB', fontWeight: 700 }}>Chính sách đang áp dụng hôm nay ({fmtDate(today)})</div>
+            <div style={{ color: '#b8bcc8', fontSize: 13 }}>
+              Có hiệu lực từ {fmtDate(active.from)}{rows[activeIdx].until ? ` đến hết ${fmtDate(rows[activeIdx].until)}` : ', chưa có mốc kết thúc'}
+              {current !== null && Number(current) !== Number(active.ratePct) && <span style={{ color: '#ffd166' }}> (bảng đang sửa, chưa lưu; mức đang lưu là {current}%)</span>}
+            </div>
+          </div>
+        </div>
+      )}
       <div style={{ marginBottom: 12 }}>
         <select value={mode} onChange={(e) => setMode(e.target.value)} style={inputStyle}>
           <option value='deduction'>Có tách thuế GTGT (phương pháp khấu trừ)</option>
@@ -75,17 +115,31 @@ const TaxSettingsCard = ({ token }) => {
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', fontSize: 13 }}>
             <thead>
-              <tr style={{ color: '#8a8fa3' }}><th style={th}>Áp dụng từ ngày</th><th style={th}>Thuế suất (%)</th><th style={th}>Ghi chú in trên hóa đơn</th><th style={th}></th></tr>
+              <tr style={{ color: '#8a8fa3' }}><th style={th}>Trạng thái</th><th style={th}>Áp dụng từ ngày</th><th style={th}>Thuế suất (%)</th><th style={th}>Ghi chú in trên hóa đơn</th><th style={th}></th></tr>
             </thead>
             <tbody>
-              {rates.map((r, i) => (
-                <tr key={i}>
+              {rates.map((r, i) => {
+                const { state, until } = rows[i]
+                const badge = POLICY_BADGE[state]
+                const isActive = state === 'active'
+                const rowStyle = {
+                  borderLeft: isActive ? '4px solid #85C9CB' : '4px solid transparent',
+                  background: isActive ? 'rgba(133,201,203,0.1)' : 'transparent',
+                  opacity: state === 'past' ? 0.55 : 1,
+                }
+                return (
+                <tr key={i} style={rowStyle}>
+                  <td style={td}>
+                    <span style={{ ...badge.style, display: 'inline-block', fontWeight: 700, fontSize: 12, padding: '4px 12px', borderRadius: 20, whiteSpace: 'nowrap' }}>{badge.label}</span>
+                    {until && state !== 'invalid' && <div style={{ color: '#8a8fa3', fontSize: 11, marginTop: 4 }}>đến hết {fmtDate(until)}</div>}
+                  </td>
                   <td style={td}><input type='date' value={r.from} onChange={(e) => setRow(i, 'from', e.target.value)} style={inputStyle} /></td>
-                  <td style={td}><input type='number' min={0} max={20} step='0.5' value={r.ratePct} onChange={(e) => setRow(i, 'ratePct', e.target.value)} style={{ ...inputStyle, width: 90 }} /></td>
+                  <td style={td}><input type='number' min={0} max={20} step='0.5' value={r.ratePct} onChange={(e) => setRow(i, 'ratePct', e.target.value)} style={{ ...inputStyle, width: 90, ...(isActive ? { borderColor: '#85C9CB', color: '#85C9CB', fontWeight: 700 } : {}) }} /></td>
                   <td style={td}><input type='text' maxLength={200} value={r.note} onChange={(e) => setRow(i, 'note', e.target.value)} style={{ ...inputStyle, width: '100%', minWidth: 260 }} /></td>
                   <td style={td}><button type='button' className='btn btn-sm btn-outline-danger' disabled={rates.length <= 1} onClick={() => setRates(rates.filter((_, idx) => idx !== i))}>Xóa</button></td>
                 </tr>
-              ))}
+                )
+              })}
             </tbody>
           </table>
           <button type='button' className='btn btn-sm btn-outline-info' onClick={() => setRates([...rates, { from: '', ratePct: 10, note: '' }])}>Thêm mốc thuế</button>
@@ -147,14 +201,14 @@ const AdminEInvoicesScreen = () => {
   return (
     <>
       <Meta title='Hóa đơn điện tử' />
-      <h2 style={{ color: '#33FFCC' }}>Hóa đơn điện tử</h2>
+      <h2 style={{ color: '#85C9CB' }}>Hóa đơn điện tử</h2>
       <p style={{ color: '#b8bcc8', fontSize: 13 }}>
         Khách gửi yêu cầu từ trang chi tiết đơn hàng, cửa hàng bấm Phát hành để lập hóa đơn. Mặc định dùng nhà cung cấp mô phỏng, hóa đơn có ghi rõ không có giá trị pháp lý.
       </p>
       <TaxSettingsCard token={token} />
       <div style={cardStyle}>
         <div style={{ marginBottom: 12 }}>
-          <select value={status} onChange={(e) => { setStatus(e.target.value); setPage(1) }} style={{ background: '#0f0f23', color: '#eef0f7', border: '1px solid rgba(51,255,204,0.35)', borderRadius: 8, padding: '7px 10px' }}>
+          <select value={status} onChange={(e) => { setStatus(e.target.value); setPage(1) }} style={{ background: '#0f0f23', color: '#eef0f7', border: '1px solid rgba(133,201,203,0.35)', borderRadius: 8, padding: '7px 10px' }}>
             <option value=''>Tất cả trạng thái</option>
             {Object.entries(STATUS).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
           </select>
@@ -172,7 +226,7 @@ const AdminEInvoicesScreen = () => {
                 {data && data.items.length === 0 && <tr><td colSpan={6} style={{ ...td, color: '#8a8fa3' }}>Chưa có yêu cầu nào.</td></tr>}
                 {data && data.items.map((inv) => (
                   <tr key={inv._id} style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-                    <td style={td}><Link to={`/order/${inv.orderId}`} style={{ color: '#33FFCC' }}>{inv.orderCode}</Link></td>
+                    <td style={td}><Link to={`/order/${inv.orderId}`} style={{ color: '#85C9CB' }}>{inv.orderCode}</Link></td>
                     <td style={td}>
                       {inv.buyer.name}
                       {inv.buyer.taxCode && <div style={{ color: '#8a8fa3' }}>MST {inv.buyer.taxCode}</div>}

@@ -2,8 +2,8 @@ import React, { useEffect, useState, useCallback } from 'react'
 import Message from './Message'
 import { fetchEInvoiceOfOrder, requestEInvoice, downloadEInvoicePdf } from '../actions/eInvoiceActions'
 
-const box = { background: '#1a1a2e', border: '1px solid rgba(51,255,204,0.15)', borderRadius: 14, padding: 16, marginTop: 16 }
-const input = { width: '100%', background: '#0f0f23', color: '#eef0f7', border: '1px solid rgba(51,255,204,0.3)', borderRadius: 8, padding: '7px 10px', fontSize: 13, marginBottom: 8 }
+const box = { background: '#1a1a2e', border: '1px solid rgba(133,201,203,0.15)', borderRadius: 14, padding: 16, marginTop: 16 }
+const input = { width: '100%', background: '#0f0f23', color: '#eef0f7', border: '1px solid rgba(133,201,203,0.3)', borderRadius: 8, padding: '7px 10px', fontSize: 13, marginBottom: 8 }
 
 const STATUS_TEXT = {
   requested: 'Đã gửi yêu cầu, chờ cửa hàng phát hành',
@@ -64,7 +64,7 @@ const EInvoicePanel = ({ orderId, token, canIssue }) => {
 
   return (
     <div style={box}>
-      <h5 style={{ color: '#33FFCC', marginBottom: 10 }}>Hóa đơn VAT</h5>
+      <h5 style={{ color: '#85C9CB', marginBottom: 10 }}>Hóa đơn VAT</h5>
       {error && <Message variant='danger'>{error}</Message>}
       {inv && (
         <div style={{ fontSize: 14 }}>

@@ -16,7 +16,7 @@ const validateEmail = (email) => {
 
 const inputStyle = {
   background: '#0f0f23',
-  border: '1px solid rgba(51,255,204,0.4)',
+  border: '1px solid rgba(133,201,203,0.4)',
   color: '#ffffff',
   borderRadius: '12px',
   padding: '14px 16px',
@@ -183,7 +183,7 @@ const RegisterScreen = ({ location, history }) => {
   return (
     <FormContainer>
       <h1 style={{ color: '#ffffff', fontWeight: '700', marginBottom: '1.5rem' }}>
-        <i className='fas fa-user-plus me-3' style={{ color: '#33FFCC' }}></i>Đăng Ký
+        <i className='fas fa-user-plus me-3' style={{ color: '#85C9CB' }}></i>Đăng Ký
       </h1>
 
       {registerError && <Message variant='danger'>{registerError}</Message>}
@@ -282,7 +282,7 @@ const RegisterScreen = ({ location, history }) => {
         <Form.Group controlId='ward' style={{ marginBottom: '1.5rem' }}>
           <Form.Label style={labelStyle}>
             Phường/Xã *
-            {loadingWards && <Spinner animation='border' size='sm' className='ms-2' style={{ color: '#33FFCC' }} />}
+            {loadingWards && <Spinner animation='border' size='sm' className='ms-2' style={{ color: '#85C9CB' }} />}
           </Form.Label>
           <Form.Control
             as='select'
@@ -333,14 +333,14 @@ const RegisterScreen = ({ location, history }) => {
           disabled={!!error || loading}
           style={{
             width: '100%',
-            background: error || loading ? '#666' : 'linear-gradient(135deg, #33FFCC, #00D4AA)',
+            background: error || loading ? '#666' : 'linear-gradient(135deg, #85C9CB, #53B3B6)',
             border: 'none',
             color: '#0f0f23',
             fontWeight: '700',
             padding: '16px',
             borderRadius: '12px',
             fontSize: '16px',
-            boxShadow: error || loading ? 'none' : '0 6px 20px rgba(51,255,204,0.4)',
+            boxShadow: error || loading ? 'none' : '0 6px 20px rgba(133,201,203,0.4)',
             marginTop: '1rem',
             opacity: error || loading ? 0.7 : 1,
             cursor: error || loading ? 'not-allowed' : 'pointer',
@@ -387,7 +387,7 @@ const RegisterScreen = ({ location, history }) => {
           Đã Có Tài Khoản?{' '}
           <Link
             to={redirect ? `/login?redirect=${redirect}` : '/login'}
-            style={{ color: '#33FFCC', fontWeight: '600', textDecoration: 'none' }}
+            style={{ color: '#85C9CB', fontWeight: '600', textDecoration: 'none' }}
           >
             Đăng Nhập Ngay
           </Link>

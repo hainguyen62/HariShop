@@ -11,8 +11,8 @@ import {
   fetchAgingStock, setProductAgingThreshold, fetchInventorySettings, updateInventorySettings,
 } from '../actions/inventoryActions'
 
-const cardStyle = { background: '#1a1a2e', border: '1px solid rgba(51,255,204,0.15)', borderRadius: 16, padding: 20, marginBottom: 24 }
-const inputStyle = { width: 90, background: '#0f0f23', color: '#eef0f7', border: '1px solid rgba(51,255,204,0.35)', borderRadius: 8, padding: '6px 10px', fontSize: 13 }
+const cardStyle = { background: '#1a1a2e', border: '1px solid rgba(133,201,203,0.15)', borderRadius: 16, padding: 20, marginBottom: 24 }
+const inputStyle = { width: 90, background: '#0f0f23', color: '#eef0f7', border: '1px solid rgba(133,201,203,0.35)', borderRadius: 8, padding: '6px 10px', fontSize: 13 }
 const th = { padding: '10px 8px', textAlign: 'left', whiteSpace: 'nowrap', userSelect: 'none' }
 const td = { padding: '10px 8px' }
 
@@ -123,7 +123,7 @@ const AgingStockScreen = () => {
             <label style={{ color: '#b8bcc8', fontSize: 12, display: 'block', marginBottom: 3 }}>Ngưỡng chung (ngày)</label>
             <input type='number' min='1' value={globalDays} onChange={(e) => setGlobalDays(e.target.value)} style={inputStyle} />
           </div>
-          <button type='button' onClick={saveGlobal} style={{ background: '#33FFCC', border: 'none', borderRadius: 8, padding: '7px 18px', color: '#0f0f23', fontWeight: 700 }}>Lưu</button>
+          <button type='button' onClick={saveGlobal} style={{ background: '#85C9CB', border: 'none', borderRadius: 8, padding: '7px 18px', color: '#0f0f23', fontWeight: 700 }}>Lưu</button>
           <div style={{ marginLeft: 'auto', display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <span style={{ border: '1px solid #ffd166', color: '#ffd166', borderRadius: 14, padding: '3px 12px', fontSize: 12 }}>
               Vượt ngưỡng: {data.summary.overCount}/{data.summary.totalCount} sản phẩm
@@ -148,7 +148,7 @@ const AgingStockScreen = () => {
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', color: '#e0e0e0', fontSize: 13 }}>
               <thead>
-                <tr style={{ background: '#0f0f23', color: '#33FFCC' }}>
+                <tr style={{ background: '#0f0f23', color: '#85C9CB' }}>
                   {COLUMNS.map((c) => {
                     const active = c.sortKey && sortConfig.key === c.sortKey
                     const arrow = active ? (sortConfig.direction === 'asc' ? ' ▲' : ' ▼') : c.sortKey ? ' ⇅' : ''
@@ -184,7 +184,7 @@ const AgingStockScreen = () => {
                           style={{ ...inputStyle, width: 70 }} title='Để trống hoặc 0 là dùng ngưỡng chung' />
                         {draft !== undefined && (
                           <button type='button' onClick={() => saveProduct({ ...r, productId: r.productId })}
-                            style={{ marginLeft: 6, background: 'none', border: 'none', color: '#33FFCC', fontWeight: 700 }}>Lưu</button>
+                            style={{ marginLeft: 6, background: 'none', border: 'none', color: '#85C9CB', fontWeight: 700 }}>Lưu</button>
                         )}
                       </td>
                       <td style={td}>{r.over ? `+${r.overBy} ngày` : '—'}</td>

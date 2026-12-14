@@ -102,20 +102,20 @@ const PlaceOrderScreen = ({ history }) => {
         <Col md={8}>
           <div style={{
             background: '#1a1a2e',
-            border: '1px solid rgba(51,255,204,0.15)',
+            border: '1px solid rgba(133,201,203,0.15)',
             borderRadius: '16px',
             padding: '24px',
             marginBottom: '24px'
           }}>
-            <h3 style={{ color: '#33FFCC', marginBottom: '16px' }}>
+            <h3 style={{ color: '#85C9CB', marginBottom: '16px' }}>
               <i className='fas fa-map-marker-alt me-2'></i>Địa Chỉ Giao Hàng
             </h3>
             <div style={{ color: '#ffffff' }}>
-              <p><strong style={{ color: '#33FFCC' }}>Người nhận:</strong> {cart.shippingAddress.fullName}</p>
-              <p><strong style={{ color: '#33FFCC' }}>SĐT:</strong> {cart.shippingAddress.phone}</p>
-              <p><strong style={{ color: '#33FFCC' }}>Tỉnh/TP:</strong> {cart.shippingAddress.province}</p>
-              <p><strong style={{ color: '#33FFCC' }}>Phường/Xã:</strong> {cart.shippingAddress.ward}</p>
-              <p><strong style={{ color: '#33FFCC' }}>Số nhà, tên đường:</strong> {cart.shippingAddress.detail}</p>
+              <p><strong style={{ color: '#85C9CB' }}>Người nhận:</strong> {cart.shippingAddress.fullName}</p>
+              <p><strong style={{ color: '#85C9CB' }}>SĐT:</strong> {cart.shippingAddress.phone}</p>
+              <p><strong style={{ color: '#85C9CB' }}>Tỉnh/TP:</strong> {cart.shippingAddress.province}</p>
+              <p><strong style={{ color: '#85C9CB' }}>Phường/Xã:</strong> {cart.shippingAddress.ward}</p>
+              <p><strong style={{ color: '#85C9CB' }}>Số nhà, tên đường:</strong> {cart.shippingAddress.detail}</p>
             </div>
           </div>
 
@@ -130,12 +130,12 @@ const PlaceOrderScreen = ({ history }) => {
 
           <div style={{
             background: '#1a1a2e',
-            border: '1px solid rgba(51,255,204,0.15)',
+            border: '1px solid rgba(133,201,203,0.15)',
             borderRadius: '16px',
             padding: '24px',
             marginBottom: '24px'
           }}>
-            <h3 style={{ color: '#33FFCC', marginBottom: '16px' }}>
+            <h3 style={{ color: '#85C9CB', marginBottom: '16px' }}>
               <i className='fas fa-shopping-bag me-2'></i>Sản Phẩm Đặt Hàng
             </h3>
             {cart.cartItems.length === 0 ? (
@@ -158,7 +158,7 @@ const PlaceOrderScreen = ({ history }) => {
                         height: '80px',
                         objectFit: 'contain',
                         borderRadius: '12px',
-                        border: '1px solid rgba(51,255,204,0.15)'
+                        border: '1px solid rgba(133,201,203,0.15)'
                       }}
                     />
                     <div style={{ flex: 1 }}>
@@ -174,7 +174,7 @@ const PlaceOrderScreen = ({ history }) => {
                       className="price-text price-tooltip" 
                       data-full-price={formatVND(item.qty * item.price) + 'đ'}
                       title={formatVND(item.qty * item.price) + 'đ'}
-                      style={{ color: '#33FFCC', fontWeight: '700', minWidth: '120px', textAlign: 'right', display: 'inline-block' }}
+                      style={{ color: '#85C9CB', fontWeight: '700', minWidth: '120px', textAlign: 'right', display: 'inline-block' }}
                     >
                       {formatVND(item.qty * item.price)}đ
                     </span>
@@ -241,7 +241,7 @@ const PlaceOrderScreen = ({ history }) => {
                   disabled={cart.cartItems.length === 0}
                   onClick={placeOrderHandler}
                   style={{
-                    background: '#33FFCC',
+                    background: '#85C9CB',
                     border: 'none',
                     color: '#0f0f23',
                     fontWeight: '700',

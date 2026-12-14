@@ -49,7 +49,7 @@ input,
 select,
 textarea {
   background-color: rgba(15, 15, 35, 0.75) !important;
-  border-color: rgba(51, 255, 204, 0.35) !important;
+  border-color: rgba(133, 201, 203, 0.35) !important;
 }
 
 input::placeholder,

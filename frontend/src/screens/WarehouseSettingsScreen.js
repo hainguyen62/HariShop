@@ -89,7 +89,7 @@ const WarehouseSettingsScreen = ({ history }) => {
     <div>
       <div style={{ marginBottom: '18px' }}>
         <h2 style={{ color: '#ffffff', fontWeight: '700', margin: 0 }}>
-          <i className='fas fa-warehouse me-2' style={{ color: '#33FFCC' }}></i>
+          <i className='fas fa-warehouse me-2' style={{ color: '#85C9CB' }}></i>
           Cấu hình kho gửi hàng
         </h2>
         <div style={{ color: '#b8bcc8', fontSize: '13px', marginTop: '6px' }}>
@@ -104,7 +104,7 @@ const WarehouseSettingsScreen = ({ history }) => {
       <form onSubmit={submit} style={{
         background: '#1a1a2e',
         borderRadius: '16px',
-        border: '1px solid rgba(51,255,204,0.15)',
+        border: '1px solid rgba(133,201,203,0.15)',
         padding: '18px 20px',
       }}>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px' }}>
@@ -120,7 +120,7 @@ const WarehouseSettingsScreen = ({ history }) => {
 
         <button type='submit' disabled={saving} style={{
           marginTop: '16px',
-          background: '#33FFCC',
+          background: '#85C9CB',
           border: 'none',
           color: '#0f0f23',
           borderRadius: '12px',
@@ -141,7 +141,7 @@ const Field = ({ label, value, onChange }) => (
     <span style={{ color: '#b8bcc8', fontSize: '13px' }}>{label}</span>
     <input value={value} onChange={(e) => onChange(e.target.value)} style={{
       background: '#0f0f23',
-      border: '1px solid rgba(51,255,204,0.25)',
+      border: '1px solid rgba(133,201,203,0.25)',
       color: '#ffffff',
       borderRadius: '12px',
       padding: '12px 12px',

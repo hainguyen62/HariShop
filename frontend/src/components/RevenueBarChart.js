@@ -52,12 +52,12 @@ function RevenueBarChart({ data = [], height = 260 }) {
               {isHover && (
                 <div style={{
                   position: 'absolute', bottom: `calc(${barHeightPct}% + 10px)`,
-                  background: '#1a1a2e', border: '1px solid #33FFCC',
+                  background: '#1a1a2e', border: '1px solid #85C9CB',
                   borderRadius: 8, padding: '6px 10px', fontSize: 12,
                   color: '#ffffff', whiteSpace: 'nowrap', zIndex: 2,
                   boxShadow: '0 4px 12px rgba(0,0,0,0.4)',
                 }}>
-                  <div style={{ fontWeight: 700, color: '#33FFCC' }}>
+                  <div style={{ fontWeight: 700, color: '#85C9CB' }}>
                     {revenue.toLocaleString('vi-VN')}đ
                   </div>
                   <div style={{ color: '#b8bcc8' }}>{d.orders || 0} đơn — Ngày {day}</div>
@@ -67,8 +67,8 @@ function RevenueBarChart({ data = [], height = 260 }) {
                 width: '100%',
                 height: `${Math.max(barHeightPct, revenue > 0 ? 2 : 0)}%`,
                 background: isHover
-                  ? 'linear-gradient(180deg, #33FFCC, #00D4AA)'
-                  : 'linear-gradient(180deg, rgba(51,255,204,0.7), rgba(0,212,170,0.5))',
+                  ? 'linear-gradient(180deg, #85C9CB, #53B3B6)'
+                  : 'linear-gradient(180deg, rgba(133,201,203,0.7), rgba(0,212,170,0.5))',
                 borderRadius: '4px 4px 0 0',
                 transition: 'all 0.15s ease',
               }} />

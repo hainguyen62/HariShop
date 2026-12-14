@@ -52,7 +52,7 @@ const STYLE = `
     right: 44px;
     min-width: min(460px, 92vw);
     background: #12122a;
-    border: 1px solid rgba(51,255,204,0.25);
+    border: 1px solid rgba(133,201,203,0.25);
     border-radius: 14px;
     box-shadow: 0 16px 40px rgba(0,0,0,0.45);
     max-height: 420px;
@@ -92,12 +92,12 @@ const STYLE = `
     transition: background 120ms ease;
   }
   .hs-search-item:hover, .hs-search-item.active {
-    background: rgba(51,255,204,0.12);
+    background: rgba(133,201,203,0.12);
   }
   .hs-search-item i.hs-search-icon {
     width: 16px;
     text-align: center;
-    color: #33FFCC;
+    color: #85C9CB;
     flex-shrink: 0;
   }
   .hs-search-item .hs-search-remove {
@@ -106,7 +106,7 @@ const STYLE = `
     padding: 2px 6px;
   }
   .hs-search-item .hs-search-remove:hover { color: #ff6b6b; }
-  .hs-search-highlight { color: #33FFCC; font-weight: 700; }
+  .hs-search-highlight { color: #85C9CB; font-weight: 700; }
   .hs-search-product-thumb {
     width: 40px; height: 40px; border-radius: 8px; object-fit: cover; flex-shrink: 0;
     background: #1a1a35;
@@ -370,7 +370,7 @@ const SearchBox = ({ history }) => {
             placeholder={aiMode ? 'Mô tả nhu cầu, vd: điện thoại Samsung dưới 15 triệu...' : 'Tìm Kiếm Sản Phẩm...'}
             style={{
               background: '#0f0f23',
-              border: `1px solid ${aiMode ? '#33FFCC' : 'rgba(51,255,204,0.4)'}`,
+              border: `1px solid ${aiMode ? '#85C9CB' : 'rgba(133,201,203,0.4)'}`,
               color: '#ffffff',
               borderRadius: '12px',
               padding: '12px 44px 12px 16px',
@@ -385,13 +385,13 @@ const SearchBox = ({ history }) => {
             title={aiMode ? 'Đang bật tìm kiếm AI (bấm để tắt)' : 'Bật tìm kiếm bằng AI (mô tả tự nhiên)'}
             style={{
               position: 'absolute', right: '22px', top: '50%', transform: 'translateY(-50%)',
-              background: aiMode ? '#33FFCC' : 'transparent',
+              background: aiMode ? '#85C9CB' : 'transparent',
               border: 'none', borderRadius: '8px', width: '30px', height: '30px',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               cursor: 'pointer', padding: 0,
             }}
           >
-            <i className='fas fa-robot' style={{ color: aiMode ? '#0f0f23' : '#33FFCC', fontSize: '14px' }}></i>
+            <i className='fas fa-robot' style={{ color: aiMode ? '#0f0f23' : '#85C9CB', fontSize: '14px' }}></i>
           </button>
 
           {isOpen && !aiMode && (
@@ -537,13 +537,13 @@ const SearchBox = ({ history }) => {
         <Button
           type='submit'
           style={{
-            background: '#33FFCC',
+            background: '#85C9CB',
             border: 'none',
             color: '#0f0f23',
             fontWeight: '700',
             borderRadius: '12px',
             padding: '12px 20px',
-            boxShadow: '0 4px 15px rgba(51,255,204,0.3)'
+            boxShadow: '0 4px 15px rgba(133,201,203,0.3)'
           }}
         >
           <i className='fas fa-search me-1'></i>Tìm Kiếm

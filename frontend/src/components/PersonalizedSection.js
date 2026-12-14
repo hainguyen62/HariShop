@@ -23,7 +23,7 @@ const PersonalizedSection = () => {
 
   return (
     <div style={{ marginBottom: '32px' }}>
-      <h4 style={{ color: '#33FFCC', fontWeight: '700', marginBottom: '16px' }}>
+      <h4 style={{ color: '#85C9CB', fontWeight: '700', marginBottom: '16px' }}>
         <i className='fas fa-magic me-2'></i>Gợi ý dành cho bạn
       </h4>
       <Row>

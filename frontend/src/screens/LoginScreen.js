@@ -37,7 +37,7 @@ const LoginScreen = ({ location, history }) => {
   return (
     <FormContainer>
       <h1 style={{ color: '#ffffff', fontWeight: '700', marginBottom: '1.5rem' }}>
-        <i className='fas fa-sign-in-alt me-3' style={{ color: '#33FFCC' }}></i>Đăng Nhập
+        <i className='fas fa-sign-in-alt me-3' style={{ color: '#85C9CB' }}></i>Đăng Nhập
       </h1>
       {error && <Message variant='danger'>{error}</Message>}
       {loading && <Loader />}
@@ -53,7 +53,7 @@ const LoginScreen = ({ location, history }) => {
             onChange={(e) => setEmail(e.target.value)}
             style={{
               background: '#0f0f23',
-              border: '1px solid rgba(51,255,204,0.4)',
+              border: '1px solid rgba(133,201,203,0.4)',
               color: '#ffffff',
               borderRadius: '12px',
               padding: '14px 16px'
@@ -72,7 +72,7 @@ const LoginScreen = ({ location, history }) => {
             onChange={(e) => setPassword(e.target.value)}
             style={{
               background: '#0f0f23',
-              border: '1px solid rgba(51,255,204,0.4)',
+              border: '1px solid rgba(133,201,203,0.4)',
               color: '#ffffff',
               borderRadius: '12px',
               padding: '14px 16px'
@@ -84,14 +84,14 @@ const LoginScreen = ({ location, history }) => {
           type='submit' 
           style={{
             width: '100%',
-            background: '#33FFCC',
+            background: '#85C9CB',
             border: 'none',
             color: '#0f0f23',
             fontWeight: '700',
             padding: '16px',
             borderRadius: '12px',
             fontSize: '16px',
-            boxShadow: '0 6px 20px rgba(51,255,204,0.4)'
+            boxShadow: '0 6px 20px rgba(133,201,203,0.4)'
           }}
         >
           <i className='fas fa-sign-in-alt me-2'></i>Đăng Nhập
@@ -133,7 +133,7 @@ const LoginScreen = ({ location, history }) => {
         <Col style={{ textAlign: 'center', color: '#b8bcc8' }}>
           Chưa Có Tài Khoản?{' '}
           <Link to={redirect ? `/register?redirect=${redirect}` : '/register'} style={{ 
-            color: '#33FFCC', 
+            color: '#85C9CB', 
             fontWeight: '600',
             textDecoration: 'none'
           }}>
@@ -144,7 +144,7 @@ const LoginScreen = ({ location, history }) => {
       <Row style={{ marginTop: '1rem' }}>
         <Col style={{ textAlign: 'center' }}>
           <Link to='/forgotpassword' style={{ 
-            color: '#33FFCC', 
+            color: '#85C9CB', 
             fontWeight: '500',
             textDecoration: 'none'
           }}>

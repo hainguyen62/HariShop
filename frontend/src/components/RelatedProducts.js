@@ -10,7 +10,7 @@ const ProductRow = ({ title, icon, products }) => {
   if (!products || products.length === 0) return null
   return (
     <div style={{ marginTop: '32px' }}>
-      <h5 style={{ color: '#33FFCC', fontWeight: '700', marginBottom: '16px' }}>
+      <h5 style={{ color: '#85C9CB', fontWeight: '700', marginBottom: '16px' }}>
         <i className={`${icon} me-2`}></i>{title}
       </h5>
       <Row>

@@ -79,9 +79,9 @@ const S = {
   sectionTag: {
     display: 'inline-flex', alignItems: 'center', gap: '8px',
     padding: '6px 14px', borderRadius: '999px',
-    background: 'rgba(51,255,204,0.1)',
-    border: '1px solid rgba(51,255,204,0.2)',
-    color: '#33FFCC', fontSize: '11px', fontWeight: '700',
+    background: 'rgba(133,201,203,0.1)',
+    border: '1px solid rgba(133,201,203,0.2)',
+    color: '#85C9CB', fontSize: '11px', fontWeight: '700',
     letterSpacing: '0.08em', textTransform: 'uppercase',
   },
   sectionTitle: {
@@ -93,14 +93,14 @@ const S = {
   hero: {
     position: 'relative', overflow: 'hidden', borderRadius: '28px',
     background: 'linear-gradient(145deg,#141428,#1a1a3e)',
-    border: '1px solid rgba(51,255,204,0.12)',
+    border: '1px solid rgba(133,201,203,0.12)',
     boxShadow: '0 24px 60px rgba(0,0,0,0.35)',
   },
   heroBg: {
     position: 'absolute', inset: 0, pointerEvents: 'none',
     background:
-      'radial-gradient(800px 400px at 100% 0%, rgba(51,255,204,0.08), transparent 60%),' +
-      'radial-gradient(600px 350px at 0% 100%, rgba(51,255,204,0.05), transparent 55%)',
+      'radial-gradient(800px 400px at 100% 0%, rgba(133,201,203,0.08), transparent 60%),' +
+      'radial-gradient(600px 350px at 0% 100%, rgba(133,201,203,0.05), transparent 55%)',
   },
   heroInner: {
     position: 'relative', zIndex: 1,
@@ -110,21 +110,21 @@ const S = {
   heroLabel: {
     display: 'inline-flex', alignItems: 'center', gap: '8px',
     padding: '6px 14px', borderRadius: '999px',
-    background: 'rgba(51,255,204,0.12)',
-    border: '1px solid rgba(51,255,204,0.25)',
-    color: '#33FFCC', fontSize: '12px', fontWeight: '700',
+    background: 'rgba(133,201,203,0.12)',
+    border: '1px solid rgba(133,201,203,0.25)',
+    color: '#85C9CB', fontSize: '12px', fontWeight: '700',
     letterSpacing: '0.05em',
   },
   heroDot: {
     width: '8px', height: '8px', borderRadius: '50%',
-    background: '#33FFCC', boxShadow: '0 0 0 5px rgba(51,255,204,0.15)',
+    background: '#85C9CB', boxShadow: '0 0 0 5px rgba(133,201,203,0.15)',
   },
   heroTitle: {
     margin: '16px 0 12px',
     fontSize: 'clamp(2.2rem,5vw,3.5rem)', fontWeight: '900',
     lineHeight: 1.05, letterSpacing: '-0.03em',
   },
-  heroAccent: { color: '#33FFCC' },
+  heroAccent: { color: '#85C9CB' },
   heroSub: {
     maxWidth: '520px', margin: '0 0 24px',
     color: 'rgba(255,255,255,0.65)', fontSize: '15px',
@@ -134,10 +134,10 @@ const S = {
   btnPrimary: {
     display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
     gap: '10px', padding: '14px 24px', borderRadius: '14px',
-    background: 'linear-gradient(135deg,#33FFCC,#00D4AA)',
+    background: 'linear-gradient(135deg,#85C9CB,#53B3B6)',
     color: '#0f0f23', fontWeight: '800', fontSize: '14px',
     textDecoration: 'none',
-    boxShadow: '0 8px 24px rgba(51,255,204,0.25)',
+    boxShadow: '0 8px 24px rgba(133,201,203,0.25)',
     transition: 'all 0.25s ease', border: 'none', cursor: 'pointer',
   },
   btnSecondary: {
@@ -169,7 +169,7 @@ const S = {
   statIcon: {
     width: '40px', height: '40px', display: 'flex',
     alignItems: 'center', justifyContent: 'center', borderRadius: '12px',
-    background: 'rgba(51,255,204,0.1)', color: '#33FFCC',
+    background: 'rgba(133,201,203,0.1)', color: '#85C9CB',
     fontSize: '16px', marginBottom: '12px',
   },
   statLabel: {
@@ -210,7 +210,7 @@ const S = {
   cardIcon: {
     width: '52px', height: '52px', display: 'flex',
     alignItems: 'center', justifyContent: 'center', borderRadius: '16px',
-    background: 'rgba(51,255,204,0.08)', color: '#33FFCC',
+    background: 'rgba(133,201,203,0.08)', color: '#85C9CB',
     fontSize: '20px', marginBottom: '14px',
   },
   cardTitle: { color: '#fff', fontSize: '16px', fontWeight: '800', lineHeight: 1.3, marginBottom: '4px' },
@@ -231,7 +231,7 @@ const S = {
     display: 'flex', alignItems: 'center', gap: '10px',
     overflow: 'hidden', padding: '14px 20px', marginTop: '24px',
     borderRadius: '999px', background: 'rgba(20,20,40,0.95)',
-    border: '1px solid rgba(51,255,204,0.12)',
+    border: '1px solid rgba(133,201,203,0.12)',
   },
   tickerTrack: {
     display: 'flex', gap: '32px', width: 'max-content',
@@ -271,9 +271,9 @@ const S = {
   resultChip: {
     display: 'inline-flex', alignItems: 'center', gap: '8px',
     padding: '8px 14px', borderRadius: '999px',
-    background: 'rgba(51,255,204,0.08)',
-    border: '1px solid rgba(51,255,204,0.15)',
-    color: '#33FFCC', fontSize: '12px', fontWeight: '700',
+    background: 'rgba(133,201,203,0.08)',
+    border: '1px solid rgba(133,201,203,0.15)',
+    color: '#85C9CB', fontSize: '12px', fontWeight: '700',
   },
 
   // Product wrap
@@ -292,8 +292,8 @@ const S = {
   emptyIcon: {
     display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
     width: '72px', height: '72px', borderRadius: '50%',
-    marginBottom: '16px', background: 'rgba(51,255,204,0.08)',
-    color: '#33FFCC', fontSize: '26px',
+    marginBottom: '16px', background: 'rgba(133,201,203,0.08)',
+    color: '#85C9CB', fontSize: '26px',
   },
   emptyText: {
     color: 'rgba(255,255,255,0.5)', fontSize: '15px', lineHeight: 1.7,
@@ -343,7 +343,7 @@ const KEYFRAME_STYLE = `
 .luxHome strong.text-price,
 .luxHome .text-price,
 .luxHome .price strong {
-  color: #33FFCC !important;
+  color: #85C9CB !important;
   font-size: 1.22rem !important;
   font-weight: 900 !important;
 }
@@ -351,8 +351,8 @@ const KEYFRAME_STYLE = `
 .luxHome .rating span,
 .luxHome .rating svg,
 .luxHome .product .rating {
-  color: #33FFCC !important;
-  fill: #33FFCC !important;
+  color: #85C9CB !important;
+  fill: #85C9CB !important;
   font-weight: 800 !important;
 }
 .luxHome .btn-primary,
@@ -360,7 +360,7 @@ const KEYFRAME_STYLE = `
 .luxHome .card .btn {
   border: none !important;
   border-radius: 14px !important;
-  background: linear-gradient(135deg, #33FFCC, #00D4AA) !important;
+  background: linear-gradient(135deg, #85C9CB, #53B3B6) !important;
   color: #0f0f23 !important;
   font-weight: 900 !important;
   box-shadow: 0 14px 26px rgba(0,212,170,0.2) !important;
@@ -418,7 +418,7 @@ const SectionHead = ({ title, right }) => (
         <span
           style={{
             width: 8, height: 8, borderRadius: '50%',
-            background: '#33FFCC', display: 'inline-block',
+            background: '#85C9CB', display: 'inline-block',
           }}
         />
         <span>Nổi bật</span>
@@ -515,11 +515,11 @@ const HomeScreen = ({ match, location }) => {
                     style={S.btnPrimary}
                     onMouseEnter={(e) => {
                       e.currentTarget.style.transform = 'translateY(-2px)'
-                      e.currentTarget.style.boxShadow = '0 12px 32px rgba(51,255,204,0.35)'
+                      e.currentTarget.style.boxShadow = '0 12px 32px rgba(133,201,203,0.35)'
                     }}
                     onMouseLeave={(e) => {
                       e.currentTarget.style.transform = 'translateY(0)'
-                      e.currentTarget.style.boxShadow = '0 8px 24px rgba(51,255,204,0.25)'
+                      e.currentTarget.style.boxShadow = '0 8px 24px rgba(133,201,203,0.25)'
                     }}
                   >
                     <i className='fas fa-fire' /> Mua ngay
@@ -548,9 +548,9 @@ const HomeScreen = ({ match, location }) => {
                       to={item.to}
                       style={S.quickChip}
                       onMouseEnter={(e) => {
-                        e.currentTarget.style.background = 'rgba(51,255,204,0.1)'
-                        e.currentTarget.style.borderColor = 'rgba(51,255,204,0.25)'
-                        e.currentTarget.style.color = '#33FFCC'
+                        e.currentTarget.style.background = 'rgba(133,201,203,0.1)'
+                        e.currentTarget.style.borderColor = 'rgba(133,201,203,0.25)'
+                        e.currentTarget.style.color = '#85C9CB'
                       }}
                       onMouseLeave={(e) => {
                         e.currentTarget.style.background = 'rgba(255,255,255,0.05)'
@@ -558,7 +558,7 @@ const HomeScreen = ({ match, location }) => {
                         e.currentTarget.style.color = 'rgba(255,255,255,0.8)'
                       }}
                     >
-                      <i className={item.icon} style={{ color: '#33FFCC' }} />
+                      <i className={item.icon} style={{ color: '#85C9CB' }} />
                       <span>{item.label}</span>
                     </Link>
                   ))}
@@ -619,7 +619,7 @@ const HomeScreen = ({ match, location }) => {
                 {categories.map((c) => (
                   <Link key={c.name} to={`/category/${encodeURIComponent(c.name)}`} style={{ ...S.card, ...S.brandCard }}>
                     <div style={S.brandIconWrap}>
-                      <i className={`fas ${categoryIcon(c.name)}`} style={{ color: '#33FFCC', fontSize: '22px' }}></i>
+                      <i className={`fas ${categoryIcon(c.name)}`} style={{ color: '#85C9CB', fontSize: '22px' }}></i>
                     </div>
                     <div style={S.cardTitle}>{c.name}</div>
                     <div style={S.cardText}>{c.count ? `${c.count} sản phẩm` : 'Sắp có'}</div>
@@ -640,7 +640,7 @@ const HomeScreen = ({ match, location }) => {
                   style={{ ...S.card, ...S.brandCard }}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.transform = 'translateY(-4px)'
-                    e.currentTarget.style.borderColor = 'rgba(51,255,204,0.2)'
+                    e.currentTarget.style.borderColor = 'rgba(133,201,203,0.2)'
                     e.currentTarget.style.boxShadow = '0 16px 40px rgba(0,0,0,0.3)'
                   }}
                   onMouseLeave={(e) => {
@@ -658,11 +658,11 @@ const HomeScreen = ({ match, location }) => {
                         onError={(event) => {
                           event.target.style.display = 'none'
                           const parent = event.target.parentNode
-                          parent.innerHTML = '<i class="fas fa-mobile-alt" style="color:#33FFCC;font-size:22px"></i>'
+                          parent.innerHTML = '<i class="fas fa-mobile-alt" style="color:#85C9CB;font-size:22px"></i>'
                         }}
                       />
                     ) : (
-                      <i className='fas fa-mobile-alt' style={{ color: '#33FFCC', fontSize: '22px' }}></i>
+                      <i className='fas fa-mobile-alt' style={{ color: '#85C9CB', fontSize: '22px' }}></i>
                     )}
                   </div>
                   <div style={S.cardTitle}>{item.name}</div>
@@ -683,7 +683,7 @@ const HomeScreen = ({ match, location }) => {
                   style={S.card}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.transform = 'translateY(-4px)'
-                    e.currentTarget.style.borderColor = 'rgba(51,255,204,0.2)'
+                    e.currentTarget.style.borderColor = 'rgba(133,201,203,0.2)'
                     e.currentTarget.style.boxShadow = '0 16px 40px rgba(0,0,0,0.3)'
                   }}
                   onMouseLeave={(e) => {
@@ -713,7 +713,7 @@ const HomeScreen = ({ match, location }) => {
 
           {/* ══════ TICKER ══════ */}
           <div style={S.ticker}>
-            <span style={{ color: '#33FFCC', fontWeight: 900, fontSize: 14, flexShrink: 0 }}>✦</span>
+            <span style={{ color: '#85C9CB', fontWeight: 900, fontSize: 14, flexShrink: 0 }}>✦</span>
             <div style={{ overflow: 'hidden' }}>
               <div style={S.tickerTrack} className='tickerTrack'>
                 {[...TICKER, ...TICKER].map((item, i) => (
@@ -767,11 +767,11 @@ const HomeScreen = ({ match, location }) => {
               style={S.btnPrimary}
               onMouseEnter={(e) => {
                 e.currentTarget.style.transform = 'translateY(-2px)'
-                e.currentTarget.style.boxShadow = '0 12px 32px rgba(51,255,204,0.35)'
+                e.currentTarget.style.boxShadow = '0 12px 32px rgba(133,201,203,0.35)'
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.transform = 'translateY(0)'
-                e.currentTarget.style.boxShadow = '0 8px 24px rgba(51,255,204,0.25)'
+                e.currentTarget.style.boxShadow = '0 8px 24px rgba(133,201,203,0.25)'
               }}
             >
               Xem tất cả sản phẩm

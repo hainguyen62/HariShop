@@ -53,13 +53,13 @@ const WarrantyCheckScreen = () => {
   return (
     <div style={{ maxWidth: 640, margin: '0 auto' }}>
       <h2 style={{ color: '#ffffff', fontWeight: 700, marginBottom: 8 }}>
-        <i className='fas fa-shield-alt me-2' style={{ color: '#33FFCC' }}></i>
+        <i className='fas fa-shield-alt me-2' style={{ color: '#85C9CB' }}></i>
         Tra cứu bảo hành
       </h2>
       <p style={{ color: '#b8bcc8', fontSize: 14, marginBottom: 24 }}>
         Nhập mã đơn hàng (dạng HSO-IP15-BLACK-00007-261005, xem trong trang chi tiết đơn hàng hoặc email xác nhận) và số điện thoại đã dùng khi đặt hàng để kiểm tra thời hạn bảo hành.
         {' '}
-        <Link to='/chinh-sach-bao-hanh' style={{ color: '#33FFCC' }}>Xem chính sách bảo hành đầy đủ →</Link>
+        <Link to='/chinh-sach-bao-hanh' style={{ color: '#85C9CB' }}>Xem chính sách bảo hành đầy đủ →</Link>
       </p>
 
       <form onSubmit={handleSubmit} style={{
@@ -105,7 +105,7 @@ const WarrantyCheckScreen = () => {
           type='submit'
           disabled={loading}
           style={{
-            width: '100%', background: '#33FFCC', border: 'none', borderRadius: 10,
+            width: '100%', background: '#85C9CB', border: 'none', borderRadius: 10,
             padding: '12px 24px', color: '#0f0f23', fontWeight: 700, fontSize: 14,
             cursor: loading ? 'not-allowed' : 'pointer', opacity: loading ? 0.7 : 1,
           }}

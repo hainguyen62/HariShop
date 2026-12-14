@@ -170,7 +170,7 @@ const AddressBookScreen = ({ history }) => {
   const inputStyle = {
     width: '100%',
     background: '#0f0f23',
-    border: '1px solid rgba(51,255,204,0.4)',
+    border: '1px solid rgba(133,201,203,0.4)',
     borderRadius: '8px',
     padding: '10px 14px',
     color: '#ffffff',
@@ -189,7 +189,7 @@ const AddressBookScreen = ({ history }) => {
   const cardStyle = {
     background: '#1a1a2e',
     borderRadius: '16px',
-    border: '1px solid rgba(51,255,204,0.15)',
+    border: '1px solid rgba(133,201,203,0.15)',
     padding: '20px',
     marginBottom: '16px',
   }
@@ -198,13 +198,13 @@ const AddressBookScreen = ({ history }) => {
     <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '28px' }}>
         <h2 style={{ color: '#ffffff', fontWeight: '700', margin: 0, fontSize: '1.6rem' }}>
-          <i className='fas fa-map-marker-alt me-2' style={{ color: '#33FFCC' }}></i>
+          <i className='fas fa-map-marker-alt me-2' style={{ color: '#85C9CB' }}></i>
           Danh Sách địa chỉ
         </h2>
         <button
           onClick={() => setShowForm(!showForm)}
           style={{
-            background: '#33FFCC', border: 'none', borderRadius: '10px',
+            background: '#85C9CB', border: 'none', borderRadius: '10px',
             padding: '10px 20px', color: '#0f0f23',
             fontWeight: '700', fontSize: '14px', cursor: 'pointer',
           }}
@@ -237,8 +237,8 @@ const AddressBookScreen = ({ history }) => {
         <div key={addr._id} style={{
           ...cardStyle,
           border: addr.isDefault
-            ? '1px solid rgba(51,255,204,0.5)'
-            : '1px solid rgba(51,255,204,0.15)',
+            ? '1px solid rgba(133,201,203,0.5)'
+            : '1px solid rgba(133,201,203,0.15)',
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px' }}>
             <div style={{ flex: 1 }}>
@@ -251,9 +251,9 @@ const AddressBookScreen = ({ history }) => {
                 </span>
                 {addr.isDefault && (
                   <span style={{
-                    background: 'rgba(51,255,204,0.15)',
-                    color: '#33FFCC',
-                    border: '1px solid #33FFCC',
+                    background: 'rgba(133,201,203,0.15)',
+                    color: '#85C9CB',
+                    border: '1px solid #85C9CB',
                     borderRadius: '20px',
                     padding: '2px 12px',
                     fontSize: '12px',
@@ -274,8 +274,8 @@ const AddressBookScreen = ({ history }) => {
                   onClick={() => { dispatch(setDefaultAddress(addr._id)); dispatch({ type: 'ADDRESS_RESET' }); }}
                   style={{
                     background: 'transparent',
-                    border: '1px solid #33FFCC',
-                    color: '#33FFCC',
+                    border: '1px solid #85C9CB',
+                    color: '#85C9CB',
                     borderRadius: '8px',
                     padding: '6px 14px',
                     fontSize: '13px',
@@ -309,11 +309,11 @@ const AddressBookScreen = ({ history }) => {
         <div style={{
           background: '#1a1a2e',
           borderRadius: '16px',
-          border: '1px solid rgba(51,255,204,0.35)',
+          border: '1px solid rgba(133,201,203,0.35)',
           padding: '28px',
           marginTop: '8px',
         }}>
-          <h5 style={{ color: '#33FFCC', fontWeight: '700', marginBottom: '24px' }}>
+          <h5 style={{ color: '#85C9CB', fontWeight: '700', marginBottom: '24px' }}>
             <i className='fas fa-plus-circle me-2'></i>Thêm địa chỉ mới
           </h5>
 
@@ -364,7 +364,7 @@ const AddressBookScreen = ({ history }) => {
               <div>
                 <label style={labelStyle}>
                   Phường/xã/đặc khu *
-                  {loadingWards && <Spinner animation="border" size="sm" className="ms-2" style={{color: '#33FFCC'}}/>}
+                  {loadingWards && <Spinner animation="border" size="sm" className="ms-2" style={{color: '#85C9CB'}}/>}
                 </label>
                 <select style={inputStyle} value={selectedCombinedWard ? JSON.stringify(selectedCombinedWard) : ''} onChange={handleCombinedWardChange} disabled={!provinceObj || loadingWards}>
                   <option value="">{loadingWards ? 'Đang tải khu vực...' : 'Chọn Phường/Xã'}</option>
@@ -396,7 +396,7 @@ const AddressBookScreen = ({ history }) => {
                 id='isDefault'
                 checked={isDefault}
                 onChange={(e) => setIsDefault(e.target.checked)}
-                style={{ width: '16px', height: '16px', accentColor: '#33FFCC', cursor: 'pointer' }}
+                style={{ width: '16px', height: '16px', accentColor: '#85C9CB', cursor: 'pointer' }}
               />
               <label htmlFor='isDefault' style={{ color: '#b8bcc8', fontSize: '14px', cursor: 'pointer' }}>
                 Đặt làm địa chỉ mặc định
@@ -405,7 +405,7 @@ const AddressBookScreen = ({ history }) => {
 
             <div style={{ display: 'flex', gap: '12px' }}>
               <button type='submit' style={{
-                background: '#33FFCC', border: 'none', borderRadius: '10px',
+                background: '#85C9CB', border: 'none', borderRadius: '10px',
                 padding: '12px 28px', color: '#0f0f23',
                 fontWeight: '700', fontSize: '15px', cursor: 'pointer',
               }}>

@@ -5,7 +5,7 @@ const inputStyle = {
   width: '100%',
   background: '#0f0f23',
   color: '#eef0f7',
-  border: '1px solid rgba(51,255,204,0.3)',
+  border: '1px solid rgba(133,201,203,0.3)',
   borderRadius: 8,
   padding: '7px 10px',
   fontSize: 13,
@@ -13,8 +13,8 @@ const inputStyle = {
 const labelStyle = { color: '#b8bcc8', fontSize: 12, marginBottom: 3, display: 'block' }
 const linkBtn = {
   background: 'transparent',
-  border: '1px solid rgba(51,255,204,0.35)',
-  color: '#33FFCC',
+  border: '1px solid rgba(133,201,203,0.35)',
+  color: '#85C9CB',
   borderRadius: 8,
   padding: '6px 12px',
   fontSize: 12,
@@ -89,11 +89,11 @@ const ListFilterBar = ({ fields, values, defaults, onApply, pairs = [], quickDat
   return (
     <form
       onSubmit={apply}
-      style={{ background: '#1a1a2e', border: '1px solid rgba(51,255,204,0.15)', borderRadius: 12, padding: 14, marginBottom: 16 }}
+      style={{ background: '#1a1a2e', border: '1px solid rgba(133,201,203,0.15)', borderRadius: 12, padding: 14, marginBottom: 16 }}
     >
       <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'flex-end' }}>
         {basic.map(renderField)}
-        <button type='submit' style={{ ...linkBtn, background: '#33FFCC', color: '#0f0f23', fontWeight: 700 }}>
+        <button type='submit' style={{ ...linkBtn, background: '#85C9CB', color: '#0f0f23', fontWeight: 700 }}>
           <i className='fas fa-search me-1'></i>Lọc
         </button>
         {advanced.length > 0 && (

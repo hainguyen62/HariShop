@@ -178,7 +178,7 @@ const DELIVERY_LABELS = {
 const sectionStyle = {
   background: '#1a1a2e',
   borderRadius: '16px',
-  border: '1px solid rgba(51,255,204,0.15)',
+  border: '1px solid rgba(133,201,203,0.15)',
   padding: '24px',
   marginBottom: '20px',
 }
@@ -186,7 +186,7 @@ const sectionStyle = {
 const labelStyle = { color: '#b8bcc8', fontSize: '13px', marginBottom: '4px' }
 const valueStyle = { color: '#ffffff', fontWeight: '600', fontSize: '15px' }
 
-const StatusBadge = ({ children, color = '#33FFCC' }) => (
+const StatusBadge = ({ children, color = '#85C9CB' }) => (
   <span style={{
     display: 'inline-flex', alignItems: 'center', gap: '6px',
     background: `${color}18`, border: `1px solid ${color}`,
@@ -203,11 +203,11 @@ const GHN_STATUS_LABEL = {
   picking: { label: 'Đang lấy hàng', color: '#ffd166', icon: 'fas fa-truck' },
   cancel: { label: 'Đã hủy', color: '#ff6b6b', icon: 'fas fa-times-circle' },
   money_collect_picking: { label: 'Đang thu tiền khi lấy', color: '#ffd166', icon: 'fas fa-money-bill' },
-  picked: { label: 'Đã lấy hàng', color: '#33FFCC', icon: 'fas fa-check' },
+  picked: { label: 'Đã lấy hàng', color: '#85C9CB', icon: 'fas fa-check' },
   storing: { label: 'Đang lưu kho', color: '#b8bcc8', icon: 'fas fa-warehouse' },
-  transporting: { label: 'Đang vận chuyển', color: '#33FFCC', icon: 'fas fa-shipping-fast' },
+  transporting: { label: 'Đang vận chuyển', color: '#85C9CB', icon: 'fas fa-shipping-fast' },
   sorting: { label: 'Đang phân loại', color: '#b8bcc8', icon: 'fas fa-sort' },
-  delivering: { label: 'Đang giao hàng', color: '#33FFCC', icon: 'fas fa-truck' },
+  delivering: { label: 'Đang giao hàng', color: '#85C9CB', icon: 'fas fa-truck' },
   money_collect_delivering: { label: 'Đang thu tiền khi giao', color: '#ffd166', icon: 'fas fa-money-bill' },
   delivered: { label: 'Đã giao hàng', color: '#4cdb80', icon: 'fas fa-check-circle' },
   delivery_fail: { label: 'Giao thất bại', color: '#ff6b6b', icon: 'fas fa-times' },
@@ -268,7 +268,7 @@ const OrderTimeline = ({ order, isAdmin }) => {
 
   return (
     <div style={sectionStyle}>
-      <h5 style={{ color: '#33FFCC', fontWeight: '700', marginBottom: '20px' }}>
+      <h5 style={{ color: '#85C9CB', fontWeight: '700', marginBottom: '20px' }}>
         <i className='fas fa-stream me-2'></i>Trạng thái đơn hàng
       </h5>
 
@@ -279,8 +279,8 @@ const OrderTimeline = ({ order, isAdmin }) => {
           const isCurrent = !isBranch && i === currentIndex
           const eventInfo = historyMap[step.key]
 
-          const dotColor = isCurrent ? '#33FFCC' : isDone ? '#4cdb80' : '#3a3a55'
-          const textColor = isCurrent ? '#33FFCC' : isDone ? '#eef0f7' : '#6b7085'
+          const dotColor = isCurrent ? '#85C9CB' : isDone ? '#4cdb80' : '#3a3a55'
+          const textColor = isCurrent ? '#85C9CB' : isDone ? '#eef0f7' : '#6b7085'
 
           return (
             <div key={step.key} style={{ display: 'flex', gap: '16px', position: 'relative' }}>
@@ -288,11 +288,11 @@ const OrderTimeline = ({ order, isAdmin }) => {
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '32px' }}>
                 <div style={{
                   width: '32px', height: '32px', borderRadius: '50%',
-                  background: isCurrent ? 'rgba(51,255,204,0.15)' : isDone ? 'rgba(76,219,128,0.12)' : 'rgba(255,255,255,0.03)',
+                  background: isCurrent ? 'rgba(133,201,203,0.15)' : isDone ? 'rgba(76,219,128,0.12)' : 'rgba(255,255,255,0.03)',
                   border: `2px solid ${dotColor}`,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   flexShrink: 0, zIndex: 1,
-                  boxShadow: isCurrent ? '0 0 0 4px rgba(51,255,204,0.15)' : 'none',
+                  boxShadow: isCurrent ? '0 0 0 4px rgba(133,201,203,0.15)' : 'none',
                 }}>
                   <i className={step.icon} style={{ fontSize: '13px', color: dotColor }}></i>
                 </div>
@@ -312,7 +312,7 @@ const OrderTimeline = ({ order, isAdmin }) => {
                   {isCurrent && (
                     <span style={{
                       marginLeft: '8px', fontSize: '11px', color: '#0f0f23',
-                      background: '#33FFCC', padding: '2px 8px', borderRadius: '10px', fontWeight: '700',
+                      background: '#85C9CB', padding: '2px 8px', borderRadius: '10px', fontWeight: '700',
                     }}>
                       Hiện tại
                     </span>
@@ -357,7 +357,7 @@ const OrderTimeline = ({ order, isAdmin }) => {
       {isAdmin && (
         <div style={{
           marginTop: '20px', paddingTop: '20px',
-          borderTop: '1px dashed rgba(51,255,204,0.25)',
+          borderTop: '1px dashed rgba(133,201,203,0.25)',
         }}>
           <div style={{ color: '#b8bcc8', fontSize: '13px', marginBottom: '8px' }}>
             <i className='fas fa-user-shield me-2'></i>Admin — Cập nhật trạng thái thủ công
@@ -369,7 +369,7 @@ const OrderTimeline = ({ order, isAdmin }) => {
               onChange={(e) => setSelectedStatus(e.target.value)}
               style={{
                 background: '#0f0f23', color: '#ffffff',
-                border: '1px solid rgba(51,255,204,0.4)', borderRadius: '8px',
+                border: '1px solid rgba(133,201,203,0.4)', borderRadius: '8px',
                 padding: '8px 12px', fontSize: '13px', minWidth: '180px',
               }}
             >
@@ -385,7 +385,7 @@ const OrderTimeline = ({ order, isAdmin }) => {
               onChange={(e) => setNote(e.target.value)}
               style={{
                 flex: 1, minWidth: '160px', background: '#0f0f23', color: '#ffffff',
-                border: '1px solid rgba(51,255,204,0.4)', borderRadius: '8px',
+                border: '1px solid rgba(133,201,203,0.4)', borderRadius: '8px',
                 padding: '8px 12px', fontSize: '13px', outline: 'none',
               }}
             />
@@ -393,7 +393,7 @@ const OrderTimeline = ({ order, isAdmin }) => {
               onClick={submitStatusHandler}
               disabled={!selectedStatus || loadingStatus}
               style={{
-                background: !selectedStatus || loadingStatus ? '#3a3a55' : '#33FFCC',
+                background: !selectedStatus || loadingStatus ? '#3a3a55' : '#85C9CB',
                 border: 'none', borderRadius: '8px', padding: '8px 18px',
                 color: !selectedStatus || loadingStatus ? '#8a8fa3' : '#0f0f23',
                 fontWeight: '700', fontSize: '13px',
@@ -432,15 +432,15 @@ const TrackingSection = ({ orderId }) => {
   return (
     <div style={sectionStyle}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: expanded ? '20px' : '0' }}>
-        <h5 style={{ color: '#33FFCC', fontWeight: '700', margin: 0 }}>
+        <h5 style={{ color: '#85C9CB', fontWeight: '700', margin: 0 }}>
           <i className='fas fa-route me-2'></i>Theo dõi vận chuyển
         </h5>
         <button
           onClick={handleTrack}
           disabled={loading}
           style={{
-            background: 'transparent', border: '1px solid #33FFCC',
-            color: '#33FFCC', borderRadius: '8px',
+            background: 'transparent', border: '1px solid #85C9CB',
+            color: '#85C9CB', borderRadius: '8px',
             padding: '6px 16px', fontSize: '13px', cursor: loading ? 'not-allowed' : 'pointer',
             opacity: loading ? 0.7 : 1,
           }}
@@ -463,14 +463,14 @@ const TrackingSection = ({ orderId }) => {
       {trackingData?.available && (
         <div style={{ marginTop: '4px' }}>
           <div style={{
-            background: 'rgba(51,255,204,0.06)', borderRadius: '10px',
-            padding: '12px 16px', border: '1px solid rgba(51,255,204,0.2)',
+            background: 'rgba(133,201,203,0.06)', borderRadius: '10px',
+            padding: '12px 16px', border: '1px solid rgba(133,201,203,0.2)',
             display: 'flex', justifyContent: 'space-between', alignItems: 'center',
             marginBottom: '16px', flexWrap: 'wrap', gap: '8px',
           }}>
             <div>
               <div style={labelStyle}>Mã vận đơn GHN</div>
-              <div style={{ color: '#33FFCC', fontWeight: '700', fontSize: '16px', letterSpacing: '1px' }}>
+              <div style={{ color: '#85C9CB', fontWeight: '700', fontSize: '16px', letterSpacing: '1px' }}>
                 {trackingData.orderCode}
               </div>
             </div>
@@ -482,8 +482,8 @@ const TrackingSection = ({ orderId }) => {
             )}
             {trackingData.trackingUrl && (
               <a href={trackingData.trackingUrl} target='_blank' rel='noreferrer' style={{
-                color: '#33FFCC', fontSize: '13px', textDecoration: 'none',
-                border: '1px solid rgba(51,255,204,0.4)', borderRadius: '8px',
+                color: '#85C9CB', fontSize: '13px', textDecoration: 'none',
+                border: '1px solid rgba(133,201,203,0.4)', borderRadius: '8px',
                 padding: '4px 12px',
               }}>
                 <i className='fas fa-external-link-alt me-1'></i>GHN Tracking
@@ -500,7 +500,7 @@ const TrackingSection = ({ orderId }) => {
                 <div style={{
                   position: 'absolute', left: '7px', top: '8px',
                   width: '2px', bottom: '8px',
-                  background: 'rgba(51,255,204,0.2)',
+                  background: 'rgba(133,201,203,0.2)',
                 }}></div>
                 {trackingData.events.map((event, idx) => {
                   const st = getGHNStatus(event.status)
@@ -509,12 +509,12 @@ const TrackingSection = ({ orderId }) => {
                       <div style={{
                         position: 'absolute', left: '-17px', top: '4px',
                         width: '10px', height: '10px', borderRadius: '50%',
-                        background: idx === 0 ? st.color : 'rgba(51,255,204,0.3)',
-                        border: `2px solid ${idx === 0 ? st.color : 'rgba(51,255,204,0.2)'}`,
+                        background: idx === 0 ? st.color : 'rgba(133,201,203,0.3)',
+                        border: `2px solid ${idx === 0 ? st.color : 'rgba(133,201,203,0.2)'}`,
                       }}></div>
                       <div style={{
-                        background: idx === 0 ? 'rgba(51,255,204,0.06)' : 'rgba(255,255,255,0.02)',
-                        border: `1px solid ${idx === 0 ? 'rgba(51,255,204,0.2)' : 'rgba(255,255,255,0.06)'}`,
+                        background: idx === 0 ? 'rgba(133,201,203,0.06)' : 'rgba(255,255,255,0.02)',
+                        border: `1px solid ${idx === 0 ? 'rgba(133,201,203,0.2)' : 'rgba(255,255,255,0.06)'}`,
                         borderRadius: '10px', padding: '10px 14px',
                       }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '6px' }}>
@@ -546,13 +546,13 @@ const TrackingSection = ({ orderId }) => {
 
           {trackingData.estimatedDelivery && (
             <div style={{
-              marginTop: '12px', background: 'rgba(51,255,204,0.06)',
+              marginTop: '12px', background: 'rgba(133,201,203,0.06)',
               borderRadius: '10px', padding: '10px 14px',
-              border: '1px solid rgba(51,255,204,0.15)',
+              border: '1px solid rgba(133,201,203,0.15)',
             }}>
               <span style={{ color: '#b8bcc8', fontSize: '13px' }}>
-                <i className='fas fa-calendar-check me-2' style={{ color: '#33FFCC' }}></i>
-                Dự kiến giao: <strong style={{ color: '#33FFCC' }}>
+                <i className='fas fa-calendar-check me-2' style={{ color: '#85C9CB' }}></i>
+                Dự kiến giao: <strong style={{ color: '#85C9CB' }}>
                   {new Date(trackingData.estimatedDelivery).toLocaleDateString('vi-VN')}
                 </strong>
               </span>
@@ -589,8 +589,8 @@ const SepayQRSection = ({ order }) => {
   const qrUrl = buildVietQRUrl(order.totalPrice, order.transferContent)
 
   return (
-    <div style={{ ...sectionStyle, border: '1px solid rgba(51,255,204,0.4)' }}>
-      <h5 style={{ color: '#33FFCC', fontWeight: '700', marginBottom: '16px' }}>
+    <div style={{ ...sectionStyle, border: '1px solid rgba(133,201,203,0.4)' }}>
+      <h5 style={{ color: '#85C9CB', fontWeight: '700', marginBottom: '16px' }}>
         <i className='fas fa-qrcode me-2'></i>Quét mã thanh toán
       </h5>
 
@@ -644,8 +644,8 @@ const SepayQRSection = ({ order }) => {
         marginTop: '12px', display: 'flex', alignItems: 'center',
         justifyContent: 'center', gap: '8px', color: '#b8bcc8', fontSize: '13px',
       }}>
-        <i className='fas fa-spinner fa-spin' style={{ color: '#33FFCC' }}></i>
-        Tự động kiểm tra thanh toán sau <strong style={{ color: '#33FFCC' }}>{countdown}s</strong>
+        <i className='fas fa-spinner fa-spin' style={{ color: '#85C9CB' }}></i>
+        Tự động kiểm tra thanh toán sau <strong style={{ color: '#85C9CB' }}>{countdown}s</strong>
       </div>
     </div>
   )
@@ -954,14 +954,14 @@ const OrderScreen = ({ match, history }) => {
     <div>
       <div style={{ marginBottom: '28px', display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
         <Link to='/myorders' style={{
-          color: '#33FFCC', textDecoration: 'none',
-          border: '1px solid #33FFCC', borderRadius: '8px',
+          color: '#85C9CB', textDecoration: 'none',
+          border: '1px solid #85C9CB', borderRadius: '8px',
           padding: '6px 16px', fontSize: '14px',
         }}>
           <i className='fas fa-arrow-left me-2'></i>Đơn của tôi
         </Link>
         <h2 style={{ color: '#ffffff', fontWeight: '700', margin: 0, fontSize: '1.4rem' }}>
-          <i className='fas fa-receipt me-2' style={{ color: '#33FFCC' }}></i>
+          <i className='fas fa-receipt me-2' style={{ color: '#85C9CB' }}></i>
           Chi tiết đơn hàng
         </h2>
         <span style={{ color: '#b8bcc8', fontSize: '13px', marginLeft: 'auto' }}>{order.orderCode || `#${order._id}`}</span>
@@ -995,7 +995,7 @@ const OrderScreen = ({ match, history }) => {
           <StatusBadge color='#ffd166'><i className='fas fa-hourglass-half'></i> Đang chờ duyệt hủy</StatusBadge>
         )}
         {order.ghnOrderCode && (
-          <StatusBadge color='#33FFCC'>
+          <StatusBadge color='#85C9CB'>
             <i className='fas fa-shipping-fast'></i> GHN: {order.ghnOrderCode}
           </StatusBadge>
         )}
@@ -1008,10 +1008,10 @@ const OrderScreen = ({ match, history }) => {
         <Col lg={8}>
           {/* ĐỊA CHỈ */}
           <div style={sectionStyle}>
-            <h5 style={{ color: '#33FFCC', fontWeight: '700', marginBottom: '16px' }}>
+            <h5 style={{ color: '#85C9CB', fontWeight: '700', marginBottom: '16px' }}>
               <i className='fas fa-map-marker-alt me-2'></i>Địa chỉ giao hàng
             </h5>
-            <div style={{ background: 'rgba(51,255,204,0.06)', borderRadius: '12px', padding: '16px', border: '1px solid rgba(51,255,204,0.2)' }}>
+            <div style={{ background: 'rgba(133,201,203,0.06)', borderRadius: '12px', padding: '16px', border: '1px solid rgba(133,201,203,0.2)' }}>
               <div style={{ display: 'flex', gap: '24px', flexWrap: 'wrap' }}>
                 <div>
                   <div style={labelStyle}>Họ tên</div>
@@ -1041,7 +1041,7 @@ const OrderScreen = ({ match, history }) => {
 
           {/* SẢN PHẨM */}
           <div style={sectionStyle}>
-            <h5 style={{ color: '#33FFCC', fontWeight: '700', marginBottom: '16px' }}>
+            <h5 style={{ color: '#85C9CB', fontWeight: '700', marginBottom: '16px' }}>
               <i className='fas fa-box me-2'></i>Sản phẩm ({order.orderItems.length})
             </h5>
             {order.orderItems.map((item, index) => (
@@ -1052,7 +1052,7 @@ const OrderScreen = ({ match, history }) => {
                 <img src={item.image} alt={item.name} style={{
                   width: '70px', height: '70px', objectFit: 'contain',
                   background: '#0f0f23', borderRadius: '10px', padding: '6px',
-                  border: '1px solid rgba(51,255,204,0.15)', flexShrink: 0,
+                  border: '1px solid rgba(133,201,203,0.15)', flexShrink: 0,
                 }} />
                 <div style={{ flex: 1 }}>
                   <Link to={`/product/${item.product}`} style={{ color: '#ffffff', fontWeight: '600', fontSize: '14px', textDecoration: 'none' }}>
@@ -1065,10 +1065,10 @@ const OrderScreen = ({ match, history }) => {
                   ))}
                 </div>
                 <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                  <div style={{ color: '#33FFCC', fontWeight: '700', fontSize: '15px' }}>{(item.qty * item.price).toLocaleString('vi-VN')}đ</div>
+                  <div style={{ color: '#85C9CB', fontWeight: '700', fontSize: '15px' }}>{(item.qty * item.price).toLocaleString('vi-VN')}đ</div>
                   <div style={{ color: '#b8bcc8', fontSize: '12px' }}>{item.price.toLocaleString('vi-VN')}đ / cái</div>
                   {order.isDelivered && !order.isCancelled && userInfo && !userInfo.isAdmin && (
-                    <Link to={`/doi-tra/${order._id}?item=${index}`} style={{ display: 'inline-block', marginTop: '8px', background: '#33FFCC', color: '#0f0f23', borderRadius: '8px', padding: '6px 12px', fontSize: '12px', fontWeight: '700', textDecoration: 'none', whiteSpace: 'nowrap' }}>
+                    <Link to={`/doi-tra/${order._id}?item=${index}`} style={{ display: 'inline-block', marginTop: '8px', background: '#85C9CB', color: '#0f0f23', borderRadius: '8px', padding: '6px 12px', fontSize: '12px', fontWeight: '700', textDecoration: 'none', whiteSpace: 'nowrap' }}>
                       <i className='fas fa-undo me-1'></i>Đổi trả hoặc bảo hành
                     </Link>
                   )}
@@ -1079,11 +1079,11 @@ const OrderScreen = ({ match, history }) => {
 
           {/* THANH TOÁN */}
           <div style={sectionStyle}>
-            <h5 style={{ color: '#33FFCC', fontWeight: '700', marginBottom: '16px' }}>
+            <h5 style={{ color: '#85C9CB', fontWeight: '700', marginBottom: '16px' }}>
               <i className='fas fa-credit-card me-2'></i>Phương thức thanh toán
             </h5>
-            <div style={{ background: 'rgba(51,255,204,0.06)', borderRadius: '12px', padding: '14px 16px', border: '1px solid rgba(51,255,204,0.2)', display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-              <i className={PAYMENT_ICONS[order.paymentMethod] || 'fas fa-credit-card'} style={{ color: '#33FFCC', fontSize: '18px', width: '24px' }}></i>
+            <div style={{ background: 'rgba(133,201,203,0.06)', borderRadius: '12px', padding: '14px 16px', border: '1px solid rgba(133,201,203,0.2)', display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+              <i className={PAYMENT_ICONS[order.paymentMethod] || 'fas fa-credit-card'} style={{ color: '#85C9CB', fontSize: '18px', width: '24px' }}></i>
               <span style={{ color: '#ffffff', fontWeight: '600' }}>{PAYMENT_LABELS[order.paymentMethod] || order.paymentMethod}</span>
               {order.shippingProvider && (
                 <span style={{ color: '#b8bcc8', fontSize: '13px', marginLeft: '8px' }}>
@@ -1162,10 +1162,10 @@ const OrderScreen = ({ match, history }) => {
           {/* VẬN CHUYỂN */}
           {order.deliveryMethod && (
             <div style={sectionStyle}>
-              <h5 style={{ color: '#33FFCC', fontWeight: '700', marginBottom: '16px' }}>
+              <h5 style={{ color: '#85C9CB', fontWeight: '700', marginBottom: '16px' }}>
                 <i className='fas fa-truck me-2'></i>Phương thức vận chuyển
               </h5>
-              <div style={{ background: 'rgba(51,255,204,0.06)', borderRadius: '12px', padding: '14px 16px', border: '1px solid rgba(51,255,204,0.2)' }}>
+              <div style={{ background: 'rgba(133,201,203,0.06)', borderRadius: '12px', padding: '14px 16px', border: '1px solid rgba(133,201,203,0.2)' }}>
                 <span style={{ color: '#ffffff', fontWeight: '600' }}>
                   {carrierLabel(order.shippingProvider) || DELIVERY_LABELS[order.deliveryMethod] || order.deliveryMethod}
                   {order.shippingServiceName ? ` - ${order.shippingServiceName}` : ''}
@@ -1177,7 +1177,7 @@ const OrderScreen = ({ match, history }) => {
                 )}
                 {order.shippingEtaDate && (
                   <div style={{ color: '#b8bcc8', fontSize: '13px', marginTop: '6px' }}>
-                    <i className='fas fa-calendar-check me-1' style={{ color: '#33FFCC' }}></i>
+                    <i className='fas fa-calendar-check me-1' style={{ color: '#85C9CB' }}></i>
                     Dự kiến: {new Date(order.shippingEtaDate).toLocaleDateString('vi-VN')}
                   </div>
                 )}
@@ -1193,7 +1193,7 @@ const OrderScreen = ({ match, history }) => {
           {/* LỜI NHẮN */}
           {order.shopMessage && (
             <div style={sectionStyle}>
-              <h5 style={{ color: '#33FFCC', fontWeight: '700', marginBottom: '12px' }}>
+              <h5 style={{ color: '#85C9CB', fontWeight: '700', marginBottom: '12px' }}>
                 <i className='fas fa-comment-dots me-2'></i>Lời nhắn
               </h5>
               <div style={{ background: 'rgba(255,255,255,0.03)', borderRadius: '10px', padding: '12px 16px', border: '1px solid rgba(255,255,255,0.08)', color: '#b8bcc8', fontSize: '14px', fontStyle: 'italic' }}>
@@ -1233,21 +1233,21 @@ const OrderScreen = ({ match, history }) => {
           {/* Phiếu bán hàng nội bộ, khách tải PDF; admin tải và gửi qua email */}
           {(isOwner || userInfo?.isAdmin) && canIssueInvoice() && (
             <div style={sectionStyle}>
-              <h5 style={{ color: '#33FFCC', fontWeight: '700', marginBottom: '16px' }}>
+              <h5 style={{ color: '#85C9CB', fontWeight: '700', marginBottom: '16px' }}>
                 <i className='fas fa-file-invoice me-2'></i>Phiếu bán hàng
               </h5>
               {invoiceMessage && <Message variant={invoiceMessage.variant}>{invoiceMessage.text}</Message>}
               <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                 <button
                   onClick={downloadInvoiceHandler} disabled={invoiceBusy !== ''}
-                  style={{ background: 'transparent', border: '1px solid #33FFCC', color: '#33FFCC', borderRadius: '10px', padding: '10px 22px', fontSize: '14px', fontWeight: '600', cursor: invoiceBusy ? 'wait' : 'pointer', opacity: invoiceBusy ? 0.6 : 1 }}
+                  style={{ background: 'transparent', border: '1px solid #85C9CB', color: '#85C9CB', borderRadius: '10px', padding: '10px 22px', fontSize: '14px', fontWeight: '600', cursor: invoiceBusy ? 'wait' : 'pointer', opacity: invoiceBusy ? 0.6 : 1 }}
                 >
                   <i className='fas fa-download me-2'></i>{invoiceBusy === 'download' ? 'Đang tạo...' : 'Tải phiếu bán hàng PDF'}
                 </button>
                 {userInfo?.isAdmin && (
                   <button
                     onClick={sendInvoiceHandler} disabled={invoiceBusy !== ''}
-                    style={{ background: '#33FFCC', border: 'none', color: '#0f0f23', borderRadius: '10px', padding: '10px 22px', fontSize: '14px', fontWeight: '700', cursor: invoiceBusy ? 'wait' : 'pointer', opacity: invoiceBusy ? 0.6 : 1 }}
+                    style={{ background: '#85C9CB', border: 'none', color: '#0f0f23', borderRadius: '10px', padding: '10px 22px', fontSize: '14px', fontWeight: '700', cursor: invoiceBusy ? 'wait' : 'pointer', opacity: invoiceBusy ? 0.6 : 1 }}
                   >
                     <i className='fas fa-envelope me-2'></i>{invoiceBusy === 'send' ? 'Đang gửi...' : 'Gửi phiếu bán hàng qua email'}
                   </button>
@@ -1286,7 +1286,7 @@ const OrderScreen = ({ match, history }) => {
               <button
                 onClick={unlockCodHandler}
                 disabled={loadingUnlockCod}
-                style={{ background: '#33FFCC', border: 'none', borderRadius: '8px', padding: '10px 20px', color: '#0f0f23', fontWeight: '700', fontSize: '14px', cursor: loadingUnlockCod ? 'not-allowed' : 'pointer', opacity: loadingUnlockCod ? 0.6 : 1 }}
+                style={{ background: '#85C9CB', border: 'none', borderRadius: '8px', padding: '10px 20px', color: '#0f0f23', fontWeight: '700', fontSize: '14px', cursor: loadingUnlockCod ? 'not-allowed' : 'pointer', opacity: loadingUnlockCod ? 0.6 : 1 }}
               >
                 <i className='fas fa-unlock me-2'></i>{loadingUnlockCod ? 'Đang mở khóa...' : 'Mở khóa COD'}
               </button>
@@ -1575,8 +1575,8 @@ const OrderScreen = ({ match, history }) => {
 
         {/* CỘT PHẢI */}
         <Col lg={4}>
-          <div style={{ background: '#1a1a2e', borderRadius: '16px', border: '1px solid rgba(51,255,204,0.35)', padding: '24px', position: 'sticky', top: '100px' }}>
-            <h5 style={{ color: '#33FFCC', fontWeight: '700', marginBottom: '20px' }}>
+          <div style={{ background: '#1a1a2e', borderRadius: '16px', border: '1px solid rgba(133,201,203,0.35)', padding: '24px', position: 'sticky', top: '100px' }}>
+            <h5 style={{ color: '#85C9CB', fontWeight: '700', marginBottom: '20px' }}>
               <i className='fas fa-calculator me-2'></i>Chi tiết thanh toán
             </h5>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px' }}>
@@ -1596,9 +1596,9 @@ const OrderScreen = ({ match, history }) => {
               </div>
             )}
             <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', margin: '16px 0' }}></div>
-            <div style={{ background: 'rgba(51,255,204,0.08)', border: '2px solid #33FFCC', borderRadius: '12px', padding: '16px', textAlign: 'center', marginBottom: '20px' }}>
+            <div style={{ background: 'rgba(133,201,203,0.08)', border: '2px solid #85C9CB', borderRadius: '12px', padding: '16px', textAlign: 'center', marginBottom: '20px' }}>
               <div style={{ color: '#b8bcc8', fontSize: '12px', marginBottom: '4px' }}>Tổng thanh toán</div>
-              <div style={{ color: '#33FFCC', fontSize: '1.8rem', fontWeight: '700' }}>{order.totalPrice?.toLocaleString('vi-VN')}đ</div>
+              <div style={{ color: '#85C9CB', fontSize: '1.8rem', fontWeight: '700' }}>{order.totalPrice?.toLocaleString('vi-VN')}đ</div>
             </div>
             <div style={{ background: 'rgba(255,255,255,0.03)', borderRadius: '10px', padding: '12px 16px', marginBottom: '16px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
@@ -1659,7 +1659,7 @@ const OrderScreen = ({ match, history }) => {
 
             {userInfo?.isAdmin && order.isPaid && !order.isDelivered && !order.isCancelled && (
               <button onClick={deliverHandler} disabled={loadingDeliver} style={{
-                width: '100%', background: '#33FFCC', border: 'none', borderRadius: '12px', padding: '14px',
+                width: '100%', background: '#85C9CB', border: 'none', borderRadius: '12px', padding: '14px',
                 color: '#0f0f23', fontWeight: '700', fontSize: '15px',
                 cursor: loadingDeliver ? 'not-allowed' : 'pointer', opacity: loadingDeliver ? 0.7 : 1,
               }}>

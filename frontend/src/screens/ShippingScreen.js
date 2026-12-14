@@ -205,7 +205,7 @@ const ShippingScreen = ({ history }) => {
 
   const selectStyle = {
     background: '#0f0f23',
-    border: '1px solid rgba(51,255,204,0.4)',
+    border: '1px solid rgba(133,201,203,0.4)',
     color: '#ffffff',
     borderRadius: '12px', 
     padding: '14px 16px',
@@ -216,7 +216,7 @@ const ShippingScreen = ({ history }) => {
     <FormContainer>
       <CheckoutSteps step1 step2 />
       <h1 style={{ color: '#ffffff', fontWeight: '700', marginBottom: '2rem' }}>
-        <i className='fas fa-shipping-fast me-3' style={{ color: '#33FFCC' }}></i>
+        <i className='fas fa-shipping-fast me-3' style={{ color: '#85C9CB' }}></i>
         Thông Tin Vận Chuyển
       </h1>
       <Form noValidate onSubmit={submitHandler}>
@@ -237,7 +237,7 @@ const ShippingScreen = ({ history }) => {
             <Form.Group controlId='wardCombined'>
               <Form.Label style={{ color: '#ffffff', fontWeight: '500' }}>
                 Phường/xã/đặc khu * 
-                {loadingWards && <Spinner animation="border" size="sm" className="ms-2" style={{color: '#33FFCC'}}/>}
+                {loadingWards && <Spinner animation="border" size="sm" className="ms-2" style={{color: '#85C9CB'}}/>}
               </Form.Label>
               <Form.Control as="select" style={selectStyle} value={selectedCombinedWard ? JSON.stringify(selectedCombinedWard) : ''} onChange={handleCombinedWardChange} disabled={!provinceObj || loadingWards}>
                 <option value="">{loadingWards ? 'Đang tải khu vực...' : 'Chọn Phường/Xã'}</option>
@@ -272,7 +272,7 @@ const ShippingScreen = ({ history }) => {
         </Form.Group>
 
         {loadingQuotes && (
-          <div className="d-flex align-items-center mb-3" style={{ color: '#33FFCC' }}>
+          <div className="d-flex align-items-center mb-3" style={{ color: '#85C9CB' }}>
             <Spinner animation="border" size="sm" className="me-2" />
             <span>Đang tự động lấy phí vận chuyển rẻ nhất...</span>
           </div>
@@ -280,13 +280,13 @@ const ShippingScreen = ({ history }) => {
 
         {quotes.length > 0 && selectedQuote && (
           <div style={{
-            background: 'rgba(51,255,204,0.05)',
-            border: '1px solid rgba(51,255,204,0.3)',
+            background: 'rgba(133,201,203,0.05)',
+            border: '1px solid rgba(133,201,203,0.3)',
             borderRadius: '12px',
             padding: '16px',
             marginBottom: '1.5rem'
           }}>
-            <h5 style={{ color: '#33FFCC', fontSize: '16px', fontWeight: '600' }}>
+            <h5 style={{ color: '#85C9CB', fontSize: '16px', fontWeight: '600' }}>
               <i className="fas fa-box me-2"></i>Dịch vụ giao hàng mặc định (Rẻ nhất)
             </h5>
             <div className="d-flex justify-content-between align-items-center mt-3">
@@ -294,14 +294,14 @@ const ShippingScreen = ({ history }) => {
                  <strong style={{color: '#fff', fontSize: '15px'}}>{selectedQuote.serviceName || selectedQuote.carrier.toUpperCase()}</strong>
                  <div style={{color: '#aaa', fontSize: '14px', marginTop: '4px'}}>Thời gian: {selectedQuote.etaLabel || 'Đang ước tính'}</div>
                </div>
-               <div style={{color: '#33FFCC', fontWeight: 'bold', fontSize: '18px'}}>
+               <div style={{color: '#85C9CB', fontWeight: 'bold', fontSize: '18px'}}>
                  {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(selectedQuote.fee)}
                </div>
             </div>
 
             {quotes.length > 1 && !showAllQuotes && (
               <div 
-                style={{color: '#33FFCC', cursor: 'pointer', fontSize: '14px', marginTop: '12px', textDecoration: 'underline'}}
+                style={{color: '#85C9CB', cursor: 'pointer', fontSize: '14px', marginTop: '12px', textDecoration: 'underline'}}
                 onClick={() => setShowAllQuotes(true)}
               >
                 Nhấn xem thông tin các đơn vị khác
@@ -317,8 +317,8 @@ const ShippingScreen = ({ history }) => {
                       display: 'flex', justifyContent: 'space-between', padding: '10px',
                       cursor: 'pointer',
                       borderRadius: '8px',
-                      border: selectedQuote === q ? '1px solid #33FFCC' : '1px solid transparent',
-                      background: selectedQuote === q ? 'rgba(51,255,204,0.1)' : 'transparent'
+                      border: selectedQuote === q ? '1px solid #85C9CB' : '1px solid transparent',
+                      background: selectedQuote === q ? 'rgba(133,201,203,0.1)' : 'transparent'
                     }}
                     onClick={() => setSelectedQuote(q)}
                   >
@@ -331,7 +331,7 @@ const ShippingScreen = ({ history }) => {
                        />
                        {q.serviceName || q.carrier.toUpperCase()}
                      </div>
-                     <span style={{color: '#33FFCC'}}>
+                     <span style={{color: '#85C9CB'}}>
                        {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(q.fee)}
                      </span>
                   </div>
@@ -360,7 +360,7 @@ const ShippingScreen = ({ history }) => {
           type='submit' 
           disabled={!!error || loadingQuotes}
           style={{
-            background: error ? '#666' : '#33FFCC',
+            background: error ? '#666' : '#85C9CB',
             border: 'none',
             color: '#0f0f23',
             fontWeight: '700',
@@ -368,7 +368,7 @@ const ShippingScreen = ({ history }) => {
             borderRadius: '12px',
             fontSize: '16px',
             width: '100%',
-            boxShadow: error ? 'none' : '0 4px 15px rgba(51,255,204,0.3)',
+            boxShadow: error ? 'none' : '0 4px 15px rgba(133,201,203,0.3)',
             marginTop: '1.5rem',
             opacity: (error || loadingQuotes) ? 0.7 : 1,
             cursor: (error || loadingQuotes) ? 'not-allowed' : 'pointer'

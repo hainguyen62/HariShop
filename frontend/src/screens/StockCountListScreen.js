@@ -13,7 +13,7 @@ import { fetchStockCounts } from '../actions/stockCountActions'
 
 const cardStyle = {
   background: '#1a1a2e',
-  border: '1px solid rgba(51,255,204,0.15)',
+  border: '1px solid rgba(133,201,203,0.15)',
   borderRadius: 16,
   padding: 20,
   marginBottom: 24,
@@ -174,13 +174,13 @@ const StockCountListScreen = ({ section = 'all' }) => {
 
       {section === 'all' && (
         <h2 style={{ color: '#ffffff', fontWeight: 700, marginBottom: 20 }}>
-          <i className='fas fa-clipboard-check me-2' style={{ color: '#33FFCC' }}></i>Kiểm kê kho
+          <i className='fas fa-clipboard-check me-2' style={{ color: '#85C9CB' }}></i>Kiểm kê kho
         </h2>
       )}
 
       {section !== 'history' && (
       <div style={cardStyle}>
-        <h5 style={{ color: '#33FFCC', fontWeight: 700, marginBottom: 6 }}>Tem QR sản phẩm</h5>
+        <h5 style={{ color: '#85C9CB', fontWeight: 700, marginBottom: 6 }}>Tem QR sản phẩm</h5>
         <p style={{ color: '#b8bcc8', fontSize: 13, marginBottom: 14 }}>
           Dán tem lên kệ hoặc hộp hàng. Quét QR bằng điện thoại (đã đăng nhập admin) sẽ mở màn nhập số đếm của sản phẩm đó.
         </p>
@@ -209,7 +209,7 @@ const StockCountListScreen = ({ section = 'all' }) => {
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', color: '#e0e0e0', fontSize: 13 }}>
               <thead>
-                <tr style={{ background: '#0f0f23', color: '#33FFCC' }}>
+                <tr style={{ background: '#0f0f23', color: '#85C9CB' }}>
                   <th style={th}><input type='checkbox' onChange={(e) => togglePage(e.target.checked)} checked={pageRows.length > 0 && pageRows.every((p) => selected[p._id])} /></th>
                   <th style={th}>QR</th>
                   <SortTh label='Mã SP' sortKey='productCode' sort={prodSort} onSort={sortProducts} />
@@ -231,7 +231,7 @@ const StockCountListScreen = ({ section = 'all' }) => {
                     <td style={td}>{p.name}</td>
                     <td style={td}>{p.brand}</td>
                     <td style={td}>{p.countInStock}</td>
-                    <td style={td}><Link to={`/admin/stock-check/${p._id}`} style={{ color: '#33FFCC' }}>Kiểm kê</Link></td>
+                    <td style={td}><Link to={`/admin/stock-check/${p._id}`} style={{ color: '#85C9CB' }}>Kiểm kê</Link></td>
                   </tr>
                 ))}
               </tbody>
@@ -258,7 +258,7 @@ const StockCountListScreen = ({ section = 'all' }) => {
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', color: '#e0e0e0', fontSize: 13 }}>
               <thead>
-                <tr style={{ background: '#0f0f23', color: '#33FFCC' }}>
+                <tr style={{ background: '#0f0f23', color: '#85C9CB' }}>
                   {histCols.map((c) => {
                     const active = c.sortKey && sortConfig.key === c.sortKey
                     const arrow = active ? (sortConfig.direction === 'asc' ? ' ▲' : ' ▼') : c.sortKey ? ' ⇅' : ''

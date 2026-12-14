@@ -109,14 +109,14 @@ const CompareScreen = ({ history }) => {
         <button
           onClick={() => history.push('/')}
           style={{
-            color: '#33FFCC', background: 'transparent', textDecoration: 'none',
-            border: '1px solid #33FFCC', borderRadius: '8px', padding: '6px 16px', fontSize: '14px', cursor: 'pointer',
+            color: '#85C9CB', background: 'transparent', textDecoration: 'none',
+            border: '1px solid #85C9CB', borderRadius: '8px', padding: '6px 16px', fontSize: '14px', cursor: 'pointer',
           }}
         >
           <i className='fas fa-arrow-left me-2'></i>Tiếp tục mua sắm
         </button>
         <h2 style={{ color: '#ffffff', fontWeight: '700', margin: 0, fontSize: '1.4rem' }}>
-          <i className='fas fa-balance-scale me-2' style={{ color: '#33FFCC' }}></i>So sánh sản phẩm
+          <i className='fas fa-balance-scale me-2' style={{ color: '#85C9CB' }}></i>So sánh sản phẩm
         </h2>
         {products.length > 0 && (
           <button
@@ -138,7 +138,7 @@ const CompareScreen = ({ history }) => {
       ) : products.length < 2 ? (
         <Message>
           Cần chọn ít nhất 2 sản phẩm để so sánh. Bấm vào icon{' '}
-          <i className='fas fa-balance-scale' style={{ color: '#33FFCC' }}></i> trên các sản phẩm bạn muốn so sánh.
+          <i className='fas fa-balance-scale' style={{ color: '#85C9CB' }}></i> trên các sản phẩm bạn muốn so sánh.
         </Message>
       ) : (
         <div style={{ overflowX: 'auto' }}>
@@ -148,7 +148,7 @@ const CompareScreen = ({ history }) => {
                 <th style={{ width: '180px' }}></th>
                 {products.map((p) => (
                   <th key={p._id} style={{
-                    background: '#1a1a2e', border: '1px solid rgba(51,255,204,0.15)',
+                    background: '#1a1a2e', border: '1px solid rgba(133,201,203,0.15)',
                     padding: '16px', textAlign: 'center', verticalAlign: 'top',
                   }}>
                     <button
@@ -221,12 +221,12 @@ const CompareScreen = ({ history }) => {
 }
 
 const rowLabelStyle = {
-  background: '#0f0f23', border: '1px solid rgba(51,255,204,0.1)',
+  background: '#0f0f23', border: '1px solid rgba(133,201,203,0.1)',
   padding: '14px 16px', color: '#b8bcc8', fontSize: '13px', fontWeight: '600',
 }
 
 const cellStyle = {
-  background: '#1a1a2e', border: '1px solid rgba(51,255,204,0.1)',
+  background: '#1a1a2e', border: '1px solid rgba(133,201,203,0.1)',
   padding: '14px 16px', textAlign: 'center', color: '#eef0f7', fontSize: '13.5px',
 }
 

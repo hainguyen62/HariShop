@@ -48,7 +48,7 @@ const Paginate = ({ pages, page, isAdmin = false, keyword = '', onPageChange }) 
         <style>{`
           .harishop-pagination .page-link {
             background-color: #1a1a2e;
-            border: 1px solid rgba(51,255,204,0.25);
+            border: 1px solid rgba(133,201,203,0.25);
             color: #b8bcc8;
             margin: 0 4px;
             border-radius: 8px;
@@ -56,13 +56,13 @@ const Paginate = ({ pages, page, isAdmin = false, keyword = '', onPageChange }) 
             text-align: center;
           }
           .harishop-pagination .page-link:hover {
-            background-color: rgba(51,255,204,0.12);
-            border-color: #33FFCC;
-            color: #33FFCC;
+            background-color: rgba(133,201,203,0.12);
+            border-color: #85C9CB;
+            color: #85C9CB;
           }
           .harishop-pagination .page-item.active .page-link {
-            background-color: #33FFCC;
-            border-color: #33FFCC;
+            background-color: #85C9CB;
+            border-color: #85C9CB;
             color: #0f0f23;
             font-weight: 700;
           }
@@ -125,7 +125,7 @@ const Paginate = ({ pages, page, isAdmin = false, keyword = '', onPageChange }) 
             onChange={(e) => setJump(e.target.value)}
             placeholder={`${page}`}
             aria-label='Nhập số trang'
-            style={{ colorScheme: 'dark', width: 70, background: '#0f0f23', color: '#eef0f7', border: '1px solid rgba(51,255,204,0.35)', borderRadius: 8, padding: '4px 8px' }}
+            style={{ colorScheme: 'dark', width: 70, background: '#0f0f23', color: '#eef0f7', border: '1px solid rgba(133,201,203,0.35)', borderRadius: 8, padding: '4px 8px' }}
           />
           <span>/ {pages}</span>
           <button type='submit' className='btn btn-sm btn-outline-info'>Đi</button>

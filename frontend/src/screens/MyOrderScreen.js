@@ -63,20 +63,20 @@ const MyOrderScreen = ({ history }) => {
       {/* Header */}
       <div style={{ marginBottom: '28px', display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
         <Link to='/profile' style={{
-          color: '#33FFCC', textDecoration: 'none',
-          border: '1px solid #33FFCC', borderRadius: '8px',
+          color: '#85C9CB', textDecoration: 'none',
+          border: '1px solid #85C9CB', borderRadius: '8px',
           padding: '6px 16px', fontSize: '14px',
         }}>
           <i className='fas fa-arrow-left me-2'></i>Hồ sơ
         </Link>
         <h2 style={{ color: '#ffffff', fontWeight: '700', margin: 0, fontSize: '1.5rem' }}>
-          <i className='fas fa-shopping-bag me-2' style={{ color: '#33FFCC' }}></i>
+          <i className='fas fa-shopping-bag me-2' style={{ color: '#85C9CB' }}></i>
           Đơn hàng của tôi
         </h2>
         {!loading && orders.length > 0 && (
           <span style={{
-            marginLeft: 'auto', background: 'rgba(51,255,204,0.1)',
-            border: '1px solid rgba(51,255,204,0.3)', color: '#33FFCC',
+            marginLeft: 'auto', background: 'rgba(133,201,203,0.1)',
+            border: '1px solid rgba(133,201,203,0.3)', color: '#85C9CB',
             borderRadius: '20px', padding: '4px 14px', fontSize: '13px', fontWeight: '600',
           }}>
             {orders.length} đơn hàng
@@ -89,13 +89,13 @@ const MyOrderScreen = ({ history }) => {
       ) : orders.length === 0 ? (
         <div style={{
           background: '#1a1a2e', borderRadius: '16px',
-          border: '1px solid rgba(51,255,204,0.15)',
+          border: '1px solid rgba(133,201,203,0.15)',
           padding: '60px 24px', textAlign: 'center',
         }}>
-          <i className='fas fa-box-open' style={{ fontSize: '48px', color: '#33FFCC', opacity: 0.5, marginBottom: '16px', display: 'block' }}></i>
+          <i className='fas fa-box-open' style={{ fontSize: '48px', color: '#85C9CB', opacity: 0.5, marginBottom: '16px', display: 'block' }}></i>
           <p style={{ color: '#b8bcc8', fontSize: '16px', marginBottom: '20px' }}>Bạn chưa có đơn hàng nào</p>
           <Link to='/' style={{
-            background: '#33FFCC', color: '#0f0f23', textDecoration: 'none',
+            background: '#85C9CB', color: '#0f0f23', textDecoration: 'none',
             borderRadius: '10px', padding: '12px 28px', fontWeight: '700', fontSize: '15px',
           }}>
             <i className='fas fa-shopping-cart me-2'></i>Mua sắm ngay
@@ -110,17 +110,17 @@ const MyOrderScreen = ({ history }) => {
             return (
               <div key={order._id} style={{
                 background: '#1a1a2e', borderRadius: '16px',
-                border: '1px solid rgba(51,255,204,0.15)',
+                border: '1px solid rgba(133,201,203,0.15)',
                 overflow: 'hidden',
                 transition: 'border-color 0.2s',
               }}
-                onMouseEnter={e => e.currentTarget.style.borderColor = 'rgba(51,255,204,0.4)'}
-                onMouseLeave={e => e.currentTarget.style.borderColor = 'rgba(51,255,204,0.15)'}
+                onMouseEnter={e => e.currentTarget.style.borderColor = 'rgba(133,201,203,0.4)'}
+                onMouseLeave={e => e.currentTarget.style.borderColor = 'rgba(133,201,203,0.15)'}
               >
                 {/* Order header */}
                 <div style={{
-                  background: 'rgba(51,255,204,0.06)',
-                  borderBottom: '1px solid rgba(51,255,204,0.1)',
+                  background: 'rgba(133,201,203,0.06)',
+                  borderBottom: '1px solid rgba(133,201,203,0.1)',
                   padding: '12px 20px',
                   display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap',
                 }}>
@@ -146,7 +146,7 @@ const MyOrderScreen = ({ history }) => {
                         <img src={item.image} alt={item.name} style={{
                           width: '52px', height: '52px', objectFit: 'contain',
                           background: '#0f0f23', borderRadius: '8px', padding: '4px',
-                          border: '1px solid rgba(51,255,204,0.15)',
+                          border: '1px solid rgba(133,201,203,0.15)',
                         }} />
                         <div>
                           <div style={{ color: '#ffffff', fontSize: '13px', fontWeight: '600', maxWidth: '160px',
@@ -162,9 +162,9 @@ const MyOrderScreen = ({ history }) => {
                     {order.orderItems.length > 3 && (
                       <div style={{
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        width: '52px', height: '52px', background: 'rgba(51,255,204,0.08)',
-                        borderRadius: '8px', border: '1px solid rgba(51,255,204,0.2)',
-                        color: '#33FFCC', fontSize: '13px', fontWeight: '700',
+                        width: '52px', height: '52px', background: 'rgba(133,201,203,0.08)',
+                        borderRadius: '8px', border: '1px solid rgba(133,201,203,0.2)',
+                        color: '#85C9CB', fontSize: '13px', fontWeight: '700',
                       }}>
                         +{order.orderItems.length - 3}
                       </div>
@@ -182,20 +182,20 @@ const MyOrderScreen = ({ history }) => {
                         <div style={{ color: '#b8bcc8', fontSize: '12px', marginBottom: '2px' }}>Thanh toán</div>
                         <div style={{ color: '#ffffff', fontSize: '13px', fontWeight: '600' }}>
                           <i className={`fas fa-${order.paymentMethod === 'cod' ? 'money-bill-wave' : order.paymentMethod === 'momo' ? 'wallet' : 'university'} me-1`}
-                            style={{ color: '#33FFCC' }}></i>
+                            style={{ color: '#85C9CB' }}></i>
                           {PAYMENT_LABELS[order.paymentMethod] || order.paymentMethod}
                         </div>
                       </div>
                       <div>
                         <div style={{ color: '#b8bcc8', fontSize: '12px', marginBottom: '2px' }}>Tổng tiền</div>
-                        <div style={{ color: '#33FFCC', fontSize: '15px', fontWeight: '700' }}>
+                        <div style={{ color: '#85C9CB', fontSize: '15px', fontWeight: '700' }}>
                           {order.totalPrice?.toLocaleString('vi-VN')}đ
                         </div>
                       </div>
                     </div>
 
                     <Link to={`/order/${order._id}`} style={{
-                      background: '#33FFCC', color: '#0f0f23', textDecoration: 'none',
+                      background: '#85C9CB', color: '#0f0f23', textDecoration: 'none',
                       borderRadius: '10px', padding: '10px 22px',
                       fontWeight: '700', fontSize: '14px',
                       display: 'inline-flex', alignItems: 'center', gap: '8px',

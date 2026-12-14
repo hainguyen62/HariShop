@@ -41,3 +41,20 @@ export const fetchTaxSettings = (token) => wrap(axios.get('/api/einvoices/tax-se
 export const saveTaxSettings = (token, body) => wrap(axios.put('/api/einvoices/tax-settings', body, authConfig(token)))
 
 export const fetchVatSummary = (token, params) => wrap(axios.get('/api/einvoices/vat-summary', authConfig(token, { params })), (d) => Array.isArray(d.byRate))
+
+export const downloadVatReport = async (token, params, label = '') => {
+  let res
+  try {
+    res = await axios.get('/api/einvoices/vat-summary/export', authConfig(token, { params, responseType: 'blob' }))
+  } catch (error) {
+    throw new Error(getApiError(error))
+  }
+  const url = window.URL.createObjectURL(res.data)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = `bao-cao-thue-gtgt${label ? `-${label.replace(/[^\w]+/g, '-').replace(/^-|-$/g, '')}` : ''}.xlsx`
+  document.body.appendChild(link)
+  link.click()
+  link.remove()
+  window.URL.revokeObjectURL(url)
+}

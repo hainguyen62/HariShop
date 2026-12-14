@@ -4,9 +4,9 @@ import {
   fetchOrderExport, scanOrderExport, removeOrderExportScan, completeOrderExport,
 } from '../actions/unitActions'
 
-const box = { background: '#1a1a2e', border: '1px solid rgba(51,255,204,0.3)', borderRadius: 16, padding: 20, marginBottom: 16 }
+const box = { background: '#1a1a2e', border: '1px solid rgba(133,201,203,0.3)', borderRadius: 16, padding: 20, marginBottom: 16 }
 const inputStyle = {
-  background: '#0f0f23', color: '#eef0f7', border: '1px solid rgba(51,255,204,0.35)',
+  background: '#0f0f23', color: '#eef0f7', border: '1px solid rgba(133,201,203,0.35)',
   borderRadius: 8, padding: '8px 10px', fontSize: 15, flex: 1,
 }
 const COLORS = { ok: '#4cdb80', err: '#ff6b6b' }
@@ -104,7 +104,7 @@ const OrderExportPanel = ({ orderId, token, status, onDone }) => {
 
   return (
     <div style={box}>
-      <h6 style={{ color: '#33FFCC', fontWeight: 700, marginBottom: 12 }}><i className='fas fa-qrcode me-2'></i>Đóng gói bằng quét tem</h6>
+      <h6 style={{ color: '#85C9CB', fontWeight: 700, marginBottom: 12 }}><i className='fas fa-qrcode me-2'></i>Đóng gói bằng quét tem</h6>
       {data.blocked ? (
         <div style={{ color: '#ffd166', fontSize: 14 }}>{data.blocked}</div>
       ) : (
@@ -114,13 +114,13 @@ const OrderExportPanel = ({ orderId, token, status, onDone }) => {
               {feedback.text}
             </div>
           )}
-          <button type='button' onClick={() => setCamera(!camera)} style={{ background: 'transparent', border: '1px solid #33FFCC', color: '#33FFCC', borderRadius: 8, padding: '6px 14px', fontWeight: 700, fontSize: 13, marginBottom: 12 }}>
+          <button type='button' onClick={() => setCamera(!camera)} style={{ background: 'transparent', border: '1px solid #85C9CB', color: '#85C9CB', borderRadius: 8, padding: '6px 14px', fontWeight: 700, fontSize: 13, marginBottom: 12 }}>
             <i className={`fas fa-${camera ? 'video-slash' : 'camera'} me-2`}></i>{camera ? 'Tắt camera' : 'Bật camera'}
           </button>
           <QrScanner active={camera} onScan={handleCode} />
           <form onSubmit={submitManual} style={{ display: 'flex', gap: 8, margin: '12px 0' }}>
             <input type='text' value={manual} onChange={(e) => setManual(e.target.value)} placeholder='Nhập hoặc quét mã tem bằng máy quét, rồi Enter' style={inputStyle} />
-            <button type='submit' style={{ background: '#33FFCC', color: '#0f0f23', border: 'none', borderRadius: 8, padding: '8px 18px', fontWeight: 700 }}>Thêm</button>
+            <button type='submit' style={{ background: '#85C9CB', color: '#0f0f23', border: 'none', borderRadius: 8, padding: '8px 18px', fontWeight: 700 }}>Thêm</button>
           </form>
         </>
       )}
@@ -128,7 +128,7 @@ const OrderExportPanel = ({ orderId, token, status, onDone }) => {
       <div style={{ overflowX: 'auto', marginTop: 8 }}>
         <table style={{ width: '100%', color: '#eef0f7', fontSize: 14, borderCollapse: 'collapse' }}>
           <thead>
-            <tr style={{ color: '#33FFCC', borderBottom: '1px solid rgba(51,255,204,0.2)', textAlign: 'left' }}>
+            <tr style={{ color: '#85C9CB', borderBottom: '1px solid rgba(133,201,203,0.2)', textAlign: 'left' }}>
               <th style={{ padding: 6 }}>Sản phẩm</th>
               <th style={{ padding: 6 }}>Màu</th>
               <th style={{ padding: 6, textAlign: 'right' }}>Cần quét</th>
@@ -173,7 +173,7 @@ const OrderExportPanel = ({ orderId, token, status, onDone }) => {
           <button
             type='button' onClick={complete}
             disabled={!data.canComplete || busy || (data.manualTotal > 0 && !confirmManual)}
-            style={{ width: '100%', marginTop: 14, background: '#33FFCC', color: '#0f0f23', border: 'none', borderRadius: 12, padding: 12, fontWeight: 700, opacity: (!data.canComplete || busy || (data.manualTotal > 0 && !confirmManual)) ? 0.5 : 1 }}
+            style={{ width: '100%', marginTop: 14, background: '#85C9CB', color: '#0f0f23', border: 'none', borderRadius: 12, padding: 12, fontWeight: 700, opacity: (!data.canComplete || busy || (data.manualTotal > 0 && !confirmManual)) ? 0.5 : 1 }}
           >
             {busy ? 'Đang xử lý...' : 'Hoàn tất đóng gói'}
           </button>

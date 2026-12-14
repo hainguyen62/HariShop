@@ -6,10 +6,10 @@ import Message from '../components/Message'
 import { fetchImportProducts } from '../actions/importActions'
 import { fetchUnits, fetchUnitSummary, generateUnits, voidUnits } from '../actions/unitActions'
 
-const cardStyle = { background: '#1a1a2e', border: '1px solid rgba(51,255,204,0.15)', borderRadius: 16, padding: 20, marginBottom: 16 }
-const inputStyle = { background: '#0f0f23', color: '#eef0f7', border: '1px solid rgba(51,255,204,0.35)', borderRadius: 8, padding: '8px 10px', fontSize: 14 }
+const cardStyle = { background: '#1a1a2e', border: '1px solid rgba(133,201,203,0.15)', borderRadius: 16, padding: 20, marginBottom: 16 }
+const inputStyle = { background: '#0f0f23', color: '#eef0f7', border: '1px solid rgba(133,201,203,0.35)', borderRadius: 8, padding: '8px 10px', fontSize: 14 }
 const labelStyle = { color: '#b8bcc8', fontSize: 12, display: 'block', marginBottom: 4 }
-const btn = { background: '#33FFCC', color: '#0f0f23', border: 'none', borderRadius: 8, padding: '8px 18px', fontWeight: 700 }
+const btn = { background: '#85C9CB', color: '#0f0f23', border: 'none', borderRadius: 8, padding: '8px 18px', fontWeight: 700 }
 
 const UnitLabelsScreen = ({ location }) => {
   const { userInfo } = useSelector((state) => state.userLogin)
@@ -169,7 +169,7 @@ const UnitLabelsScreen = ({ location }) => {
       `}</style>
 
       <div style={cardStyle}>
-        <h5 style={{ color: '#33FFCC', fontWeight: 700, marginBottom: 6 }}>In tem từng máy</h5>
+        <h5 style={{ color: '#85C9CB', fontWeight: 700, marginBottom: 6 }}>In tem từng máy</h5>
         <p style={{ color: '#b8bcc8', fontSize: 13, marginBottom: 0 }}>
           Mỗi máy có một tem QR riêng. Nhập hàng xong, hệ thống tự sinh tem cho lô đó. Hàng đã có trong kho từ trước thì sinh tem ở phần thứ hai.
           Dán tem lên từng máy, sau đó quét trong phiên kiểm kê.
@@ -221,7 +221,7 @@ const UnitLabelsScreen = ({ location }) => {
                 <input type='number' min='1' max='500' value={qty} onChange={(e) => setQty(e.target.value)} style={{ ...inputStyle, width: 100 }} />
               </div>
               <button type='submit' style={btn} disabled={busy || !qty}>Sinh tem</button>
-              <button type='button' style={{ ...btn, background: 'transparent', color: '#33FFCC', border: '1px solid #33FFCC' }} disabled={busy} onClick={reprint}>In lại tem</button>
+              <button type='button' style={{ ...btn, background: 'transparent', color: '#85C9CB', border: '1px solid #85C9CB' }} disabled={busy} onClick={reprint}>In lại tem</button>
             </>
           )}
         </form>
@@ -245,7 +245,7 @@ const UnitLabelsScreen = ({ location }) => {
             <h6 style={{ color: '#fff', margin: 0 }}>{selected.length}/{units.length} tem được chọn để in</h6>
             <div style={{ display: 'flex', gap: 8 }}>
               {summary && reprinted && selected.length > 0 && <button type='button' style={{ ...btn, background: '#ff6b6b', color: '#fff' }} disabled={busy} onClick={voidShown}>Hủy các tem này</button>}
-              <button type='button' style={{ ...btn, background: 'transparent', color: '#33FFCC', border: '1px solid #33FFCC' }} onClick={() => setSelected(selected.length === units.length ? [] : units.map((u) => u.code))}>{selected.length === units.length ? 'Bỏ chọn hết' : 'Chọn hết'}</button>
+              <button type='button' style={{ ...btn, background: 'transparent', color: '#85C9CB', border: '1px solid #85C9CB' }} onClick={() => setSelected(selected.length === units.length ? [] : units.map((u) => u.code))}>{selected.length === units.length ? 'Bỏ chọn hết' : 'Chọn hết'}</button>
               <button type='button' style={btn} disabled={!selected.length} onClick={() => window.print()}><i className='fas fa-print me-2'></i>In tem</button>
             </div>
           </div>

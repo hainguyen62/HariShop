@@ -112,8 +112,8 @@ const ChatWidget = () => {
         style={{
           position: 'fixed', right: '24px', bottom: '24px', zIndex: 1050,
           width: '58px', height: '58px', borderRadius: '50%',
-          background: 'linear-gradient(135deg, #33FFCC, #1fb894)',
-          border: 'none', boxShadow: '0 6px 20px rgba(51,255,204,0.45)',
+          background: 'linear-gradient(135deg, #85C9CB, #1fb894)',
+          border: 'none', boxShadow: '0 6px 20px rgba(133,201,203,0.45)',
           cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center',
         }}
       >
@@ -126,22 +126,22 @@ const ChatWidget = () => {
           position: 'fixed', right: '24px', bottom: '92px', zIndex: 1050,
           width: '360px', maxWidth: 'calc(100vw - 32px)', height: '520px', maxHeight: 'calc(100vh - 140px)',
           background: '#1a1a2e', borderRadius: '18px',
-          border: '1px solid rgba(51,255,204,0.35)',
+          border: '1px solid rgba(133,201,203,0.35)',
           boxShadow: '0 12px 40px rgba(0,0,0,0.5)',
           display: 'flex', flexDirection: 'column', overflow: 'hidden',
         }}>
           {/* Header */}
           <div style={{
-            padding: '14px 16px', background: 'rgba(51,255,204,0.08)',
-            borderBottom: '1px solid rgba(51,255,204,0.2)',
+            padding: '14px 16px', background: 'rgba(133,201,203,0.08)',
+            borderBottom: '1px solid rgba(133,201,203,0.2)',
             display: 'flex', alignItems: 'center', gap: '10px',
           }}>
             <div style={{
               width: '34px', height: '34px', borderRadius: '50%',
-              background: 'rgba(51,255,204,0.15)', display: 'flex',
+              background: 'rgba(133,201,203,0.15)', display: 'flex',
               alignItems: 'center', justifyContent: 'center', flexShrink: 0,
             }}>
-              <i className='fas fa-robot' style={{ color: '#33FFCC', fontSize: '16px' }}></i>
+              <i className='fas fa-robot' style={{ color: '#85C9CB', fontSize: '16px' }}></i>
             </div>
             <div style={{ flex: 1 }}>
               <div style={{ color: '#ffffff', fontWeight: '700', fontSize: '14px' }}>Trợ lý tư vấn HariShop</div>
@@ -162,7 +162,7 @@ const ChatWidget = () => {
                 <div style={{
                   maxWidth: '85%', padding: '10px 14px', borderRadius: '14px',
                   fontSize: '13.5px', lineHeight: 1.5, whiteSpace: 'pre-wrap',
-                  background: m.role === 'user' ? '#33FFCC' : 'rgba(255,255,255,0.06)',
+                  background: m.role === 'user' ? '#85C9CB' : 'rgba(255,255,255,0.06)',
                   color: m.role === 'user' ? '#0f0f23' : '#eef0f7',
                   border: m.role === 'user' ? 'none' : '1px solid rgba(255,255,255,0.08)',
                 }}>
@@ -175,7 +175,7 @@ const ChatWidget = () => {
                     {m.suggestions.map((p) => (
                       <div key={p._id} style={{
                         display: 'flex', alignItems: 'center', gap: '10px',
-                        background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(51,255,204,0.2)',
+                        background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(133,201,203,0.2)',
                         borderRadius: '12px', padding: '8px 10px',
                       }}>
                         <img src={p.image} alt={p.name} style={{
@@ -190,13 +190,13 @@ const ChatWidget = () => {
                           }}>
                             {p.name}
                           </Link>
-                          <div style={{ color: '#33FFCC', fontSize: '12.5px', fontWeight: '700' }}>{formatPrice(p.price)}</div>
+                          <div style={{ color: '#85C9CB', fontSize: '12.5px', fontWeight: '700' }}>{formatPrice(p.price)}</div>
                         </div>
                         <button
                           onClick={() => handleAddToCart(p)}
                           disabled={p.countInStock <= 0}
                           style={{
-                            background: addedProductId === p._id ? '#4cdb80' : (p.countInStock <= 0 ? '#3a3a55' : '#33FFCC'),
+                            background: addedProductId === p._id ? '#4cdb80' : (p.countInStock <= 0 ? '#3a3a55' : '#85C9CB'),
                             border: 'none', borderRadius: '8px', padding: '6px 10px',
                             color: '#0f0f23', fontWeight: '700', fontSize: '11px',
                             cursor: p.countInStock <= 0 ? 'not-allowed' : 'pointer',
@@ -218,7 +218,7 @@ const ChatWidget = () => {
 
             {loading && (
               <div style={{ alignSelf: 'flex-start', color: '#b8bcc8', fontSize: '13px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <i className='fas fa-spinner fa-spin' style={{ color: '#33FFCC' }}></i>
+                <i className='fas fa-spinner fa-spin' style={{ color: '#85C9CB' }}></i>
                 Đang soạn câu trả lời...
               </div>
             )}
@@ -235,8 +235,8 @@ const ChatWidget = () => {
             <div style={{ padding: '0 14px 10px', display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
               {QUICK_PROMPTS.map((q) => (
                 <button key={q} onClick={() => sendMessage(q)} style={{
-                  background: 'rgba(51,255,204,0.08)', border: '1px solid rgba(51,255,204,0.3)',
-                  color: '#33FFCC', borderRadius: '16px', padding: '5px 12px',
+                  background: 'rgba(133,201,203,0.08)', border: '1px solid rgba(133,201,203,0.3)',
+                  color: '#85C9CB', borderRadius: '16px', padding: '5px 12px',
                   fontSize: '11.5px', cursor: 'pointer',
                 }}>
                   {q}
@@ -255,7 +255,7 @@ const ChatWidget = () => {
               rows={1}
               style={{
                 flex: 1, resize: 'none', background: '#0f0f23', color: '#ffffff',
-                border: '1px solid rgba(51,255,204,0.3)', borderRadius: '10px',
+                border: '1px solid rgba(133,201,203,0.3)', borderRadius: '10px',
                 padding: '10px 12px', fontSize: '13px', outline: 'none', maxHeight: '80px',
               }}
             />
@@ -263,7 +263,7 @@ const ChatWidget = () => {
               onClick={() => sendMessage()}
               disabled={loading || !input.trim()}
               style={{
-                background: loading || !input.trim() ? '#3a3a55' : '#33FFCC',
+                background: loading || !input.trim() ? '#3a3a55' : '#85C9CB',
                 border: 'none', borderRadius: '10px', width: '42px', flexShrink: 0,
                 color: loading || !input.trim() ? '#8a8fa3' : '#0f0f23',
                 cursor: loading || !input.trim() ? 'not-allowed' : 'pointer', fontSize: '15px',

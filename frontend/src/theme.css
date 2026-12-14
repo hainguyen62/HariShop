@@ -9,15 +9,15 @@
   --text-primary: #ffffff;
   --text-secondary: #b8bcc8;
   --text-muted: #8a909f;
-  --primary: #33FFCC;
+  --primary: #85C9CB;
   --primary-dark: #00D5AA;
-  --primary-glass: rgba(51, 255, 204, 0.15);
+  --primary-glass: rgba(133, 201, 203, 0.15);
   --success: #4cdb80;
   --danger: #ff6b6b;
   --warning: #ffaa00;
-  --border-primary: rgba(51, 255, 204, 0.2);
-  --shadow: 0 8px 32px rgba(51, 255, 204, 0.1);
-  --gradient-primary: linear-gradient(135deg, #33FFCC, #00D5AA);
+  --border-primary: rgba(133, 201, 203, 0.2);
+  --shadow: 0 8px 32px rgba(133, 201, 203, 0.1);
+  --gradient-primary: linear-gradient(135deg, #85C9CB, #00D5AA);
 }
 
 /* Base styles */
@@ -72,12 +72,12 @@ body {
   border-radius: 12px;
   font-size: 15px;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 20px rgba(51, 255, 204, 0.3);
+  box-shadow: 0 4px 20px rgba(133, 201, 203, 0.3);
 }
 
 .btn-primary-modern:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(51, 255, 204, 0.4);
+  box-shadow: 0 8px 30px rgba(133, 201, 203, 0.4);
 }
 
 /* Outline button */
@@ -130,7 +130,7 @@ body {
 .form-control-modern:focus {
   background: rgba(15, 15, 35, 0.95);
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(51, 255, 204, 0.1);
+  box-shadow: 0 0 0 3px rgba(133, 201, 203, 0.1);
   color: var(--text-primary);
 }
 

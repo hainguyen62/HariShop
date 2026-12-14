@@ -146,7 +146,7 @@ const OrderListScreen = ({ history }) => {
       )
     } else if (order?.isPaid) {
       mainBadge = (
-        <span style={{ color: '#33FFCC', fontWeight: 600, whiteSpace: 'nowrap' }}>
+        <span style={{ color: '#85C9CB', fontWeight: 600, whiteSpace: 'nowrap' }}>
           <i className='fas fa-check-circle me-1' />Đã thanh toán
         </span>
       )

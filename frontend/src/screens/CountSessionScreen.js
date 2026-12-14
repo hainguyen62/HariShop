@@ -7,9 +7,9 @@ import Loader from '../components/Loader'
 import QrScanner from '../components/QrScanner'
 import { fetchCountSession, scanUnit, undoScan, closeCountSession } from '../actions/unitActions'
 
-const cardStyle = { background: '#1a1a2e', border: '1px solid rgba(51,255,204,0.15)', borderRadius: 16, padding: 20, marginBottom: 16 }
+const cardStyle = { background: '#1a1a2e', border: '1px solid rgba(133,201,203,0.15)', borderRadius: 16, padding: 20, marginBottom: 16 }
 const inputStyle = {
-  background: '#0f0f23', color: '#eef0f7', border: '1px solid rgba(51,255,204,0.35)',
+  background: '#0f0f23', color: '#eef0f7', border: '1px solid rgba(133,201,203,0.35)',
   borderRadius: 8, padding: '8px 10px', fontSize: 15,
 }
 const cell = { padding: '8px 8px' }
@@ -21,7 +21,7 @@ const RowsTable = ({ rows }) => (
   <div style={{ overflowX: 'auto' }}>
     <table style={{ width: '100%', color: '#eef0f7', fontSize: 14, borderCollapse: 'collapse' }}>
       <thead>
-        <tr style={{ color: '#33FFCC', borderBottom: '1px solid rgba(51,255,204,0.2)', textAlign: 'left' }}>
+        <tr style={{ color: '#85C9CB', borderBottom: '1px solid rgba(133,201,203,0.2)', textAlign: 'left' }}>
           <th style={cell}>Sản phẩm</th>
           <th style={cell}>Màu</th>
           <th style={{ ...cell, textAlign: 'right' }}>Hệ thống</th>
@@ -154,12 +154,12 @@ const CountSessionScreen = ({ match }) => {
   return (
     <div style={{ maxWidth: 900, margin: '0 auto', padding: '8px 0 40px' }}>
       <Meta title='Phiên quét kiểm kê' />
-      <Link to='/admin/stock-count?tab=sessions' style={{ color: '#33FFCC', fontSize: 13 }}>← Danh sách phiên</Link>
+      <Link to='/admin/stock-count?tab=sessions' style={{ color: '#85C9CB', fontSize: 13 }}>← Danh sách phiên</Link>
       {error && <Message variant='danger'>{error}</Message>}
       {data && (
         <>
           <div style={cardStyle}>
-            <h5 style={{ color: '#33FFCC', fontWeight: 700, marginBottom: 4 }}>{data.name}</h5>
+            <h5 style={{ color: '#85C9CB', fontWeight: 700, marginBottom: 4 }}>{data.name}</h5>
             <div style={{ color: '#b8bcc8', fontSize: 13 }}>
               {open ? 'Đang quét' : 'Đã chốt'} · {data.scanCount} tem đã quét
               {data.result && <> · {data.result.adjusted ? 'đã chỉnh tồn kho' : 'chỉ ghi nhận chênh lệch'}</>}
@@ -179,7 +179,7 @@ const CountSessionScreen = ({ match }) => {
                 </div>
               )}
               <div style={{ display: 'flex', gap: 10, marginBottom: 12, flexWrap: 'wrap' }}>
-                <button type='button' onClick={() => setCamera(!camera)} style={{ background: 'transparent', border: '1px solid #33FFCC', color: '#33FFCC', borderRadius: 8, padding: '6px 14px', fontWeight: 700, fontSize: 13 }}>
+                <button type='button' onClick={() => setCamera(!camera)} style={{ background: 'transparent', border: '1px solid #85C9CB', color: '#85C9CB', borderRadius: 8, padding: '6px 14px', fontWeight: 700, fontSize: 13 }}>
                   <i className={`fas fa-${camera ? 'video-slash' : 'camera'} me-2`}></i>{camera ? 'Tắt camera' : 'Bật camera'}
                 </button>
               </div>
@@ -189,7 +189,7 @@ const CountSessionScreen = ({ match }) => {
                   type='text' value={manual} onChange={(e) => setManual(e.target.value)} autoFocus
                   placeholder='Nhập hoặc quét mã tem bằng máy quét, rồi Enter' style={{ ...inputStyle, flex: 1 }}
                 />
-                <button type='submit' style={{ background: '#33FFCC', color: '#0f0f23', border: 'none', borderRadius: 8, padding: '8px 18px', fontWeight: 700 }}>Thêm</button>
+                <button type='submit' style={{ background: '#85C9CB', color: '#0f0f23', border: 'none', borderRadius: 8, padding: '8px 18px', fontWeight: 700 }}>Thêm</button>
               </form>
             </div>
           )}
@@ -249,7 +249,7 @@ const CountSessionScreen = ({ match }) => {
                 <input type='checkbox' checked={adjust} onChange={(e) => setAdjust(e.target.checked)} className='me-2' />
                 Chỉnh tồn kho theo số đã quét
               </label>
-              <button type='button' onClick={close} disabled={closing || data.scanCount === 0} style={{ background: '#33FFCC', color: '#0f0f23', border: 'none', borderRadius: 8, padding: '10px 22px', fontWeight: 700, opacity: data.scanCount === 0 ? 0.5 : 1 }}>
+              <button type='button' onClick={close} disabled={closing || data.scanCount === 0} style={{ background: '#85C9CB', color: '#0f0f23', border: 'none', borderRadius: 8, padding: '10px 22px', fontWeight: 700, opacity: data.scanCount === 0 ? 0.5 : 1 }}>
                 {closing ? 'Đang chốt...' : 'Chốt phiên kiểm kê'}
               </button>
             </div>

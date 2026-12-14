@@ -14,7 +14,7 @@ import {
 
 const cardStyle = {
   background: '#1a1a2e',
-  border: '1px solid rgba(51,255,204,0.15)',
+  border: '1px solid rgba(133,201,203,0.15)',
   borderRadius: 16,
   padding: 20,
 }
@@ -23,7 +23,7 @@ const inputStyle = {
   width: '100%',
   background: '#0f0f23',
   color: '#eef0f7',
-  border: '1px solid rgba(51,255,204,0.35)',
+  border: '1px solid rgba(133,201,203,0.35)',
   borderRadius: 8,
   padding: '9px 12px',
   fontSize: 14,
@@ -207,7 +207,7 @@ const StockImportScreen = () => {
     <>
       <Meta title='Nhập hàng' />
       <h2 style={{ color: '#ffffff', fontWeight: 700, marginBottom: 20 }}>
-        <i className='fas fa-dolly me-2' style={{ color: '#33FFCC' }}></i>Nhập hàng
+        <i className='fas fa-dolly me-2' style={{ color: '#85C9CB' }}></i>Nhập hàng
       </h2>
 
       {notice && (
@@ -218,7 +218,7 @@ const StockImportScreen = () => {
       )}
 
       <form onSubmit={submit} style={{ ...cardStyle, marginBottom: 24 }}>
-        <h5 style={{ color: '#33FFCC', fontWeight: 700, marginBottom: 16 }}>Tạo phiếu nhập</h5>
+        <h5 style={{ color: '#85C9CB', fontWeight: 700, marginBottom: 16 }}>Tạo phiếu nhập</h5>
         {formError && <Message variant='danger'>{formError}</Message>}
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 14 }}>
@@ -241,7 +241,7 @@ const StockImportScreen = () => {
               ))}
             </select>
             {product && (
-              <a href={`/admin/product/${product._id}/edit`} target='_blank' rel='noopener noreferrer' style={{ display: 'inline-block', marginTop: 4, color: '#33FFCC', fontSize: 12 }}>
+              <a href={`/admin/product/${product._id}/edit`} target='_blank' rel='noopener noreferrer' style={{ display: 'inline-block', marginTop: 4, color: '#85C9CB', fontSize: 12 }}>
                 + Thêm màu mới cho sản phẩm này
               </a>
             )}
@@ -295,7 +295,7 @@ const StockImportScreen = () => {
             <div>Thành tiền: <strong style={{ color: '#ffd166', fontSize: 18 }}>{money(previewTotal)}</strong></div>
           </div>
           <button type='submit' disabled={saving}
-            style={{ background: '#33FFCC', border: 'none', borderRadius: 8, padding: '10px 26px', color: '#0f0f23', fontWeight: 700, cursor: saving ? 'wait' : 'pointer', opacity: saving ? 0.6 : 1 }}>
+            style={{ background: '#85C9CB', border: 'none', borderRadius: 8, padding: '10px 26px', color: '#0f0f23', fontWeight: 700, cursor: saving ? 'wait' : 'pointer', opacity: saving ? 0.6 : 1 }}>
             <i className='fas fa-plus-circle me-2'></i>{saving ? 'Đang lưu...' : 'Nhập hàng'}
           </button>
         </div>
@@ -328,7 +328,7 @@ const StockImportScreen = () => {
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', color: '#e0e0e0', fontSize: 13 }}>
               <thead>
-                <tr style={{ background: '#0f0f23', color: '#33FFCC' }}>
+                <tr style={{ background: '#0f0f23', color: '#85C9CB' }}>
                   {COLUMNS.map((c) => {
                     const active = c.sortKey && sortConfig.key === c.sortKey
                     const arrow = active ? (sortConfig.direction === 'asc' ? ' ▲' : ' ▼') : c.sortKey ? ' ⇅' : ''
