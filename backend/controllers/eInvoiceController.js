@@ -8,6 +8,8 @@ import ReturnRequest from '../models/returnRequestModel.js'
 import { resolvePeriodRange } from '../utils/reportPeriod.js'
 import { resolveVat, validateTaxSettings, summarizeRevenueVat, DEFAULT_RATES } from '../utils/vat.js'
 import { buildVatReportRows, buildVatReportWorkbook } from '../utils/vatReport.js'
+import { buildVatReportPdf } from '../utils/vatReportPdf.js'
+import { createNotification } from './notificationController.js'
 import TaxSetting from '../models/taxSettingModel.js'
 import { buildEInvoicePdf } from '../utils/eInvoicePdf.js'
 import { getProvider, getProviderByName } from '../services/einvoice/index.js'
@@ -87,6 +89,16 @@ const requestInvoice = asyncHandler(async (req, res) => {
     ? await EInvoice.findOneAndUpdate({ _id: existing._id, status: 'cancelled' }, { $set: { ...data, invoiceNo: '', lookupCode: '', providerRef: '', issuedAt: null, cancelledAt: null, cancelReason: '' } }, { returnDocument: 'after' })
     : await EInvoice.create(data)
   if (!inv) fail(res, 409, 'Đơn hàng này đã có yêu cầu hoặc hóa đơn')
+  if (!req.user.isAdmin) {
+    const code = order.orderCode || `#${String(order._id).slice(-6).toUpperCase()}`
+    await createNotification({
+      type: 'invoice_request',
+      title: `Khách yêu cầu xuất hóa đơn VAT cho đơn ${code}`,
+      message: `${check.value.name}${check.value.taxCode ? ` - MST ${check.value.taxCode}` : ''}`,
+      link: '/admin/einvoices',
+      order: order._id,
+    })
+  }
   res.status(201).json(view(inv, order))
 })
 
@@ -255,9 +267,15 @@ const exportVatReport = asyncHandler(async (req, res) => {
   const invoices = await EInvoice.find({ status: 'issued', issuedAt: { $gte: start, $lte: end } })
     .sort({ issuedAt: 1 }).populate('order', 'orderCode').lean()
   const { orderRows, refundRows } = buildVatReportRows({ orders, refunds, settings })
+  const day = new Date().toISOString().slice(0, 10)
+  if (req.query.format === 'pdf') {
+    const pdf = await buildVatReportPdf({ label, summary, orderRows, refundRows, invoices })
+    res.setHeader('Content-Type', 'application/pdf')
+    res.setHeader('Content-Disposition', `attachment; filename="bao-cao-thue-gtgt-${day}.pdf"`)
+    return res.end(pdf)
+  }
   const wb = buildVatReportWorkbook({ label, settings, summary, orderRows, refundRows, invoices })
   const buf = Buffer.from(await wb.xlsx.writeBuffer())
-  const day = new Date().toISOString().slice(0, 10)
   res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
   res.setHeader('Content-Disposition', `attachment; filename="bao-cao-thue-gtgt-${day}.xlsx"`)
   res.end(buf)

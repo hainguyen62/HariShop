@@ -17,6 +17,7 @@ const notificationSchema = mongoose.Schema(
         // MỚI: khách chuyển khoản SePay thiếu/thừa so với giá trị đơn
         'payment_underpaid',
         'payment_overpaid',
+        'invoice_request',  // Khách yêu cầu xuất hóa đơn VAT
         'stock_aging',      // MỚI: sản phẩm tồn kho quá ngưỡng
         // ── Thông báo cho Khách hàng ──
         'order_placed',     // Đặt hàng thành công

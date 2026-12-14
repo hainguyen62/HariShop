@@ -23,6 +23,7 @@ const TYPE_ICON = {
   // MỚI: khách chuyển khoản SePay thiếu/thừa so với giá trị đơn
   payment_underpaid: { icon: 'fas fa-exclamation-triangle', color: '#ff6b6b' },
   payment_overpaid:  { icon: 'fas fa-coins',                color: '#ffd166' },
+  invoice_request:   { icon: 'fas fa-file-invoice',        color: '#5eb3f6' },
   stock_aging:       { icon: 'fas fa-hourglass-half',       color: '#ffd166' },
   // Khách hàng
   order_placed:     { icon: 'fas fa-receipt',          color: '#85C9CB' },

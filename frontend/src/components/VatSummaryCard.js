@@ -29,11 +29,11 @@ const VatSummaryCard = ({ token, params }) => {
   const [exporting, setExporting] = useState(false)
   const key = JSON.stringify(params)
 
-  const exportReport = async () => {
+  const exportReport = async (format = 'xlsx') => {
     setExporting(true)
     setError('')
     try {
-      await downloadVatReport(token, params, data?.label)
+      await downloadVatReport(token, params, data?.label, format)
     } catch (e) {
       setError(e.message)
     } finally {
@@ -57,9 +57,14 @@ const VatSummaryCard = ({ token, params }) => {
     <div style={box}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 8 }}>
         <h5 style={{ color: '#ffffff', fontWeight: 700, marginBottom: 4 }}>Thuế GTGT trên doanh thu{data ? ` — ${data.label}` : ''}</h5>
-        <button type='button' className='btn btn-sm btn-outline-info' disabled={exporting || loading} onClick={exportReport}>
-          <i className='fas fa-file-excel me-2'></i>{exporting ? 'Đang xuất...' : 'Xuất báo cáo thuế'}
+        <div style={{ display: 'flex', gap: 8 }}>
+          <button type='button' className='btn btn-sm btn-outline-info' disabled={exporting || loading} onClick={() => exportReport('xlsx')}>
+          <i className='fas fa-file-excel me-2'></i>{exporting ? 'Đang xuất...' : 'Xuất Excel'}
         </button>
+          <button type='button' className='btn btn-sm btn-outline-info' disabled={exporting || loading} onClick={() => exportReport('pdf')}>
+            <i className='fas fa-file-pdf me-2'></i>{exporting ? 'Đang xuất...' : 'Xuất PDF'}
+          </button>
+        </div>
       </div>
       <div style={{ color: '#8a8fa3', fontSize: 12, marginBottom: 14 }}>
         Doanh thu thuần là đơn giao thành công trừ tiền đã hoàn cho khách qua đổi trả. Thuế tính từ giá bán đã gồm thuế, mỗi đơn theo mức thuế tại ngày giao hàng trong bảng thuế ở trang Hóa Đơn Điện Tử.

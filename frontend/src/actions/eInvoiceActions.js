@@ -42,17 +42,18 @@ export const saveTaxSettings = (token, body) => wrap(axios.put('/api/einvoices/t
 
 export const fetchVatSummary = (token, params) => wrap(axios.get('/api/einvoices/vat-summary', authConfig(token, { params })), (d) => Array.isArray(d.byRate))
 
-export const downloadVatReport = async (token, params, label = '') => {
+export const downloadVatReport = async (token, params, label = '', format = 'xlsx') => {
+  const ext = format === 'pdf' ? 'pdf' : 'xlsx'
   let res
   try {
-    res = await axios.get('/api/einvoices/vat-summary/export', authConfig(token, { params, responseType: 'blob' }))
+    res = await axios.get('/api/einvoices/vat-summary/export', authConfig(token, { params: ext === 'pdf' ? { ...params, format: 'pdf' } : params, responseType: 'blob' }))
   } catch (error) {
     throw new Error(getApiError(error))
   }
   const url = window.URL.createObjectURL(res.data)
   const link = document.createElement('a')
   link.href = url
-  link.download = `bao-cao-thue-gtgt${label ? `-${label.replace(/[^\w]+/g, '-').replace(/^-|-$/g, '')}` : ''}.xlsx`
+  link.download = `bao-cao-thue-gtgt${label ? `-${label.replace(/[^\w]+/g, '-').replace(/^-|-$/g, '')}` : ''}.${ext}`
   document.body.appendChild(link)
   link.click()
   link.remove()

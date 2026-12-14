@@ -5,6 +5,7 @@ import Meta from '../components/Meta'
 import Message from '../components/Message'
 import Loader from '../components/Loader'
 import RevenueBarChart from '../components/RevenueBarChart'
+import RevenueLineChart from '../components/RevenueLineChart'
 import { getRevenueAnalytics, exportOrdersToExcel, exportRevenueToPdf } from '../actions/orderAdminActions'
 import { exportImportsExcel } from '../actions/importActions'
 import BackButton from '../components/BackButton'
@@ -148,7 +149,7 @@ const AdminRevenueScreen = () => {
   useEffect(() => {
     fetchData()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [period, month, year, quarter, startDate, endDate])
 
   const stats = data?.stats || {}
   const comparison = data?.comparison || {}
@@ -409,6 +410,13 @@ const AdminRevenueScreen = () => {
                 </table>
               </div>
             )}
+          </div>
+
+          <div style={{ ...cardStyle, marginBottom: 20 }}>
+            <h5 style={{ color: '#ffffff', fontWeight: 700, marginBottom: 16 }}>
+              Biến động doanh thu theo {data.trend?.granularity === 'month' ? 'tháng' : 'ngày'} — {data.label}
+            </h5>
+            <RevenueLineChart points={data.trend?.points || []} unit={data.trend?.granularity === 'month' ? 'tháng' : 'ngày'} />
           </div>
 
           <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', marginBottom: 20 }}>

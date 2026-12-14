@@ -34,6 +34,7 @@ const EInvoice = {
 jest.unstable_mockModule('../models/eInvoiceModel.js', () => ({ default: EInvoice }))
 const taxState = { doc: null }
 jest.unstable_mockModule('../models/taxSettingModel.js', () => ({ default: { findOne: () => ({ lean: async () => taxState.doc }), findOneAndUpdate: async () => ({}) } }))
+jest.unstable_mockModule('../controllers/notificationController.js', () => ({ createNotification: async () => {} }))
 jest.unstable_mockModule('../models/orderModel.js', () => ({ default: { findById: async () => order } }))
 
 mongoose.connection.collection = () => ({ findOneAndUpdate: async () => ({ seq: ++store.seq }) })
