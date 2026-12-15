@@ -53,3 +53,58 @@ export function computeTotalWeight(orderItems, frontendTotalWeight) {
 export function voucherDiscountMatches(submittedDiscount, expectedDiscount) {
   return Math.abs(Number(submittedDiscount || 0) - expectedDiscount) <= 1
 }
+
+export const MAX_ITEM_QTY = 50
+export const MAX_DELIVERY_FEE = 2000000
+
+// Mỗi dòng hàng cần mã sản phẩm hợp lệ và số lượng nguyên dương, chặn qty âm làm cộng ngược tồn kho
+export function validateOrderItems(orderItems) {
+  for (const item of orderItems || []) {
+    if (!/^[a-f0-9]{24}$/i.test(String(item?.product || ''))) {
+      return { valid: false, status: 400, message: 'Mã sản phẩm trong đơn không hợp lệ' }
+    }
+    const qty = item.qty
+    if (!Number.isInteger(qty) || qty < 1 || qty > MAX_ITEM_QTY) {
+      return { valid: false, status: 400, message: `Số lượng mỗi sản phẩm phải là số nguyên từ 1 đến ${MAX_ITEM_QTY}` }
+    }
+  }
+  return { valid: true }
+}
+
+// Tạm tính do server tính từ giá đã đối chiếu với DB, không dùng số client gửi
+export function computeItemsPrice(orderItems) {
+  return (orderItems || []).reduce((sum, item) => sum + Number(item.price) * item.qty, 0)
+}
+
+// Phí ship lấy từ báo giá hãng vận chuyển ở bước trước, ở đây chỉ chặn giá trị phi lý
+export function isValidDeliveryFee(fee) {
+  const n = Number(fee)
+  return Number.isFinite(n) && Number.isInteger(n) && n >= 0 && n <= MAX_DELIVERY_FEE
+}
+
+// Tổng tiền phải bằng tạm tính + phí ship - giảm giá, lệch tối đa 1đ
+export function expectedTotal({ itemsPrice, deliveryFee, discountAmount }) {
+  return Number(itemsPrice) + Number(deliveryFee || 0) - Number(discountAmount || 0)
+}
+
+export function totalMatches(submittedTotal, expected) {
+  return Math.abs(Number(submittedTotal) - expected) <= 1
+}
+
+// Mã chuyển khoản có dạng TT + 6 số, khớp với bộ lọc của webhook SePay
+export const TRANSFER_CODE_RE = /^TT\d{6}$/
+
+export function randomTransferCode() {
+  return 'TT' + String(Math.floor(100000 + Math.random() * 900000))
+}
+
+// Dùng mã client gửi nếu đúng dạng và chưa ai dùng, ngược lại cấp mã mới chưa trùng
+export async function allocateTransferCode(requested, isTaken, maxTries = 20) {
+  const wanted = String(requested || '').trim().toUpperCase()
+  if (TRANSFER_CODE_RE.test(wanted) && !(await isTaken(wanted))) return wanted
+  for (let i = 0; i < maxTries; i += 1) {
+    const code = randomTransferCode()
+    if (!(await isTaken(code))) return code
+  }
+  throw new Error('Không cấp được mã chuyển khoản, vui lòng thử lại')
+}

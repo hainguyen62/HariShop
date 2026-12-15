@@ -1,5 +1,4 @@
 import asyncHandler from 'express-async-handler'
-import crypto from 'crypto'
 import mongoose from 'mongoose'
 import Order from '../models/orderModel.js'
 import Product from '../models/productModel.js'
@@ -8,10 +7,11 @@ import Voucher from '../models/voucherModel.js'
 import ReturnRequest from '../models/returnRequestModel.js'
 import { applyVoucherLogic } from './voucherController.js'
 import { resolvePeriodRange } from '../utils/reportPeriod.js'
-import { pickGranularity, buildTrendPoints } from '../utils/revenueTrend.js'
 import { getProfitData } from '../utils/reportData.js'
 import { createNotification } from './notificationController.js'
-import { validateOrderInput, findPriceMismatches, computeTotalWeight, voucherDiscountMatches } from '../utils/checkoutValidation.js'
+import { canViewOrder } from '../utils/orderAccess.js'
+import { verifySepaySignature } from '../utils/sepaySignature.js'
+import { validateOrderInput, validateOrderItems, computeItemsPrice, isValidDeliveryFee, expectedTotal, totalMatches, allocateTransferCode, findPriceMismatches, computeTotalWeight, voucherDiscountMatches } from '../utils/checkoutValidation.js'
 import { computeWarrantyStatus } from '../utils/warranty.js'
 import ghtkProvider from '../services/shipping/providers/ghtk.js'
 import logger from '../utils/logger.js'
@@ -499,8 +499,9 @@ const addOrderItems = asyncHandler(async (req, res) => {
     }
   }
 
-  if (isNaN(itemsPrice) || itemsPrice < 0) { res.status(400); throw new Error('Invalid items price') }
-  if (isNaN(totalPrice) || totalPrice <= 0) { res.status(400); throw new Error('Invalid total price') }
+  const itemsCheck = validateOrderItems(orderItems)
+  if (!itemsCheck.valid) { res.status(itemsCheck.status); throw new Error(itemsCheck.message) }
+  if (!isValidDeliveryFee(deliveryFee || 0)) { res.status(400); throw new Error('Phí vận chuyển không hợp lệ') }
 
   // ── MỚI (B8): kiểm tra lại GIÁ THẬT của từng sản phẩm ngay trước khi tạo đơn ──
   // Phòng trường hợp Flash Sale đã hết hạn (hoặc giá đổi) trong lúc khách đang thanh
@@ -520,6 +521,13 @@ const addOrderItems = asyncHandler(async (req, res) => {
     throw new Error(`Giá của ${priceMismatches.length} sản phẩm đã thay đổi (có thể do khuyến mãi vừa kết thúc): ${detail}. Vui lòng quay lại giỏ hàng để cập nhật giá mới nhất trước khi đặt hàng.`)
   }
 
+  // Tạm tính do server tính lại từ giá đã đối chiếu, số client gửi chỉ để so khớp
+  const serverItemsPrice = computeItemsPrice(orderItems)
+  if (Number(itemsPrice) !== serverItemsPrice) {
+    res.status(409)
+    throw new Error('Tạm tính không khớp với giá hiện tại, vui lòng quay lại giỏ hàng và thử lại.')
+  }
+
   const totalWeight = computeTotalWeight(orderItems, frontendTotalWeight)
 
   // ── MỚI: validate voucher TRƯỚC KHI tạo đơn (fail-fast). Trước đây
@@ -529,6 +537,7 @@ const addOrderItems = asyncHandler(async (req, res) => {
   // nếu voucher không hợp lệ, từ chối tạo đơn ngay — đúng yêu cầu "Nếu
   // không hợp lệ → Không tạo đơn, trả lỗi tương ứng".
   let voucherDoc = null
+  let discountAmount = 0
   const normalizedVoucherCode = String(voucherCode || '').trim().toUpperCase()
   if (normalizedVoucherCode) {
     voucherDoc = await Voucher.findOne({ code: normalizedVoucherCode })
@@ -541,7 +550,7 @@ const addOrderItems = asyncHandler(async (req, res) => {
     )]
     const check = applyVoucherLogic({
       voucher: voucherDoc,
-      orderAmount: itemsPrice,
+      orderAmount: serverItemsPrice,
       userId: req.user._id,
       shippingFee: deliveryFee || 0,
       categories,
@@ -556,7 +565,17 @@ const addOrderItems = asyncHandler(async (req, res) => {
       res.status(409)
       throw new Error('Số tiền giảm giá không khớp, vui lòng thử lại từ giỏ hàng.')
     }
+    discountAmount = check.discountAmount
   }
+
+  const serverTotal = expectedTotal({ itemsPrice: serverItemsPrice, deliveryFee, discountAmount })
+  if (!(serverTotal > 0) || !totalMatches(totalPrice, serverTotal)) {
+    res.status(409)
+    throw new Error('Tổng tiền không khớp, vui lòng quay lại giỏ hàng và thử lại.')
+  }
+
+  // Mã chuyển khoản do server cấp, mã client gửi chỉ được dùng khi hợp lệ và chưa trùng
+  const safeTransferContent = await allocateTransferCode(transferContent, async (code) => Boolean(await Order.exists({ transferContent: code })))
 
   // ── MỚI: gộp tạo đơn + trừ kho + tăng lượt voucher vào 1 transaction
   // MongoDB duy nhất — "tất cả hoặc không gì cả". Nếu bất kỳ sản phẩm nào
@@ -601,13 +620,13 @@ const addOrderItems = asyncHandler(async (req, res) => {
     discountValue:       voucherDoc ? voucherDoc.value : 0,
     shopMessage:         shopMessage || '',
     totalWeight,
-    itemsPrice,
+    itemsPrice:          serverItemsPrice,
     deliveryFee:         deliveryFee || 0,
-    voucherDiscount:     voucherDoc ? (voucherDiscount || 0) : 0,
+    voucherDiscount:     voucherDoc ? discountAmount : 0,
     taxPrice:            taxPrice || 0,
     shippingPrice:       shippingPrice || 0,
-    totalPrice,
-    transferContent:     transferContent || '',
+    totalPrice:          serverTotal,
+    transferContent:     safeTransferContent,
     exportRequired:      true,
     // ── MỚI (A3): khởi tạo trạng thái timeline ──────────────────
     status: 'pending',
@@ -690,11 +709,14 @@ const addOrderItems = asyncHandler(async (req, res) => {
 // @access  Private
 const getOrderById = asyncHandler(async (req, res) => {
   const order = await Order.findById(req.params.id).populate('user', 'name email codRestricted codFailCount')
-  if (order) {
-    res.json(order)
-  } else {
+  if (!order) {
     res.status(404); throw new Error('Order not found')
   }
+  // Chỉ chủ đơn hoặc admin được xem, trả 404 cho người khác để không lộ việc đơn có tồn tại
+  if (!canViewOrder(order, req.user)) {
+    res.status(404); throw new Error('Order not found')
+  }
+  res.json(order)
 })
 
 // MỚI: tra cứu bảo hành công khai — không cần đăng nhập, khách vãng lai chỉ
@@ -1022,6 +1044,20 @@ const updateOrderToDelivered = asyncHandler(async (req, res) => {
   }
 })
 
+// Hủy vận đơn GHN nếu có, không ném lỗi: GHN từ chối khi hàng đã được lấy, khi đó admin xử lý tay
+async function cancelGHNShipment(order) {
+  if (!order.ghnOrderCode) return { attempted: false, ok: true }
+  try {
+    const { token, shopId } = ghnCredentials()
+    await ghnFetchJson('/v2/switch-status/cancel', { token, shopId, body: { order_codes: [order.ghnOrderCode] } })
+    logger.info(`[Cancel] Đã hủy vận đơn GHN ${order.ghnOrderCode}`)
+    return { attempted: true, ok: true }
+  } catch (e) {
+    logger.warn(`[Cancel] Không hủy được vận đơn GHN ${order.ghnOrderCode}: ${e.message}`)
+    return { attempted: true, ok: false, message: String(e.message || 'lỗi không rõ').slice(0, 120) }
+  }
+}
+
 // @desc    Admin cập nhật trạng thái đơn hàng chi tiết (timeline)
 // @route   PUT /api/orders/:id/status
 // @access  Private/Admin
@@ -1039,7 +1075,19 @@ const updateOrderStatus = asyncHandler(async (req, res) => {
   assertPaymentSettled(order, res, status)
   assertExported(order, res, status)
 
-  pushStatusHistory(order, status, note, req.user?._id)
+  const previousStatus = order.status
+  const statusChanged = previousStatus !== status
+
+  // Admin hủy đơn thì hủy luôn vận đơn GHN, tránh shipper vẫn đến lấy hàng
+  let historyNote = note
+  if (status === 'cancelled' && statusChanged) {
+    const carrier = await cancelGHNShipment(order)
+    if (carrier.attempted && !carrier.ok) {
+      historyNote = `${note ? `${note}. ` : ''}Chưa hủy được vận đơn GHN ${order.ghnOrderCode} (${carrier.message}), cần hủy tay trên GHN`
+    }
+  }
+
+  pushStatusHistory(order, status, historyNote, req.user?._id)
 
   // ── Đồng bộ các cờ cũ (isDelivered/isCancelled) để tương thích
   // ngược với các phần code khác đang dùng isDelivered/isCancelled ──
@@ -1084,7 +1132,8 @@ const updateOrderStatus = asyncHandler(async (req, res) => {
   await notifyCustomerOrderStatus(order, status)
 
   // ── MỚI (B1): tăng codFailCount / khóa COD khi giao thất bại, reset khi giao thành công ──
-  await handleCodRestrictionOnStatusChange(order, status)
+  // Chỉ tính khi trạng thái thật sự đổi, đặt lại cùng trạng thái không cộng thêm lần nữa
+  if (statusChanged) await handleCodRestrictionOnStatusChange(order, status)
 
   res.json(updatedOrder)
 })
@@ -2086,43 +2135,21 @@ const completeOverpaidRefund = asyncHandler(async (req, res) => {
 //     req.body đã parse rồi JSON.stringify lại — 2 cái có thể lệch nhau do
 //     thứ tự key/khoảng trắng khác bản gốc, khiến chữ ký luôn sai)
 // Đồng thời chống replay: từ chối nếu timestamp lệch giờ server quá 5 phút.
-function verifySepaySignature(req) {
-  const secret = (process.env.SEPAY_SECRET || '').trim()
-  if (!secret) {
-    // Chưa cấu hình SEPAY_SECRET trên server — coi như CHƯA bật xác thực,
-    // cho qua nhưng cảnh báo rõ trong log để không bị quên.
-    logger.warn('[SePay Webhook] SEPAY_SECRET chưa được cấu hình — đang chạy KHÔNG xác thực chữ ký. Chỉ chấp nhận khi test nội bộ, KHÔNG dùng cho production.')
-    return { ok: true, skipped: true }
-  }
-
-  const signatureHeader = req.headers['x-sepay-signature'] || ''
-  const timestampHeader = req.headers['x-sepay-timestamp'] || ''
-
-  if (!signatureHeader || !timestampHeader) {
-    return { ok: false, reason: 'Thiếu header X-SePay-Signature hoặc X-SePay-Timestamp' }
-  }
-
-  const timestamp = Number(timestampHeader)
-  if (!Number.isFinite(timestamp) || Math.abs(Date.now() / 1000 - timestamp) > 300) {
-    return { ok: false, reason: 'Timestamp không hợp lệ hoặc đã hết hạn (lệch quá 5 phút)' }
-  }
-
-  const rawBody = req.rawBody ? req.rawBody.toString('utf8') : ''
-  const expected = 'sha256=' + crypto
-    .createHmac('sha256', secret)
-    .update(`${timestamp}.${rawBody}`)
-    .digest('hex')
-
-  const sigBuf = Buffer.from(String(signatureHeader))
-  const expBuf = Buffer.from(expected)
-  const valid = sigBuf.length === expBuf.length && crypto.timingSafeEqual(sigBuf, expBuf)
-
-  return valid ? { ok: true, skipped: false } : { ok: false, reason: 'Chữ ký không khớp' }
+function verifySepay(req) {
+  const result = verifySepaySignature({
+    headers: req.headers,
+    rawBody: req.rawBody ? req.rawBody.toString('utf8') : '',
+    secret: process.env.SEPAY_SECRET,
+    nodeEnv: process.env.NODE_ENV,
+  })
+  if (result.skipped) logger.warn('[SePay Webhook] SEPAY_SECRET chưa được cấu hình, đang chạy KHÔNG xác thực chữ ký. Chỉ chấp nhận khi test nội bộ.')
+  if (result.misconfigured) logger.error('[SePay Webhook] Production nhưng thiếu SEPAY_SECRET, từ chối mọi webhook.')
+  return result
 }
 
 const sepayWebhook = async (req, res) => {
   try {
-    const verification = verifySepaySignature(req)
+    const verification = verifySepay(req)
     if (!verification.ok) {
       logger.warn(`[SePay Webhook] Từ chối — ${verification.reason}`)
       return res.status(401).json({ success: false, message: 'Invalid signature' })
@@ -2144,7 +2171,14 @@ const sepayWebhook = async (req, res) => {
     }
 
     const transferCode = match[0]
-    const order = await Order.findOne({ transferContent: transferCode })
+    // Mã trùng giữa nhiều đơn (dữ liệu cũ) thì ưu tiên đơn chưa trả tiền, còn mơ hồ thì không tự cộng tiền
+    const candidates = await Order.find({ transferContent: transferCode }).limit(5)
+    const open = candidates.filter((o) => !o.isPaid)
+    if (candidates.length > 1 && open.length !== 1) {
+      logger.warn(`[SePay Webhook] Mã ${transferCode} trùng ${candidates.length} đơn, cần admin đối soát thủ công`)
+      return res.status(200).json({ success: true, message: 'Mã chuyển khoản trùng nhiều đơn, cần đối soát thủ công' })
+    }
+    const order = candidates.length > 1 ? open[0] : candidates[0]
 
     if (!order) {
       return res.status(200).json({ success: true, message: 'Không tìm thấy đơn hàng' })
@@ -2324,20 +2358,6 @@ const getRevenueAnalytics = asyncHandler(async (req, res) => {
   ])
   const dailyRevenue = dailyAgg.map((d) => ({ date: d._id, revenue: d.revenue, orders: d.orders }))
 
-  // Biến động doanh thu: tháng gom theo ngày, quý và năm gom theo tháng
-  const granularity = pickGranularity(period, start, end)
-  const trendAgg = await Order.aggregate([
-    { $match: { ...deliveredMatch, deliveredAt: { $gte: start, $lte: end } } },
-    {
-      $group: {
-        _id: { $dateToString: { format: granularity === 'month' ? '%Y-%m' : '%Y-%m-%d', date: '$deliveredAt', timezone: 'Asia/Ho_Chi_Minh' } },
-        revenue: { $sum: '$totalPrice' },
-        orders: { $sum: 1 },
-      },
-    },
-  ])
-  const trend = { granularity, points: buildTrendPoints({ start, end, granularity, rows: trendAgg }) }
-
   // Tiền đã hoàn cho khách qua đổi trả trong kỳ, tính theo ngày hoàn tất yêu cầu
   const [refundAgg] = await ReturnRequest.aggregate([
     { $match: { status: 'completed', 'refund.amount': { $gt: 0 }, completedAt: { $gte: start, $lte: end } } },
@@ -2404,7 +2424,6 @@ const getRevenueAnalytics = asyncHandler(async (req, res) => {
     label,
     profit,
     dailyRevenue,
-    trend,
     comparison: {
       current:  { label,     total: currentAgg?.total || 0, count: currentAgg?.count || 0 },
       previous: { label: prevLabel, total: prevAgg?.total || 0, count: prevAgg?.count || 0 },
@@ -2571,4 +2590,4 @@ export {
   getAdminBrandBreakdown,
   getRevenueAnalytics,
   deleteOrderByAdmin,
-}
+}

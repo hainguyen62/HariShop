@@ -4,6 +4,7 @@ import { CloudinaryStorage } from 'multer-storage-cloudinary'
 import cloudinary from '../config/cloudinary.js'
 import { protect, admin } from '../middleware/authMiddleware.js'
 import { checkRateLimit } from '../utils/rateLimit.js'
+import { validateImageUrl } from '../utils/imageUrl.js'
 
 const router = express.Router()
 
@@ -56,6 +57,34 @@ router.post('/', protect, admin, (req, res, next) => {
   }
 
   res.send(req.file.path)
+})
+
+// Admin dán link ảnh có sẵn, Cloudinary tự tải về (server không tự fetch nên không bị SSRF)
+router.post('/by-url', protect, admin, async (req, res, next) => {
+  try {
+    if (!checkRateLimit(`upload_${req.user._id}`, 30, 10 * 60 * 1000)) {
+      res.status(429)
+      throw new Error('Bạn upload ảnh quá nhanh, vui lòng thử lại sau ít phút.')
+    }
+    const check = validateImageUrl(req.body?.imageUrl)
+    if (!check.ok) {
+      res.status(400)
+      throw new Error(check.message)
+    }
+    const result = await cloudinary.uploader.upload(check.url, {
+      folder: 'harishop',
+      public_id: `image-${Date.now()}`,
+      allowed_formats: ['jpg', 'jpeg', 'png'],
+      transformation: [{ width: 1200, height: 1200, crop: 'limit', quality: 'auto' }],
+    })
+    res.send(result.secure_url)
+  } catch (e) {
+    if (res.statusCode === 200) {
+      res.status(400)
+      e.message = e.http_code ? 'Cloudinary không tải được ảnh từ link này (chỉ nhận jpg, png)' : e.message
+    }
+    next(e)
+  }
 })
 
 export default router

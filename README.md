@@ -30,7 +30,7 @@
 - Đánh giá & nhận xét sản phẩm sau khi mua
 
 ### 🛠️ Quản trị viên (Admin)
-- Quản lý sản phẩm: thêm, sửa, xóa; upload ảnh (Multer); quản lý biến thể màu và tồn kho theo màu
+- Quản lý sản phẩm: thêm, sửa, xóa; upload ảnh lên Cloudinary (chọn file hoặc dán link ảnh); quản lý biến thể màu và tồn kho theo màu
 - Quản lý đơn hàng: xem danh sách, cập nhật trạng thái giao hàng, duyệt/từ chối yêu cầu hủy
 - Quản lý người dùng: xem danh sách, cấp/thu hồi quyền Admin
 - Quản lý voucher: tạo mã giảm giá (% hoặc số tiền cố định), giới hạn lượt dùng, thời gian hiệu lực
@@ -39,8 +39,12 @@
 
 ### 🔗 Tích hợp bên thứ ba
 - **GHN API** — Resolve địa chỉ tỉnh/quận/phường, báo giá vận chuyển thực tế, tạo vận đơn sau khi đặt hàng, hủy vận đơn khi hủy đơn; fallback phí tạm tính nếu GHN lỗi
+- **GHTK, J&T, Viettel Post** — Provider vận chuyển bổ sung trong `backend/services/shipping/providers` (GHTK chưa kiểm chứng với đơn thật)
 - **SePay VietQR** — Sinh mã `transferContent` duy nhất, build URL QR, nhận webhook xác nhận thanh toán tự động; xác thực chữ ký HMAC-SHA256
 - **Nodemailer (SMTP)** — Gửi email đặt lại mật khẩu tự động
+- **Cloudinary** — Lưu ảnh sản phẩm
+- **Chatbot AI** — Tư vấn sản phẩm qua `/api/chat`, công khai nhưng có giới hạn theo IP và tổng toàn hệ thống (`CHAT_GLOBAL_HOURLY_MAX`)
+- **Hóa đơn điện tử và thuế GTGT** — Bảng thuế suất theo thời gian do admin sửa, hóa đơn mô phỏng (`EINVOICE_PROVIDER=mock`), báo cáo thuế Excel
 
 ---
 
@@ -53,7 +57,11 @@
 | MongoDB + Mongoose | Cơ sở dữ liệu NoSQL + ODM |
 | jsonwebtoken | Xác thực JWT (token 30 ngày) |
 | bcryptjs | Băm mật khẩu (salt 10 vòng) |
-| Multer | Upload ảnh sản phẩm (multipart/form-data) |
+| Multer + Cloudinary | Nhận file ảnh (multipart/form-data) và lưu trên Cloudinary |
+| Passport (Google OAuth) | Đăng nhập bằng Google, vẫn dùng JWT |
+| ExcelJS, PDFKit | Xuất báo cáo Excel, PDF và báo cáo thuế GTGT |
+| Winston | Ghi log có cấu trúc (`backend/logs`, không commit) |
+| Jest | Kiểm thử backend (`npm test`) |
 | Nodemailer | Gửi email qua SMTP |
 | dotenv | Quản lý biến môi trường |
 | cors | Cho phép cross-origin request |
@@ -159,7 +167,6 @@ HariShop/
 │       ├── reducers/
 │       ├── constants/
 │       └── App.js
-├── uploads/                         # Ảnh upload từ Admin (Multer)
 ├── package.json
 └── .env
 ```
@@ -208,8 +215,16 @@ GHN_TOKEN=your_ghn_token
 GHN_SHOP_ID=your_ghn_shop_id
 DEFAULT_SHIP_FEE=30000
 
-# SePay Thanh toán (tuỳ chọn)
+# SePay Thanh toán. Bắt buộc ở production: thiếu SEPAY_SECRET thì webhook bị từ chối
 SEPAY_SECRET=your_sepay_secret
+
+# Cloudinary (ảnh sản phẩm)
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
+
+# Giới hạn gọi chatbot AI mỗi giờ cho cả hệ thống (tuỳ chọn, mặc định 500)
+CHAT_GLOBAL_HOURLY_MAX=500
 
 # Nodemailer Email
 EMAIL_HOST=smtp.gmail.com
@@ -231,7 +246,13 @@ npm run data:import
 npm run data:destroy
 ```
 
-### 5. Chạy ứng dụng
+### 5. Chạy kiểm thử
+
+```bash
+npm test
+```
+
+### 6. Chạy ứng dụng
 
 ```bash
 # Chạy cả backend lẫn frontend cùng lúc (khuyên dùng)
@@ -367,4 +388,4 @@ Sau khi chạy `npm run data:import`:
 
 **Nguyễn Chí Hải** — MSSV: 19110513  
 Trường Đại học Sư Phạm Kỹ Thuật TP. Hồ Chí Minh  
-Khoa Công Nghệ Thông Tin — Học kỳ II, Năm học 2025–2026
+Khoa Công Nghệ Thông Tin — Học kỳ II, Năm học 2025–2026

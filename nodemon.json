@@ -1,0 +1,6 @@
+{
+  "watch": ["backend"],
+  "ext": "js,json",
+  "ignore": ["frontend/*", "node_modules/*", "*.test.js", "backend/logs/*", "backend/data/*"],
+  "delay": "500"
+}

@@ -2,6 +2,7 @@ import asyncHandler from 'express-async-handler'
 import Product from '../models/productModel.js'
 import Voucher from '../models/voucherModel.js'
 import { callAI } from '../utils/aiProvider.js'
+import { checkRateLimit } from '../utils/rateLimit.js'
 
 // ═══════════════════ B2: AI Chatbot tư vấn sản phẩm ═══════════════════ Kèm theo "catalog" sản phẩm thực tế lấy từ MongoDB tại thời điểm hỏi
 
@@ -9,25 +10,16 @@ const MAX_CATALOG_PRODUCTS = 150   // tránh prompt quá dài nếu shop có r�
 const MAX_HISTORY_MESSAGES = 16    // chỉ giữ lại N tin nhắn gần nhất để tiết kiệm token
 const MAX_MESSAGE_LENGTH = 1000    // chặn spam tin nhắn quá dài
 
-// ── Rate limit đơn giản theo IP (tránh spam gọi API tốn phí) ──
-const chatRateLimitMap = new Map()
+// ── Giới hạn gọi AI (provider trả phí): theo IP và theo tổng toàn hệ thống, dùng chung rateLimit.js có dọn bản ghi hết hạn ──
 const CHAT_RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000 // 10 phút
-const CHAT_RATE_LIMIT_MAX = 30 // tối đa 30 tin nhắn / 10 phút / IP
+const CHAT_RATE_LIMIT_MAX = 20 // tối đa 20 tin nhắn / 10 phút / IP
+const CHAT_IP_HOURLY_MAX = 60 // tối đa 60 tin nhắn / giờ / IP
+const CHAT_GLOBAL_HOURLY_MAX = Number(process.env.CHAT_GLOBAL_HOURLY_MAX) || 500 // trần tổng cho cả shop mỗi giờ
 
-const checkChatRateLimit = (ip) => {
-  const now = Date.now()
-  const record = chatRateLimitMap.get(ip) || { count: 0, resetTime: now + CHAT_RATE_LIMIT_WINDOW_MS }
-
-  if (now > record.resetTime) {
-    chatRateLimitMap.set(ip, { count: 1, resetTime: now + CHAT_RATE_LIMIT_WINDOW_MS })
-    return true
-  }
-  if (record.count >= CHAT_RATE_LIMIT_MAX) return false
-
-  record.count += 1
-  chatRateLimitMap.set(ip, record)
-  return true
-}
+export const checkChatRateLimit = (ip) =>
+  checkRateLimit(`chat_ip10_${ip}`, CHAT_RATE_LIMIT_MAX, CHAT_RATE_LIMIT_WINDOW_MS) &&
+  checkRateLimit(`chat_iph_${ip}`, CHAT_IP_HOURLY_MAX, 60 * 60 * 1000) &&
+  checkRateLimit('chat_global_hour', CHAT_GLOBAL_HOURLY_MAX, 60 * 60 * 1000)
 
 // Chuẩn hoá đơn vị RAM/dung lượng về GB — để AI không cần tự quy đổi TB→GB khi so sánh
 // giữa các sản phẩm dùng đơn vị khác nhau (vd "512GB" vs "1TB"), tránh model yếu so sánh sai.
@@ -123,7 +115,7 @@ const chatWithAI = asyncHandler(async (req, res) => {
   const ip = req.ip || req.connection?.remoteAddress || 'unknown'
   if (!checkChatRateLimit(ip)) {
     res.status(429)
-    throw new Error('Bạn đã gửi quá nhiều tin nhắn, vui lòng thử lại sau ít phút.')
+    throw new Error('Trợ lý AI đang quá tải hoặc bạn gửi quá nhiều tin nhắn, vui lòng thử lại sau ít phút.')
   }
 
   const { messages, userName } = req.body
