@@ -112,7 +112,7 @@ export const buildPayload = ({ invoice, order, referenceCode, accountId, now = n
     is_draft: false,
     reference_code: referenceCode,
     ...(process.env.SEPAY_EINVOICE_SELLER_STORE_XID ? { seller_store_xid: process.env.SEPAY_EINVOICE_SELLER_STORE_XID } : {}),
-    payment_method: order?.paymentMethod === 'COD' ? 'TM' : 'CK',
+    payment_method: String(order?.paymentMethod || '').toLowerCase() === 'cod' ? 'TM' : 'CK',
     buyer: {
       type: company ? 'company' : 'personal',
       name: b.name,

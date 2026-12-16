@@ -59,11 +59,12 @@ describe('sepayProvider', () => {
   })
 
   it('payload: ký hiệu theo năm, ngày giờ VN, is_draft boolean', () => {
-    const b = sepay.buildPayload({ invoice, order: { paymentMethod: 'COD' }, referenceCode: 'r', accountId: 'a', now: new Date('2026-12-31T18:00:00Z') })
+    const b = sepay.buildPayload({ invoice, order: { paymentMethod: 'cod' }, referenceCode: 'r', accountId: 'a', now: new Date('2026-12-31T18:00:00Z') })
     expect(b.invoice_series).toBe('C27')
     expect(b.issued_date).toBe('2027-01-01 01:00:00')
     expect(b.is_draft).toBe(false)
     expect(b.payment_method).toBe('TM')
+    expect(sepay.buildPayload({ invoice, order: { paymentMethod: 'online' }, referenceCode: 'r', accountId: 'a' }).payment_method).toBe('CK')
     expect(b.buyer).toMatchObject({ type: 'company', tax_code: '0312345678' })
   })
 

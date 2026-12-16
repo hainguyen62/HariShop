@@ -7,6 +7,7 @@ import Voucher from '../models/voucherModel.js'
 import ReturnRequest from '../models/returnRequestModel.js'
 import { applyVoucherLogic } from './voucherController.js'
 import { resolvePeriodRange } from '../utils/reportPeriod.js'
+import { pickGranularity, buildTrendPoints } from '../utils/revenueTrend.js'
 import { getProfitData } from '../utils/reportData.js'
 import { createNotification } from './notificationController.js'
 import { canViewOrder } from '../utils/orderAccess.js'
@@ -2358,6 +2359,20 @@ const getRevenueAnalytics = asyncHandler(async (req, res) => {
   ])
   const dailyRevenue = dailyAgg.map((d) => ({ date: d._id, revenue: d.revenue, orders: d.orders }))
 
+  // Biến động doanh thu: tháng gom theo ngày, quý và năm gom theo tháng
+  const granularity = pickGranularity(period, start, end)
+  const trendAgg = await Order.aggregate([
+    { $match: { ...deliveredMatch, deliveredAt: { $gte: start, $lte: end } } },
+    {
+      $group: {
+        _id: { $dateToString: { format: granularity === 'month' ? '%Y-%m' : '%Y-%m-%d', date: '$deliveredAt', timezone: 'Asia/Ho_Chi_Minh' } },
+        revenue: { $sum: '$totalPrice' },
+        orders: { $sum: 1 },
+      },
+    },
+  ])
+  const trend = { granularity, points: buildTrendPoints({ start, end, granularity, rows: trendAgg }) }
+
   // Tiền đã hoàn cho khách qua đổi trả trong kỳ, tính theo ngày hoàn tất yêu cầu
   const [refundAgg] = await ReturnRequest.aggregate([
     { $match: { status: 'completed', 'refund.amount': { $gt: 0 }, completedAt: { $gte: start, $lte: end } } },
@@ -2424,6 +2439,7 @@ const getRevenueAnalytics = asyncHandler(async (req, res) => {
     label,
     profit,
     dailyRevenue,
+    trend,
     comparison: {
       current:  { label,     total: currentAgg?.total || 0, count: currentAgg?.count || 0 },
       previous: { label: prevLabel, total: prevAgg?.total || 0, count: prevAgg?.count || 0 },
