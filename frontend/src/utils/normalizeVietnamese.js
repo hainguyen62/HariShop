@@ -56,4 +56,6 @@ export const findHighlightSegments = (original, query) => {
   }
 }
 
-export default { stripDiacritics, normalizeForSearch, findHighlightSegments }
+const normalizeVietnamese = { stripDiacritics, normalizeForSearch, findHighlightSegments }
+
+export default normalizeVietnamese

@@ -22,7 +22,7 @@ const Product = ({ product }) => {
 
   const {
     _id, name, image, price, rating, numReviews, countInStock,
-    isFlashSaleActive, discountPercent, salePrice, flashSaleEndsAt, hasColorPrices,
+    isFlashSaleActive, discountPercent, salePrice, flashSaleEndsAt,
   } = product
   const flashSaleActive = isFlashSaleActive && !expired
   const isInCompare = compareItems.some((x) => x._id === _id)
