@@ -37,3 +37,5 @@ yarn-error.log*
 # Log và dữ liệu crawl thô không đưa vào repo
 backend/logs/
 backend/data/crawled/raw/
+backend/data/crawled/raw/
+backend/logs/
