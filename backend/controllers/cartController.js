@@ -77,7 +77,7 @@ const setCartItem = asyncHandler(async (req, res) => {
       res.status(400)
       throw new Error(`Giỏ hàng tối đa ${MAX_CART_LINES} sản phẩm.`)
     }
-    cart.items.push({ product: productId, color, qty, price: currentPriceOf(product, color) })
+    cart.items.unshift({ product: productId, color, qty, price: currentPriceOf(product, color) })
   }
   await cart.save()
   await respondWithCart(res, cart, { reconcile: false })

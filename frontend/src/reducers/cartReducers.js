@@ -38,10 +38,10 @@ export const cartReducer = (
           ),
         }
       } else {
-        // SP mới hoặc màu khác → thêm vào cuối
+        // SP mới hoặc màu khác → thêm vào đầu
         return {
           ...state,
-          cartItems: [...state.cartItems, item],
+          cartItems: [item, ...state.cartItems],
         }
       }
     }
