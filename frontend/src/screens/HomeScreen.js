@@ -36,6 +36,7 @@ const CATEGORY_ICONS = [
   [/laptop|máy tính/i, 'fa-laptop'],
   [/phụ kiện|phu kien/i, 'fa-headphones'],
 ]
+const brandSlug = (name) => String(name).toLowerCase().replace(/[^a-z0-9]+/g, '')
 const categoryIcon = (name) => (CATEGORY_ICONS.find(([re]) => re.test(name)) || [null, 'fa-box-open'])[1]
 
 const FALLBACK_BRANDS = ['Apple', 'Samsung', 'Xiaomi', 'OPPO', 'Realme'].map((name) => ({ name, count: 0 }))
@@ -224,7 +225,7 @@ const S = {
     border: '1px solid rgba(255,255,255,0.08)',
     display: 'flex', alignItems: 'center', justifyContent: 'center',
   },
-  brandImg: { width: '36px', height: '36px', objectFit: 'contain' },
+  brandImg: { width: '44px', height: '30px', objectFit: 'contain' },
 
   // Ticker
   ticker: {
@@ -432,7 +433,8 @@ const SectionHead = ({ title, right }) => (
 // ─── HomeScreen ────────────────────────────────────────────────────────────
 
 const HomeScreen = ({ match, location }) => {
-  const keyword = location.search ? location.search.split('=')[1] : ''
+  const pathKeyword = match.params.keyword ? encodeURIComponent(match.params.keyword) : ''
+  const keyword = pathKeyword || (location.search ? location.search.split('=')[1] : '')
   const decodedKeyword = keyword ? decodeURIComponent(keyword) : ''
   const pageNumber = match.params.pageNumber || 1
 
@@ -633,7 +635,7 @@ const HomeScreen = ({ match, location }) => {
           <section style={S.section}>
             <SectionHead title='Thương hiệu nổi bật' />
             <div style={{ ...S.cardGrid, ...S.brandGrid }} className='brandGrid'>
-              {brands.map((b) => ({ ...b, to: `/brand/${encodeURIComponent(b.name)}`, ...(BRAND_META[b.name.toLowerCase()] || {}) })).map((item) => (
+              {brands.map((b) => ({ ...b, to: `/brand/${encodeURIComponent(b.name)}`, logo: `/images/brands/${brandSlug(b.name)}.svg`, ...(BRAND_META[b.name.toLowerCase()] || {}) })).map((item) => (
                 <Link
                   key={item.name}
                   to={item.to}
@@ -650,20 +652,20 @@ const HomeScreen = ({ match, location }) => {
                   }}
                 >
                   <div style={S.brandIconWrap}>
-                    {item.img ? (
-                      <img
-                        src={item.img}
-                        alt={item.name}
-                        style={S.brandImg}
-                        onError={(event) => {
-                          event.target.style.display = 'none'
-                          const parent = event.target.parentNode
-                          parent.innerHTML = '<i class="fas fa-mobile-alt" style="color:#85C9CB;font-size:22px"></i>'
-                        }}
-                      />
-                    ) : (
-                      <i className='fas fa-mobile-alt' style={{ color: '#85C9CB', fontSize: '22px' }}></i>
-                    )}
+                    <img
+                      src={item.logo}
+                      alt={item.name}
+                      style={S.brandImg}
+                      onError={(event) => {
+                        const el = event.target
+                        if (item.img && !el.src.endsWith(item.img)) {
+                          el.src = item.img
+                          return
+                        }
+                        el.style.display = 'none'
+                        el.parentNode.innerHTML = '<i class="fas fa-mobile-alt" style="color:#85C9CB;font-size:22px"></i>'
+                      }}
+                    />
                   </div>
                   <div style={S.cardTitle}>{item.name}</div>
                   <div style={S.cardText}>{item.hint || `${item.count} sản phẩm`}</div>

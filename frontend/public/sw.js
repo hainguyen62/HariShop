@@ -1,43 +1,38 @@
-const CACHE_NAME = 'harishop-cache-v1'
+const CACHE_NAME = 'harishop-cache-v2'
+const isLocal = ['localhost', '127.0.0.1'].includes(self.location.hostname)
 
-self.addEventListener('install', (event) => {
+self.addEventListener('install', () => {
   self.skipWaiting()
 })
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((key) => key !== CACHE_NAME)
-          .map((key) => caches.delete(key))
-      )
-    )
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))))
+      .then(() => self.clients.claim())
   )
-  self.clients.claim()
 })
+
+const cacheable = (url) => url.origin === self.location.origin && /^\/(static\/|images\/|uploads\/|fonts\/)/.test(url.pathname)
 
 self.addEventListener('fetch', (event) => {
   const { request } = event
+  const url = new URL(request.url)
 
-  // Chỉ xử lý GET request, bỏ qua API để luôn lấy dữ liệu mới nhất
-  if (request.method !== 'GET' || request.url.includes('/api/')) {
-    return
-  }
+  if (isLocal || request.method !== 'GET' || !/^https?:$/.test(url.protocol) || url.pathname.startsWith('/api/')) return
+  if (!cacheable(url)) return
 
   event.respondWith(
-    caches.match(request).then((cachedResponse) => {
-      if (cachedResponse) return cachedResponse
-
-      return fetch(request)
-        .then((networkResponse) => {
-          const responseClone = networkResponse.clone()
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(request, responseClone)
-          })
-          return networkResponse
+    caches.open(CACHE_NAME).then(async (cache) => {
+      const cached = await cache.match(request)
+      const network = fetch(request)
+        .then((res) => {
+          if (res && res.ok) cache.put(request, res.clone())
+          return res
         })
-        .catch(() => cachedResponse)
+        .catch(() => cached || Response.error())
+      return cached || network
     })
   )
 })
