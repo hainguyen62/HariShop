@@ -3,10 +3,14 @@ import Product from '../models/productModel.js'
 import Voucher from '../models/voucherModel.js'
 import { callAI } from '../utils/aiProvider.js'
 import { checkRateLimit } from '../utils/rateLimit.js'
+import { createMemoryCache } from '../utils/memoryCache.js'
+import { prepareCatalog, selectCatalog, buildCatalogText, buildQueryContext } from '../utils/chatCatalog.js'
 
 // ═══════════════════ B2: AI Chatbot tư vấn sản phẩm ═══════════════════ Kèm theo "catalog" sản phẩm thực tế lấy từ MongoDB tại thời điểm hỏi
 
-const MAX_CATALOG_PRODUCTS = 150   // tránh prompt quá dài nếu shop có rất nhiều sản phẩm
+const MAX_SCAN_PRODUCTS = 1000     // số sản phẩm tối đa đọc từ DB để chọn lọc
+const CATALOG_CACHE_MS = 60 * 1000 // dùng lại danh mục trong 1 phút, giảm truy vấn DB
+const catalogCache = createMemoryCache({ ttlMs: CATALOG_CACHE_MS, maxEntries: 1 })
 const MAX_HISTORY_MESSAGES = 16    // chỉ giữ lại N tin nhắn gần nhất để tiết kiệm token
 const MAX_MESSAGE_LENGTH = 1000    // chặn spam tin nhắn quá dài
 
@@ -20,47 +24,6 @@ export const checkChatRateLimit = (ip) =>
   checkRateLimit(`chat_ip10_${ip}`, CHAT_RATE_LIMIT_MAX, CHAT_RATE_LIMIT_WINDOW_MS) &&
   checkRateLimit(`chat_iph_${ip}`, CHAT_IP_HOURLY_MAX, 60 * 60 * 1000) &&
   checkRateLimit('chat_global_hour', CHAT_GLOBAL_HOURLY_MAX, 60 * 60 * 1000)
-
-// Chuẩn hoá đơn vị RAM/dung lượng về GB — để AI không cần tự quy đổi TB→GB khi so sánh
-// giữa các sản phẩm dùng đơn vị khác nhau (vd "512GB" vs "1TB"), tránh model yếu so sánh sai.
-const normalizeUnitHint = (str) => {
-  if (!str) return ''
-  const match = String(str).match(/([\d.]+)\s*TB/i)
-  if (!match) return ''
-  const gb = Math.round(parseFloat(match[1]) * 1024)
-  return ` (~${gb}GB)`
-}
-
-// ── Format 1 sản phẩm thành 1 khối text ngắn gọn cho system prompt ──
-const formatProductForPrompt = (p) => {
-  const lines = []
-  lines.push(`- id:${p._id} | ${p.name} | ${p.brand} | ${p.category} | Giá: ${Number(p.price).toLocaleString('vi-VN')}đ`)
-
-  if (Array.isArray(p.colors) && p.colors.length > 0) {
-    const stockText = p.colors
-      .map((c) => `${c.name} (${c.countInStock > 0 ? `còn ${c.countInStock}` : 'hết hàng'})`)
-      .join(', ')
-    lines.push(`  Màu/Tồn kho: ${stockText}`)
-  } else {
-    lines.push(`  Tồn kho: ${p.countInStock > 0 ? `còn ${p.countInStock}` : 'hết hàng'}`)
-  }
-
-  const s = p.specs || {}
-  const specParts = []
-  if (s.ram) specParts.push(`RAM ${s.ram}${normalizeUnitHint(s.ram)}`)
-  if (s.storage) specParts.push(`Bộ nhớ ${s.storage}${normalizeUnitHint(s.storage)}`)
-  if (s.battery) specParts.push(`Pin ${s.battery}mAh`)
-  if (s.screenSize || s.screenType) specParts.push(`Màn hình ${[s.screenSize, s.screenType].filter(Boolean).join(' ')}`)
-  if (s.camera) specParts.push(`Camera sau ${s.camera}`)
-  if (s.cameraFront) specParts.push(`Camera trước ${s.cameraFront}`)
-  if (s.chip) specParts.push(`Chip ${s.chip}`)
-  if (s.os) specParts.push(`HĐH ${s.os}`)
-  if (specParts.length > 0) lines.push(`  Thông số: ${specParts.join(' | ')}`)
-
-  if (p.rating > 0) lines.push(`  Đánh giá: ${p.rating}/5 (${p.numReviews} lượt)`)
-
-  return lines.join('\n')
-}
 
 // ── Format 1 voucher đang còn hiệu lực thành text ngắn gọn cho system prompt ──
 const formatVoucherForPrompt = (v) => {
@@ -77,7 +40,7 @@ Bạn là trợ lý tư vấn bán hàng AI của HariShop — cửa hàng chuy�
 ${userName ? `Khách hàng đang trò chuyện tên là "${userName}".` : ''}
 
 QUY TẮC BẮT BUỘC:
-1. CHỈ được tư vấn, nhắc đến sản phẩm có trong DANH SÁCH SẢN PHẨM bên dưới. Tuyệt đối không bịa ra sản phẩm, giá, hoặc thông số không có trong danh sách.
+1. CHỈ được tư vấn, nhắc đến sản phẩm có trong DANH SÁCH SẢN PHẨM bên dưới. Tuyệt đối không bịa ra sản phẩm, giá, hoặc thông số không có trong danh sách. Mục SẢN PHẨM CHI TIẾT đã được lọc theo câu hỏi của khách, không có nghĩa shop chỉ bán những máy đó. Sản phẩm ở mục SẢN PHẨM KHÁC chỉ có tên, giá và tình trạng hàng, không có thông số: nếu cần thông số của máy đó thì nói chưa có thông tin chi tiết, không được đoán.
 2. Luôn trả lời bằng tiếng Việt, giọng thân thiện, ngắn gọn (khoảng 2-5 câu), đi thẳng vào trọng tâm.
 3. Khi khách hỏi theo ngân sách/nhu cầu, hãy lọc và gợi ý 1-3 sản phẩm phù hợp nhất, giải thích ngắn gọn lý do (giá, pin, camera, hiệu năng...).
 4. Nếu sản phẩm khách muốn hết hàng ở màu nào đó, hãy nói rõ và gợi ý màu còn hàng khác nếu có.
@@ -140,17 +103,21 @@ const chatWithAI = asyncHandler(async (req, res) => {
   }
 
   // Lấy catalog sản phẩm thực tế từ MongoDB
-  const products = await Product.find({})
-    .select('name brand category price countInStock colors specs rating numReviews')
-    .sort({ createdAt: -1 })
-    .limit(MAX_CATALOG_PRODUCTS)
-    .lean()
+  let prepared = catalogCache.get('catalog')
+  if (!prepared) {
+    const products = await Product.find({})
+      .select('name brand category price countInStock colors specs rating numReviews')
+      .sort({ createdAt: -1 })
+      .limit(MAX_SCAN_PRODUCTS)
+      .lean()
+    prepared = prepareCatalog(products)
+    catalogCache.set('catalog', prepared)
+  }
 
-  const catalogText = products.length > 0
-    ? products.map(formatProductForPrompt).join('\n')
-    : '(Hiện shop chưa có sản phẩm nào trong hệ thống)'
+  const selection = selectCatalog(prepared, buildQueryContext(sanitizedHistory))
+  const catalogText = buildCatalogText(selection, prepared)
 
-  const validProductIds = new Set(products.map((p) => p._id.toString()))
+  const validProductIds = new Set(prepared.map((p) => p._id.toString()))
 
   // Lấy danh sách voucher đang còn hiệu lực (isActive, chưa hết hạn, đã tới ngày bắt đầu, chưa hết lượt dùng)
   const now = new Date()
