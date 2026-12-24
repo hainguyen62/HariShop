@@ -584,7 +584,7 @@ const HomeScreen = ({ match, location }) => {
                   </div>
                 </div>
                 <div style={S.promoBanners}>
-                  <Link to='/search/iphone' style={S.promoBanner}>
+                  <Link to='/search/iphone' style={S.promoBanner} data-true-color>
                     <img
                       src={LANDING_BANNERS.b1}
                       alt='iPhone'
@@ -596,7 +596,7 @@ const HomeScreen = ({ match, location }) => {
                       <div style={S.promoSub}>Đổi nhanh – chốt gọn</div>
                     </div>
                   </Link>
-                  <Link to='/brand/Samsung' style={S.promoBanner}>
+                  <Link to='/brand/Samsung' style={S.promoBanner} data-true-color>
                     <img
                       src={LANDING_BANNERS.b2}
                       alt='Samsung'

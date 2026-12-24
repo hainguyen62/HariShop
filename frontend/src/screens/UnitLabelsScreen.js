@@ -265,7 +265,7 @@ const UnitLabelsScreen = ({ location }) => {
       <div className='unit-print-area'>
         {units.filter((u) => selected.includes(u.code)).map((u) => (
           <div className='unit-label' key={u.code}>
-            <QRCodeSVG value={u.code} size={84} />
+            <QRCodeSVG data-true-color value={u.code} size={84} />
             <b>{u.code}</b>
             <span>{u.productName}{u.color ? ` · ${u.color}` : ''}</span>
             {u.imei && <span style={{ display: 'block' }}>IMEI {u.imei}</span>}

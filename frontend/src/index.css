@@ -31,13 +31,6 @@
 }
 
 
-[data-theme="light"] {
-  --bg-main: var(--bg-main-light);
-  --bg-card: var(--bg-card-light);
-  --text-primary: var(--text-primary-light);
-  --bg-navbar: rgba(255,255,255,0.95);
-}
-
 [data-theme="dark"] {
   --bg-main: var(--bg-main-dark);
   --bg-card: var(--bg-card-dark);
@@ -601,4 +594,24 @@ h3 {
 .notification-delete-btn:hover {
   color: #ff6b6b !important;
   background: rgba(255, 107, 107, 0.12) !important;
+}
+
+/* Chế độ sáng: đảo màu toàn trang, giữ nguyên ảnh và ô màu sản phẩm */
+@media screen {
+  html[data-theme="light"] {
+    filter: invert(1) hue-rotate(180deg);
+    background: #0f0f23;
+  }
+
+  html[data-theme="light"] img,
+  html[data-theme="light"] video,
+  html[data-theme="light"] input[type="color"],
+  html[data-theme="light"] [data-true-color] {
+    filter: invert(1) hue-rotate(180deg);
+  }
+
+  html[data-theme="light"] [data-true-color] img,
+  html[data-theme="light"] img[src*="/images/brands/"] {
+    filter: none;
+  }
 }

@@ -30,6 +30,19 @@ const Section = ({ icon, title, children }) => (
   </div>
 )
 
+const Faq = ({ q, children }) => (
+  <div style={{ border: '1px solid rgba(133,201,203,0.25)', borderRadius: 10, marginBottom: 12, overflow: 'hidden' }}>
+    <div style={{ display: 'flex', gap: 10, padding: '10px 14px', background: 'rgba(133,201,203,0.14)', color: '#85C9CB', fontWeight: 700, fontSize: 15 }}>
+      <span>Hỏi:</span>
+      <span>{q}</span>
+    </div>
+    <div style={{ display: 'flex', gap: 10, padding: '10px 14px' }}>
+      <span style={{ fontWeight: 700, color: '#ffffff' }}>Đáp:</span>
+      <span>{children}</span>
+    </div>
+  </div>
+)
+
 const cellStyle = { border: '1px solid rgba(255,255,255,0.12)', padding: '8px 10px', verticalAlign: 'top' }
 
 const Table = ({ head, rows }) => (
@@ -152,19 +165,23 @@ const WarrantyPolicyScreen = () => {
           <li>HariShop liên hệ xác nhận và hướng dẫn cách gửi máy. Các mục bạn tick chỉ để phân loại ban đầu, kết quả cuối cùng dựa trên kiểm tra thực tế. Theo dõi tiến trình tại <Link to='/my-returns' style={{ color: '#85C9CB' }}>Yêu cầu của tôi</Link>.</li>
           <li>Bạn mang máy đến điểm tiếp nhận hoặc gửi theo mục 6, kèm mã đơn hàng.</li>
           <li>Nhân viên kỹ thuật kiểm tra và lập biên bản trong {POLICY.inspectDays} ngày làm việc kể từ khi nhận máy. Lỗi cần hãng thẩm định thì thời gian chờ tối đa {POLICY.repairDays} ngày, bạn được thông báo mỗi khi có thay đổi.</li>
-          <li>Đủ điều kiện: HariShop sửa, thay linh kiện, đổi máy hoặc hoàn tiền miễn phí theo mục 3 và 4. Không đủ điều kiện: HariShop báo giá và chỉ tiến hành khi bạn đồng ý.</li>
+          <li>Đủ điều kiện: HariShop chịu trách nhiệm sửa chữa, thay thế linh kiện, đổi máy hoặc hoàn tiền miễn phí theo mục 3 và 4. Không đủ điều kiện: HariShop báo giá và chỉ tiến hành khi bạn đồng ý.</li>
         </ol>
       </Section>
 
       <Section icon='fas fa-circle-question' title='8. Câu hỏi thường gặp'>
-        <p><strong>Mất hóa đơn hoặc không nhớ mã đơn hàng thì có được bảo hành không?</strong><br />
-        Có. Hệ thống lưu đơn hàng theo số điện thoại đặt hàng, bạn chỉ cần cung cấp đúng số điện thoại và thông tin sản phẩm để đối chiếu.</p>
-        <p><strong>Mua hộ người khác, số điện thoại trên đơn không phải của người dùng máy thì sao?</strong><br />
-        Vẫn tra cứu được. Hệ thống xác minh theo số điện thoại dùng lúc đặt hàng, người mang máy đi bảo hành không cần đứng tên đơn.</p>
-        <p><strong>Tôi tick sai hoặc quên tick một tình trạng thì có bị từ chối không?</strong><br />
-        Không. Kết quả dựa trên kiểm tra thực tế tại cửa hàng. Bạn nên khai đúng để tiết kiệm thời gian xử lý.</p>
-        <p style={{ marginBottom: 0 }}><strong>Bảo hành có mất phí không?</strong><br />
-        Miễn phí nếu lỗi thuộc phạm vi ở mục 4. Các trường hợp ở mục 5 được báo giá trước khi thực hiện.</p>
+        <Faq q='Mất hóa đơn hoặc không nhớ mã đơn hàng thì có được bảo hành không?'>
+          Có. Hệ thống lưu đơn hàng theo số điện thoại đặt hàng, bạn chỉ cần cung cấp đúng số điện thoại và thông tin sản phẩm để đối chiếu.
+        </Faq>
+        <Faq q='Mua hộ người khác, số điện thoại trên đơn không phải của người dùng máy thì sao?'>
+          Vẫn tra cứu được. Hệ thống xác minh theo số điện thoại dùng lúc đặt hàng, người mang máy đi bảo hành không cần đứng tên đơn.
+        </Faq>
+        <Faq q='Tôi tick sai hoặc quên tick một tình trạng thì có bị từ chối không?'>
+          Không. Kết quả dựa trên kiểm tra thực tế tại cửa hàng. Bạn nên khai đúng để tiết kiệm thời gian xử lý.
+        </Faq>
+        <Faq q='Bảo hành có mất phí không?'>
+          Miễn phí nếu lỗi thuộc phạm vi ở mục 4. Các trường hợp ở mục 5 được báo giá trước khi thực hiện.
+        </Faq>
       </Section>
 
       <p style={{ color: '#8a8fa3', fontSize: 13, textAlign: 'center' }}>

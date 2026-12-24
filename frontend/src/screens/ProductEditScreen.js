@@ -503,7 +503,7 @@ const ProductEditScreen = ({ match, history }) => {
                         border: '1px solid rgba(133,201,203,0.2)',
                       }}
                     >
-                      <div style={{
+                      <div data-true-color style={{
                         width: 22, height: 22, borderRadius: '50%',
                         background: c.hexCode,
                         border: '2px solid rgba(255,255,255,0.4)',

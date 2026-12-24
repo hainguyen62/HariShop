@@ -376,7 +376,7 @@ const ProductScreen = ({ history, match }) => {
                             transition: 'all 0.2s',
                           }}
                         >
-                          <span style={{
+                          <span data-true-color style={{
                             width: 14, height: 14,
                             borderRadius: '50%',
                             background: c.hexCode || '#888',

@@ -145,7 +145,7 @@ const StockCheckScreen = ({ match }) => {
                   return (
                     <tr key={r.key || 'all'} style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
                       <td style={cell}>
-                        {r.hex && <span style={{ display: 'inline-block', width: 14, height: 14, borderRadius: '50%', background: r.hex, border: '1px solid rgba(255,255,255,0.3)', marginRight: 8, verticalAlign: 'middle' }} />}
+                        {r.hex && <span data-true-color style={{ display: 'inline-block', width: 14, height: 14, borderRadius: '50%', background: r.hex, border: '1px solid rgba(255,255,255,0.3)', marginRight: 8, verticalAlign: 'middle' }} />}
                         {r.color || 'Tất cả'}
                       </td>
                       <td style={{ ...cell, textAlign: 'right' }}>{r.system}</td>

@@ -21,23 +21,19 @@
     "colors": [
       {
         "name": "Titan Đen",
-        "price": 37990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-pro-max-titan-den_1.png"
+        "price": 37990000
       },
       {
         "name": "Titan Trắng",
-        "price": 37990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-pro-max-titan-trang_1.png"
+        "price": 37990000
       },
       {
         "name": "Titan Tự Nhiên",
-        "price": 37990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-pro-max-titan-tu-nhien_1.png"
+        "price": 37990000
       },
       {
         "name": "Titan Sa Mạc",
-        "price": 38990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-pro-max-titan-sa-mac_1.png"
+        "price": 38990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/x/media//i/p/iphone-16-pro-max_1.png",
@@ -65,23 +61,19 @@
     "colors": [
       {
         "name": "Đỏ Burgundy",
-        "price": 41990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-18-pro-max-01_1_1.jpg"
+        "price": 41990000
       },
       {
         "name": "Băng Thanh",
-        "price": 41990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-18-pro-max-03_1.jpg"
+        "price": 41990000
       },
       {
         "name": "Đen",
-        "price": 41990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-18-pro-max-02.jpg"
+        "price": 41990000
       },
       {
         "name": "Bạc",
-        "price": 41990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-18-pro-max-04.jpg"
+        "price": 41990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/i/p/iphone-18-pro-max-01.jpg",
@@ -137,18 +129,15 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 9490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/h/o/honor-600s-black_1.jpg"
+        "price": 9490000
       },
       {
         "name": "Gold",
-        "price": 9490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/h/o/honor-600s-gold_1.jpg"
+        "price": 9490000
       },
       {
         "name": "Tím",
-        "price": 9490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/g/r/group_886_1.jpg"
+        "price": 9490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/h/o/honor-600s-gold.jpg",
@@ -176,23 +165,19 @@
     "colors": [
       {
         "name": "Đen Classic",
-        "price": 31090000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s26-ultra-11_2.jpg"
+        "price": 31090000
       },
       {
         "name": "Tím Cobalt",
-        "price": 31090000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s26-ultra_2.jpg"
+        "price": 31090000
       },
       {
         "name": "Trắng Classic",
-        "price": 31090000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s26-ultra-33_2.jpg"
+        "price": 31090000
       },
       {
         "name": "Xanh Sky Blue",
-        "price": 31090000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s26-ultra-22_2.jpg"
+        "price": 31090000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/s/a/samsung-galaxy-s26-ultra-1.jpg",
@@ -220,23 +205,19 @@
     "colors": [
       {
         "name": "Xanh",
-        "price": 9990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-samsung-galaxy-a37-1_2.jpg"
+        "price": 9990000
       },
       {
         "name": "Trắng",
-        "price": 9990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-samsung-galaxy-a37-3_2.jpg"
+        "price": 9990000
       },
       {
         "name": "Tím",
-        "price": 9990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-samsung-galaxy-a37-2_3.jpg"
+        "price": 9990000
       },
       {
         "name": "Đen",
-        "price": 9990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-samsung-galaxy-a37_1.jpg"
+        "price": 9990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-samsung-galaxy-a37-2_2.jpg",
@@ -264,23 +245,19 @@
     "colors": [
       {
         "name": "Trắng/bạc",
-        "price": 26490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-samsung-galaxy-s25-ultra_5.png"
+        "price": 26490000
       },
       {
         "name": "Xanh dương",
-        "price": 26490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-samsung-galaxy-s25-ultra_2__6.png"
+        "price": 26490000
       },
       {
         "name": "Xám",
-        "price": 26490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-samsung-galaxy-s25-ultra_1__6.png"
+        "price": 26490000
       },
       {
         "name": "Đen",
-        "price": 26490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-samsung-galaxy-s25-ultra_3__6.png"
+        "price": 26490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-samsung-galaxy-s25-ultra_3__3.png",
@@ -308,23 +285,19 @@
     "colors": [
       {
         "name": "Xám",
-        "price": 10990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-samsung-galaxy-a57_2.jpg"
+        "price": 10990000
       },
       {
         "name": "Đen",
-        "price": 10990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-samsung-galaxy-a57-3.jpg"
+        "price": 10990000
       },
       {
         "name": "Xanh dương",
-        "price": 10990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-samsung-galaxy-a57-1.jpg"
+        "price": 10990000
       },
       {
         "name": "Tím",
-        "price": 10990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-samsung-galaxy-a57-2_1.jpg"
+        "price": 10990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-samsung-galaxy-a57-2.jpg",
@@ -352,23 +325,19 @@
     "colors": [
       {
         "name": "Xám bạc",
-        "price": 20490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-samsung-galaxy-s25-plus_3__2.png"
+        "price": 20490000
       },
       {
         "name": "Xanh lá",
-        "price": 20490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-samsung-galaxy-s25-plus_1__6.png"
+        "price": 20490000
       },
       {
         "name": "Xanh da trời",
-        "price": 20490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-samsung-galaxy-s25-plus_2__2.png"
+        "price": 20490000
       },
       {
         "name": "Xanh navy",
-        "price": 20490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-samsung-galaxy-s25-plus_6.png"
+        "price": 20490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-samsung-galaxy-s25-plus_3_.png",
@@ -396,18 +365,15 @@
     "colors": [
       {
         "name": "Bạc",
-        "price": 16490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/p/o/poco-f8-pro-1_1.jpg"
+        "price": 16490000
       },
       {
         "name": "Đen",
-        "price": 16490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/p/o/poco-f8-pro_1.jpg"
+        "price": 16490000
       },
       {
         "name": "Xanh dương",
-        "price": 16490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/p/o/poco-f8-pro-2_1.jpg"
+        "price": 16490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/p/o/poco-f8-pro.jpg",
@@ -435,18 +401,15 @@
     "colors": [
       {
         "name": "Xanh navy",
-        "price": 7790000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-a17-5g-blue_1.jpg"
+        "price": 7790000
       },
       {
         "name": "Đen titan",
-        "price": 7790000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-a17-5g-back_1.jpg"
+        "price": 7790000
       },
       {
         "name": "Xám khói",
-        "price": 7790000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-a17-5g-gray_1.jpg"
+        "price": 7790000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/s/a/samsung-galaxy-a17-5g-back.jpg",
@@ -478,18 +441,15 @@
       },
       {
         "name": "Tím",
-        "price": 8490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-xiaomi-redmi-note-14-pro-plus.1.png"
+        "price": 8490000
       },
       {
         "name": "Đen",
-        "price": 8490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-xiaomi-redmi-note-14-pro-plus_1.png"
+        "price": 8490000
       },
       {
         "name": "Xanh dương",
-        "price": 8490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-xiaomi-redmi-note-14-pro-plus.2.png"
+        "price": 8490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/x/i/xiaomi-redmi-note-14-pro-plus.jpg",
@@ -517,18 +477,15 @@
     "colors": [
       {
         "name": "Hồng",
-        "price": 8490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-a27-2_2.jpg"
+        "price": 8490000
       },
       {
         "name": "Đen",
-        "price": 8490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-a27_2.jpg"
+        "price": 8490000
       },
       {
         "name": "Xanh dương",
-        "price": 8490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-a27-1_3.jpg"
+        "price": 8490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/s/a/samsung-galaxy-a27-1_2.jpg",
@@ -556,18 +513,15 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 5590000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-a07-5g-2_2.jpg"
+        "price": 5590000
       },
       {
         "name": "Xanh ngọc bích",
-        "price": 5590000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-a07-5g-1_2.jpg"
+        "price": 5590000
       },
       {
         "name": "Tím",
-        "price": 5590000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-a07-5g_2.jpg"
+        "price": 5590000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/s/a/samsung-galaxy-a07-5g-2_3.jpg",
@@ -595,18 +549,15 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 17790000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-poco-x8-pro-max-2_1_2.jpg"
+        "price": 17790000
       },
       {
         "name": "Trắng",
-        "price": 17790000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-poco-x8-pro-max_5.jpg"
+        "price": 17790000
       },
       {
         "name": "Xanh dương",
-        "price": 17790000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-poco-x8-pro-max-1_1_1.jpg"
+        "price": 17790000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/x/i/xiaomi-poco-x8-pro-max_3.jpg",
@@ -634,18 +585,15 @@
     "colors": [
       {
         "name": "Titan",
-        "price": 8190000,
-        "image": "https://cellphones.com.vn/media/catalog/product/t/e/tecno-pova-curve-2-5g-1_1.jpg"
+        "price": 8190000
       },
       {
         "name": "Bạc",
-        "price": 8190000,
-        "image": "https://cellphones.com.vn/media/catalog/product/t/e/tecno-pova-curve-2-5g_1.jpg"
+        "price": 8190000
       },
       {
         "name": "Tím",
-        "price": 8190000,
-        "image": "https://cellphones.com.vn/media/catalog/product/t/e/tecno-pova-curve-2-5g-2_1.jpg"
+        "price": 8190000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-tecno-pova-curve-2-5g.jpg",
@@ -673,18 +621,15 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 22490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-17t-pro_3.jpg"
+        "price": 22490000
       },
       {
         "name": "Tím",
-        "price": 22490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-17t-pro-2_2.jpg"
+        "price": 22490000
       },
       {
         "name": "Xanh Đậm",
-        "price": 22490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-17t-pro-1_3.jpg"
+        "price": 22490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/x/i/xiaomi-17t-pro-2_3.jpg",
@@ -712,13 +657,11 @@
     "colors": [
       {
         "name": "Xám",
-        "price": 19490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/c/o/combo_product_find_x8_-_grey_1.png"
+        "price": 19490000
       },
       {
         "name": "Đen",
-        "price": 19490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/c/o/combo_product_find_x8_-_black_1.png"
+        "price": 19490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-oppo-find-x8-xam-1.png",
@@ -746,13 +689,11 @@
     "colors": [
       {
         "name": "Vàng",
-        "price": 26990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/f/i/find_n3_-_combo_product_-_gold_1.png"
+        "price": 26990000
       },
       {
         "name": "Đen",
-        "price": 26990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/f/i/find_n3_-_combo_product_-_black_1.png"
+        "price": 26990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/f/i/find_n3_-_combo_product_-_gold.png",
@@ -780,13 +721,11 @@
     "colors": [
       {
         "name": "Xám",
-        "price": 4590000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-tecno-spark-50-1_1.jpg"
+        "price": 4590000
       },
       {
         "name": "Đen",
-        "price": 4590000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-tecno-spark-50_1.jpg"
+        "price": 4590000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-tecno-spark-50.jpg",
@@ -814,18 +753,15 @@
     "colors": [
       {
         "name": "Xám",
-        "price": 3340000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-tecno-spark-go-3-1_2.jpg"
+        "price": 3340000
       },
       {
         "name": "Đen",
-        "price": 3340000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-tecno-spark-go-3_2.jpg"
+        "price": 3340000
       },
       {
         "name": "Xanh",
-        "price": 3340000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-tecno-spark-go-3-2_2.jpg"
+        "price": 3340000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-tecno-spark-go-3.jpg",
@@ -853,23 +789,19 @@
     "colors": [
       {
         "name": "Băng Thanh",
-        "price": 38990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-18-pro-02_3.jpg"
+        "price": 38990000
       },
       {
         "name": "Đen",
-        "price": 38690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-18-pro-01-1.jpg"
+        "price": 38690000
       },
       {
         "name": "Bạc",
-        "price": 38990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-18-pro-02-1.jpg"
+        "price": 38990000
       },
       {
         "name": "Đỏ Burgundy",
-        "price": 38990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-18-pro-01_5.jpg"
+        "price": 38990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/i/p/iphone-18-pro-01.jpg",
@@ -897,18 +829,15 @@
     "colors": [
       {
         "name": "Cam Vũ Trụ",
-        "price": 31990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-17-pro-cam.jpg"
+        "price": 31990000
       },
       {
         "name": "Xanh Đậm",
-        "price": 31990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-17-pro-2.jpg"
+        "price": 31990000
       },
       {
         "name": "Bạc",
-        "price": 31990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-17-pro-3.jpg"
+        "price": 31990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/i/p/iphone-17-pro-256-gb.png",
@@ -936,13 +865,11 @@
     "colors": [
       {
         "name": "Cam Vũ Trụ",
-        "price": 34990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-17-pro-max.jpg"
+        "price": 34990000
       },
       {
         "name": "Xanh đậm",
-        "price": 34990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-17-pro-max-1.jpg"
+        "price": 34990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/x/media//i/p/iphone-17-pro-max_3.jpg",
@@ -970,23 +897,19 @@
     "colors": [
       {
         "name": "Đỏ Burgundy",
-        "price": 48490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-18-pro-max-01_1_2.jpg"
+        "price": 48490000
       },
       {
         "name": "Đen",
-        "price": 48490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-18-pro-max-02_1.jpg"
+        "price": 48490000
       },
       {
         "name": "Băng Thanh",
-        "price": 48490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-18-pro-max-03_2.jpg"
+        "price": 48490000
       },
       {
         "name": "Bạc",
-        "price": 48490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-18-pro-max-04_1.jpg"
+        "price": 48490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/i/p/iphone-18-pro-max-01_1.jpg",
@@ -1014,28 +937,23 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 28990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone_17_256gb_2.jpg"
+        "price": 28990000
       },
       {
         "name": "Xanh Lá Xô Thơm",
-        "price": 28990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone_17_sage_pdp_image_position_1_sage_color__vn-vi_1.jpg"
+        "price": 28990000
       },
       {
         "name": "Trắng",
-        "price": 28990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/2/5/256gb_2.jpg"
+        "price": 28990000
       },
       {
         "name": "Xanh Lam Khói",
-        "price": 28990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone_17_256gb-2.jpg"
+        "price": 28990000
       },
       {
         "name": "Tím Oải Hương",
-        "price": 28990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone_17_256gb-3.jpg"
+        "price": 28990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/i/p/iphone_17_256gb-3_2.jpg",
@@ -1063,13 +981,11 @@
     "colors": [
       {
         "name": "Đỏ",
-        "price": 25990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-poco-f9-ultra-red_3.jpg"
+        "price": 25990000
       },
       {
         "name": "Đen",
-        "price": 25990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-poco-f9-ultra-black_3.jpg"
+        "price": 25990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/x/i/xiaomi-poco-f9-ultra-red.jpg",
@@ -1097,18 +1013,15 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 40790000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-z-fold-8-graphite-01.jpg"
+        "price": 40790000
       },
       {
         "name": "Trắng",
-        "price": 40790000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-z-fold-8-cream-01.jpg"
+        "price": 40790000
       },
       {
         "name": "Tím",
-        "price": 40790000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-z-fold-8-lavender-01_1.jpg"
+        "price": 40790000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/s/a/samsung-galaxy-z-fold-8-lavender-01.jpg",
@@ -1164,18 +1077,15 @@
     "colors": [
       {
         "name": "Trắng",
-        "price": 45690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-z-fold-8-ultra-cream.jpg"
+        "price": 45690000
       },
       {
         "name": "Tím",
-        "price": 45690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-z-fold-8-violet-01_1.jpg"
+        "price": 45690000
       },
       {
         "name": "Đen",
-        "price": 45690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/u/sung-galaxy-z-fold-8-ultra-violet.jpg"
+        "price": 45690000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/s/a/samsung-galaxy-z-fold-8-violet-01.jpg",
@@ -1203,23 +1113,19 @@
     "colors": [
       {
         "name": "Bạc",
-        "price": 45490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-18-pro-02-1.png"
+        "price": 45490000
       },
       {
         "name": "Đỏ Burgundy",
-        "price": 45490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-18-pro-01_10.jpg"
+        "price": 45490000
       },
       {
         "name": "Đen",
-        "price": 45490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-18-pro-01.png"
+        "price": 45490000
       },
       {
         "name": "Băng Thanh",
-        "price": 45490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-18-pro-02.png"
+        "price": 45490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/i/p/iphone-18-pro-01_1.jpg",
@@ -1247,18 +1153,15 @@
     "colors": [
       {
         "name": "Cam",
-        "price": 16790000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-honor-600-5g_2.jpg"
+        "price": 16790000
       },
       {
         "name": "Đen",
-        "price": 16790000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-honor-600-5g-2_2.jpg"
+        "price": 16790000
       },
       {
         "name": "Vàng Trắng",
-        "price": 16790000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-honor-600-5g-1_1.jpg"
+        "price": 16790000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-honor-600-cam.jpg",
@@ -1286,23 +1189,19 @@
     "colors": [
       {
         "name": "Đỏ Burgundy",
-        "price": 80990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-18-pro-max-01_1_4.jpg"
+        "price": 80990000
       },
       {
         "name": "Băng Thanh",
-        "price": 80990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-18-pro-max-03_4.jpg"
+        "price": 80990000
       },
       {
         "name": "Đen",
-        "price": 80990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-18-pro-max-02_3.jpg"
+        "price": 80990000
       },
       {
         "name": "Bạc",
-        "price": 80990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-18-pro-max-04_3.jpg"
+        "price": 80990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/i/p/iphone-18-pro-max-01_3.jpg",
@@ -1330,18 +1229,15 @@
     "colors": [
       {
         "name": "Xám đen",
-        "price": 15990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-s26-fe-black-04_1.jpg"
+        "price": 15990000
       },
       {
         "name": "Xanh lá",
-        "price": 15990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-s26-fe-green-04_1.png"
+        "price": 15990000
       },
       {
         "name": "Xanh dương",
-        "price": 15990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-s26-fe-tim-03_1.jpg"
+        "price": 15990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/s/a/samsung-s26-fe-tim-03.jpg",
@@ -1369,23 +1265,19 @@
     "colors": [
       {
         "name": "Bạc",
-        "price": 77490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-18-pro-02-1_2.png"
+        "price": 77490000
       },
       {
         "name": "Đỏ Burgundy",
-        "price": 77490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-18-pro-01_6.jpg"
+        "price": 77490000
       },
       {
         "name": "Băng Thanh",
-        "price": 77490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-18-pro-02_3.png"
+        "price": 77490000
       },
       {
         "name": "Đen",
-        "price": 77490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/1/8/18-pro-1tb-den_1.png"
+        "price": 77490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/i/p/iphone-18-pro-01_1_1_1.jpg",
@@ -1413,23 +1305,19 @@
     "colors": [
       {
         "name": "Trắng Mây",
-        "price": 23890000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone_17_256gb-4.jpg"
+        "price": 23890000
       },
       {
         "name": "Đen Không Gian",
-        "price": 23890000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone_air-2.jpg"
+        "price": 23890000
       },
       {
         "name": "Vàng Nhạt",
-        "price": 23390000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone_17_256gb-5.jpg"
+        "price": 23390000
       },
       {
         "name": "Xanh Da Trời",
-        "price": 23890000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone_air.jpg"
+        "price": 23890000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/i/p/iphone_air-3_2.jpg",
@@ -1457,23 +1345,19 @@
     "colors": [
       {
         "name": "Bạc",
-        "price": 61490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-18-pro-max-04_2.jpg"
+        "price": 61490000
       },
       {
         "name": "Đen",
-        "price": 61490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-18-pro-max-02_2.jpg"
+        "price": 61490000
       },
       {
         "name": "Băng Thanh",
-        "price": 61490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-18-pro-max-03_3.jpg"
+        "price": 61490000
       },
       {
         "name": "Đỏ Burgundy",
-        "price": 61490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-18-pro-max-01_1_3.jpg"
+        "price": 61490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/i/p/iphone-18-pro-max-01_2.jpg",
@@ -1501,18 +1385,15 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 26690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-z-flip-8-graphite-01_1.jpg"
+        "price": 26690000
       },
       {
         "name": "Trắng",
-        "price": 26690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-z-flip-8-cream-01_1.jpg"
+        "price": 26690000
       },
       {
         "name": "Hồng",
-        "price": 26690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-z-flip-8-pink-01_1.jpg"
+        "price": 26690000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/s/a/samsung-galaxy-z-flip-8-pink-01.jpg",
@@ -1568,18 +1449,15 @@
     "colors": [
       {
         "name": "Xanh dương",
-        "price": 16090000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/_/x_m_2_302.png"
+        "price": 16090000
       },
       {
         "name": "Tím",
-        "price": 16090000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-17t_1.jpg"
+        "price": 16090000
       },
       {
         "name": "Đen",
-        "price": 16090000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-17t-2_1.jpg"
+        "price": 16090000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/x/i/xiaomi-17t_2.jpg",
@@ -1589,7 +1467,7 @@
     "sourceUrl": "https://cellphones.com.vn/iphone-17e.html",
     "name": "iPhone 17e 256GB",
     "brand": "Apple",
-    "price": 1000000,
+    "price": 20990000,
     "weight": 0,
     "specs": {
       "ram": "",
@@ -1607,22 +1485,15 @@
     "colors": [
       {
         "name": "Hồng",
-        "price": 20990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone_17e-2-1_2.jpg"
+        "price": 20990000
       },
       {
         "name": "Đen",
-        "price": 20990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone_17e-2_2.jpg"
+        "price": 20990000
       },
       {
         "name": "Trắng",
-        "price": 20990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone_17e-2-2_2.jpg"
-      },
-      {
-        "name": "Tặng phiếu mua hàng",
-        "price": 1000000
+        "price": 20990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/i/p/iphone_17e_pink_1.png",
@@ -1632,7 +1503,7 @@
     "sourceUrl": "https://cellphones.com.vn/iphone-17-pro-max-512gb.html",
     "name": "iPhone 17 Pro Max 512GB",
     "brand": "Apple",
-    "price": 1500000,
+    "price": 41390000,
     "weight": 0,
     "specs": {
       "ram": "",
@@ -1650,22 +1521,15 @@
     "colors": [
       {
         "name": "Bạc",
-        "price": 44490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-17-pro-max-2_1.jpg"
+        "price": 44490000
       },
       {
         "name": "Cam Vũ Trụ",
-        "price": 41490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-17-pro-max_1.jpg"
+        "price": 41490000
       },
       {
         "name": "Xanh Đậm",
-        "price": 41390000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-17-pro-max-1_1.jpg"
-      },
-      {
-        "name": "Tặng PMH đến",
-        "price": 1500000
+        "price": 41390000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/x/media//i/p/iphone-17-pro-cam_3.jpg",
@@ -1693,23 +1557,19 @@
     "colors": [
       {
         "name": "Đỏ Burgundy",
-        "price": 58490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-18-pro-01_3.jpg"
+        "price": 58490000
       },
       {
         "name": "Đen",
-        "price": 57990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-18-pro-01_1.png"
+        "price": 57990000
       },
       {
         "name": "Bạc",
-        "price": 58490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-18-pro-02-1_1.png"
+        "price": 58490000
       },
       {
         "name": "Băng Thanh",
-        "price": 58490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-18-pro-02_1.png"
+        "price": 58490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/i/p/iphone-18-pro-01_1_1.jpg",
@@ -1737,23 +1597,19 @@
     "colors": [
       {
         "name": "Titan Tự Nhiên",
-        "price": 30990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-pro-max-titan-tu-nhien.png"
+        "price": 30990000
       },
       {
         "name": "Titan Đen",
-        "price": 30990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-pro-max-titan-den.png"
+        "price": 30990000
       },
       {
         "name": "Titan Trắng",
-        "price": 30990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-pro-max-titan-trang.png"
+        "price": 30990000
       },
       {
         "name": "Titan Sa Mạc",
-        "price": 30990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-pro-max-titan-sa-mac.png"
+        "price": 30990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/i/p/iphone-16-pro-max.png",
@@ -1781,13 +1637,11 @@
     "colors": [
       {
         "name": "Trời Đêm",
-        "price": 64990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-duo-10.jpg"
+        "price": 64990000
       },
       {
         "name": "Trắng Ánh Sao",
-        "price": 64990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-duo-01_2.jpg"
+        "price": 64990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/i/p/iphone-duo-01.jpg",
@@ -1815,16 +1669,10 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 14290000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16e-128gb_1_1.png"
+        "price": 14290000
       },
       {
         "name": "Trắng",
-        "price": 14290000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16e-128gb_1__1.png"
-      },
-      {
-        "name": "Mua kèm gói cước từ",
         "price": 14290000
       }
     ],
@@ -1853,18 +1701,15 @@
     "colors": [
       {
         "name": "Xanh Đậm",
-        "price": 38490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-17-pro-2_1.jpg"
+        "price": 38490000
       },
       {
         "name": "Bạc",
-        "price": 38490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-17-pro-3_1.jpg"
+        "price": 38490000
       },
       {
         "name": "Cam Vũ Trụ",
-        "price": 38490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-17-pro-cam_1.jpg"
+        "price": 38490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/i/p/iphone_17_pro_512gb.jpg",
@@ -1892,28 +1737,23 @@
     "colors": [
       {
         "name": "Hồng",
-        "price": 21990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-15-hong.png"
+        "price": 21990000
       },
       {
         "name": "Đen",
-        "price": 21990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-15-128-gbden.png"
+        "price": 21990000
       },
       {
         "name": "Xanh dương",
-        "price": 21990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-15-128gb-xanh-duong.png"
+        "price": 21990000
       },
       {
         "name": "Xanh lá",
-        "price": 21990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-15-128gb-xanh-la.png"
+        "price": 21990000
       },
       {
         "name": "Vàng",
-        "price": 21990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-15-128gb-vang.png"
+        "price": 21990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/i/p/iphone-15-plus_1__1.png",
@@ -1941,28 +1781,23 @@
     "colors": [
       {
         "name": "Hồng",
-        "price": 24990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-hong.png"
+        "price": 24990000
       },
       {
         "name": "Trắng",
-        "price": 24990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-trang.png"
+        "price": 24990000
       },
       {
         "name": "Xanh Mòng Két",
-        "price": 24990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-xanh-mong-ket.png"
+        "price": 24990000
       },
       {
         "name": "Đen",
-        "price": 24990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-den.png"
+        "price": 24990000
       },
       {
         "name": "Xanh Lưu Ly",
-        "price": 24990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-xanh-luu-ly.png"
+        "price": 24990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/i/p/iphone-16-1.png",
@@ -1990,18 +1825,15 @@
     "colors": [
       {
         "name": "Bạc",
-        "price": 7190000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-a18-white-01.jpg"
+        "price": 7190000
       },
       {
         "name": "Xanh dương",
-        "price": 7190000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-a18-blue-01_1.jpg"
+        "price": 7190000
       },
       {
         "name": "Đen",
-        "price": 7190000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-a18-black-01.jpg"
+        "price": 7190000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/s/a/samsung-galaxy-a18-blue-01.jpg",
@@ -2029,18 +1861,15 @@
     "colors": [
       {
         "name": "Xanh dương",
-        "price": 4690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung_galaxy_a08.jpg"
+        "price": 4690000
       },
       {
         "name": "Xanh lá",
-        "price": 4690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung_galaxy_a08-1.jpg"
+        "price": 4690000
       },
       {
         "name": "Bạc",
-        "price": 4690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung_galaxy_a08-2.jpg"
+        "price": 4690000
       },
       {
         "name": "Lên đời chỉ từ",
@@ -2072,23 +1901,19 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 13590000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s25-fe-jetblack-1_3.jpg"
+        "price": 13590000
       },
       {
         "name": "Trắng",
-        "price": 13590000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s25-fe-white-1_3.jpg"
+        "price": 13590000
       },
       {
         "name": "Xanh navy",
-        "price": 13590000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s25-fe-navy-1_3.jpg"
+        "price": 13590000
       },
       {
         "name": "Xanh dương nhạt",
-        "price": 13590000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s25-fe-icyblue-1_3.jpg"
+        "price": 13590000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/s/a/samsung-galaxy-s25-fe-1.jpg",
@@ -2116,23 +1941,19 @@
     "colors": [
       {
         "name": "Đen Classic",
-        "price": 20990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s26_2.jpg"
+        "price": 20990000
       },
       {
         "name": "Xanh Sky Blue",
-        "price": 20990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s26-10_2.jpg"
+        "price": 20990000
       },
       {
         "name": "Trắng Classic",
-        "price": 20990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s26-30_2.jpg"
+        "price": 20990000
       },
       {
         "name": "Tím Cobalt",
-        "price": 20990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s26-20_2.jpg"
+        "price": 20990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/s/a/samsung-galaxy-s26-10.jpg",
@@ -2160,18 +1981,15 @@
     "colors": [
       {
         "name": "Tím",
-        "price": 47990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-z-fold-8-lavender-01_3.jpg"
+        "price": 47990000
       },
       {
         "name": "Trắng",
-        "price": 47990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-z-fold-8-cream-01_1.jpg"
+        "price": 47990000
       },
       {
         "name": "Đen",
-        "price": 47990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-z-fold-8-graphite-01_2.jpg"
+        "price": 47990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/s/a/samsung-galaxy-z-fold-8-cream-01_3.jpg",
@@ -2199,23 +2017,19 @@
     "colors": [
       {
         "name": "Hồng",
-        "price": 8990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-a56-hong.jpg"
+        "price": 8990000
       },
       {
         "name": "Xám",
-        "price": 8990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-samsung-galaxy-a56_1__2_2.png"
+        "price": 8990000
       },
       {
         "name": "Đen",
-        "price": 8990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-samsung-galaxy-a56.1_1_1.png"
+        "price": 8990000
       },
       {
         "name": "Xanh",
-        "price": 8990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-samsung-galaxy-a56_2__1.png"
+        "price": 8990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-samsung-galaxy-a56.1_1.png",
@@ -2243,18 +2057,15 @@
     "colors": [
       {
         "name": "Tím bạc",
-        "price": 3990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-a07-violet_1.jpg"
+        "price": 3990000
       },
       {
         "name": "Xanh lục bảo",
-        "price": 3990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-a07-green_1.jpg"
+        "price": 3990000
       },
       {
         "name": "Đen huyền",
-        "price": 3990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-a07-black_1.jpg"
+        "price": 3990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/s/a/samsung-galaxy-a07-black.jpg",
@@ -2318,18 +2129,15 @@
     "colors": [
       {
         "name": "Tím",
-        "price": 6190000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-redmi-note-17-purple_2.jpg"
+        "price": 6190000
       },
       {
         "name": "Xanh dương",
-        "price": 6190000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-redmi-note-17-blue_1.jpg"
+        "price": 6190000
       },
       {
         "name": "Đen",
-        "price": 6190000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-redmi-note-17-back_1.jpg"
+        "price": 6190000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/x/i/xiaomi-redmi-note-17-purple.jpg",
@@ -2357,18 +2165,15 @@
     "colors": [
       {
         "name": "Tím",
-        "price": 15990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-redmi-note-17-pro-max-5g-purple_1.jpg"
+        "price": 15990000
       },
       {
         "name": "Đen",
-        "price": 15990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-redmi-note-17-pro-max-5g-black_1.jpg"
+        "price": 15990000
       },
       {
         "name": "Trắng",
-        "price": 15990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-redmi-note-17-pro-max-5g-white_1.jpg"
+        "price": 15990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/x/i/xiaomi-redmi-note-17-pro-max-5g-white.jpg",
@@ -2396,18 +2201,15 @@
     "colors": [
       {
         "name": "Tím",
-        "price": 7690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-redmi-note-17-5g-purple_3.jpg"
+        "price": 7690000
       },
       {
         "name": "Xanh dương",
-        "price": 7690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-redmi-note-17-5g-blue-01_3.jpg"
+        "price": 7690000
       },
       {
         "name": "Đen",
-        "price": 7690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-redmi-note-17-5g-black_3.jpg"
+        "price": 7690000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/x/i/xiaomi-redmi-note-17-5g-blue-01_2.jpg",
@@ -2435,18 +2237,15 @@
     "colors": [
       {
         "name": "Trắng",
-        "price": 16290000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-poco-x8-pro-max_4.jpg"
+        "price": 16290000
       },
       {
         "name": "Đen",
-        "price": 16290000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-poco-x8-pro-max-2_1_1.jpg"
+        "price": 16290000
       },
       {
         "name": "Xanh dương",
-        "price": 16290000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-poco-x8-pro-max-1_2.jpg"
+        "price": 16290000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/x/i/xiaomi-poco-x8-pro-max_2.jpg",
@@ -2474,18 +2273,15 @@
     "colors": [
       {
         "name": "Xanh dương",
-        "price": 5490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/r/e/redmi-note-15-series_2.jpg"
+        "price": 5490000
       },
       {
         "name": "Đen",
-        "price": 5490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/r/e/redmi-note-15-series-2_2.jpg"
+        "price": 5490000
       },
       {
         "name": "Tím",
-        "price": 5490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/r/e/redmi-note-15-series-1_2.jpg"
+        "price": 5490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/r/e/redmi-note-15-series-1_3.jpg",
@@ -2513,18 +2309,15 @@
     "colors": [
       {
         "name": "Tím",
-        "price": 9790000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-redmi-note-17-pro-5g-purple_1.jpg"
+        "price": 9790000
       },
       {
         "name": "Xanh dương",
-        "price": 9790000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-redmi-note-17-pro-5g-blue_1.jpg"
+        "price": 9790000
       },
       {
         "name": "Đen",
-        "price": 9790000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-redmi-note-17-pro-5g-black_1.jpg"
+        "price": 9790000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/x/i/xiaomi-redmi-note-17-pro-5g-purple.jpg",
@@ -2552,13 +2345,11 @@
     "colors": [
       {
         "name": "Xanh Đậm",
-        "price": 20490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-17t-pro-1_2.jpg"
+        "price": 20490000
       },
       {
         "name": "Đen",
-        "price": 20490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-17t-pro_2.jpg"
+        "price": 20490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/x/i/xiaomi-17t-pro-1_4.jpg",
@@ -2586,18 +2377,15 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 3390000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-redmi-a7-15.jpg"
+        "price": 3390000
       },
       {
         "name": "Tím",
-        "price": 3390000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-redmi-a7-5.jpg"
+        "price": 3390000
       },
       {
         "name": "Xanh dương",
-        "price": 3390000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-redmi-a7-14.jpg"
+        "price": 3390000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/x/i/xiaomi-redmi-a7-14_1.jpg",
@@ -2625,18 +2413,15 @@
     "colors": [
       {
         "name": "Xanh lá",
-        "price": 30990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-xiaomi-17-ultra-den-xanhla_2.jpg"
+        "price": 30990000
       },
       {
         "name": "Đen",
-        "price": 30990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-xiaomi-17-ultra-den_2.jpg"
+        "price": 30990000
       },
       {
         "name": "Trắng",
-        "price": 30990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-xiaomi-17-ultra-trang_1_2.jpg"
+        "price": 30990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-xiaomi-17-ultra-den.jpg",
@@ -2664,18 +2449,15 @@
     "colors": [
       {
         "name": "Xanh dương",
-        "price": 8190000,
-        "image": "https://cellphones.com.vn/media/catalog/product/r/e/redmi-note-15-series-6.jpg"
+        "price": 8190000
       },
       {
         "name": "Đen",
-        "price": 8190000,
-        "image": "https://cellphones.com.vn/media/catalog/product/r/e/redmi-note-15-series-7.jpg"
+        "price": 8190000
       },
       {
         "name": "Xám",
-        "price": 8190000,
-        "image": "https://cellphones.com.vn/media/catalog/product/r/e/redmi-note-15-series-8.jpg"
+        "price": 8190000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/r/e/redmi-note-15-series-8_1_2.jpg",
@@ -2703,18 +2485,15 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 9990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-redmi-note-15-pro-5g.png"
+        "price": 9990000
       },
       {
         "name": "Tím",
-        "price": 9990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-redmi-note-15-pro-5g-1.png"
+        "price": 9990000
       },
       {
         "name": "Xám",
-        "price": 9990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-redmi-note-15-pro-5g-2.png"
+        "price": 9990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-xiaomi-redmi-note-15-pro-5g-vang.jpg",
@@ -2742,18 +2521,15 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 6490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/r/e/redmi-note-15-series-5_1.jpg"
+        "price": 6490000
       },
       {
         "name": "Xanh dương",
-        "price": 6490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/r/e/redmi-note-15-series-3_1.jpg"
+        "price": 6490000
       },
       {
         "name": "Tím",
-        "price": 6490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/r/e/redmi-note-15-series-4_1.jpg"
+        "price": 6490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/r/e/redmi-note-15-series-4_2.jpg",
@@ -2781,23 +2557,19 @@
     "colors": [
       {
         "name": "Xanh lá",
-        "price": 5990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/r/e/redmi-note-17-xanh-la.jpg"
+        "price": 5990000
       },
       {
         "name": "Xanh dương",
-        "price": 5990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-redmi-17-blue_3.jpg"
+        "price": 5990000
       },
       {
         "name": "Tím",
-        "price": 5990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-redmi-17-blue_2.jpg"
+        "price": 5990000
       },
       {
         "name": "Đen",
-        "price": 5990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-redmi-17-black_1.jpg"
+        "price": 5990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/x/i/xiaomi-redmi-17-black.jpg",
@@ -2825,18 +2597,15 @@
     "colors": [
       {
         "name": "Xanh lá",
-        "price": 4690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-xiaomi-redmi-note-14_1__2.png"
+        "price": 4690000
       },
       {
         "name": "Đen",
-        "price": 4690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-xiaomi-redmi-note-14_1.png"
+        "price": 4690000
       },
       {
         "name": "Tím",
-        "price": 4690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-xiaomi-redmi-note-14.1.png"
+        "price": 4690000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-xiaomi-redmi-note-14_3__2.png",
@@ -2864,18 +2633,15 @@
     "colors": [
       {
         "name": "Xanh lá",
-        "price": 16990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/m/image_97__1_2.png"
+        "price": 16990000
       },
       {
         "name": "Trắng",
-        "price": 16990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/m/image_96__3.png"
+        "price": 16990000
       },
       {
         "name": "Đen",
-        "price": 16990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-xiaomi-15_25_.png"
+        "price": 16990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-xiaomi-15_11_.png",
@@ -2903,18 +2669,15 @@
     "colors": [
       {
         "name": "Xanh dương",
-        "price": 5090000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-redmi-17-5g-blue_1.jpg"
+        "price": 5090000
       },
       {
         "name": "Cam",
-        "price": 5090000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-redmi-17-5g-orange_1.jpg"
+        "price": 5090000
       },
       {
         "name": "Đen",
-        "price": 5090000,
-        "image": "https://cellphones.com.vn/media/catalog/product/x/i/xiaomi-redmi-17-5g-black_1.jpg"
+        "price": 5090000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/x/i/xiaomi-redmi-17-5g-black.jpg",
@@ -2942,18 +2705,15 @@
     "colors": [
       {
         "name": "Tím nhạt",
-        "price": 15690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/o/p/oppo-reno16-f-03_1.jpg"
+        "price": 15690000
       },
       {
         "name": "Tím đen",
-        "price": 15690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/o/p/oppo-reno16-f-01_1.jpg"
+        "price": 15690000
       },
       {
         "name": "Trắng",
-        "price": 15690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/o/p/oppo-reno16-f-02_4.jpg"
+        "price": 15690000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/o/p/oppo-reno16-f-02_5.jpg",
@@ -2981,13 +2741,11 @@
     "colors": [
       {
         "name": "Titan",
-        "price": 13990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/t/h/thoai-oppo-a7-pro-titan-01_1.jpg"
+        "price": 13990000
       },
       {
         "name": "Xanh dương",
-        "price": 13990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/o/p/oppo-a7-pro-xanh-01_1.jpg"
+        "price": 13990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/o/p/oppo-a7-pro-xanh-01.jpg",
@@ -3015,18 +2773,15 @@
     "colors": [
       {
         "name": "Xám",
-        "price": 24990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/o/p/oppo-find-x9s-24_1.jpg"
+        "price": 24990000
       },
       {
         "name": "Cam nhạt",
-        "price": 24990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/o/p/oppo-find-x9s-25_1.jpg"
+        "price": 24990000
       },
       {
         "name": "Tím",
-        "price": 24990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/o/p/oppo-find-x9s-26_1.jpg"
+        "price": 24990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/o/p/oppo-find-x9s-25.jpg",
@@ -3054,13 +2809,11 @@
     "colors": [
       {
         "name": "Nâu",
-        "price": 45990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-oppo-find-x9-ultra-nau-8_1.jpg"
+        "price": 45990000
       },
       {
         "name": "Cam",
-        "price": 45990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-oppo-find-x9-ultra-cam-8_1.jpg"
+        "price": 45990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-oppo-find-x9-ultra-cam-8.jpg",
@@ -3088,13 +2841,11 @@
     "colors": [
       {
         "name": "Titan",
-        "price": 64990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/o/p/oppo-find-n6-1_1.jpg"
+        "price": 64990000
       },
       {
         "name": "Cam",
-        "price": 64990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/o/p/oppo-find-n6_1.jpg"
+        "price": 64990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/o/p/oppo-find-n6-0.jpg",
@@ -3122,18 +2873,15 @@
     "colors": [
       {
         "name": "Xanh dương",
-        "price": 9990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/o/p/oppo_a6_pro_8gb_256gb-2_4.jpg"
+        "price": 9990000
       },
       {
         "name": "Hồng",
-        "price": 9990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/o/p/oppo_a6_pro_8gb_256gb_4.jpg"
+        "price": 9990000
       },
       {
         "name": "Xám Titan",
-        "price": 9990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/o/p/oppo_a6_pro_8gb_256gb-1_4.jpg"
+        "price": 9990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/o/p/oppo_a6_pro_8gb_256gb_3.jpg",
@@ -3161,13 +2909,11 @@
     "colors": [
       {
         "name": "Xanh dương",
-        "price": 14990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/o/p/oppo-reno15-02_14.jpg"
+        "price": 14990000
       },
       {
         "name": "Trắng",
-        "price": 14990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/o/p/oppo-reno15-01_14.jpg"
+        "price": 14990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/o/p/oppo-reno15-01_15.jpg",
@@ -3195,13 +2941,11 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 22990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/o/p/oppo-find-x9-12gb-256gb.png"
+        "price": 22990000
       },
       {
         "name": "Xám",
-        "price": 22990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/o/p/oppo-find-x9-12gb-256gb-1.png"
+        "price": 22990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/x/9/x9.jpg",
@@ -3229,18 +2973,15 @@
     "colors": [
       {
         "name": "Xanh dương",
-        "price": 11990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/o/p/oppo-reno15-f-01_12.jpg"
+        "price": 11990000
       },
       {
         "name": "Xanh nhạt",
-        "price": 11990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/o/p/oppo-reno15-f-03_14.jpg"
+        "price": 11990000
       },
       {
         "name": "Hồng",
-        "price": 11990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/o/p/oppo-reno15-f-02_14.jpg"
+        "price": 11990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/o/p/oppo-reno15-f-03_15.jpg",
@@ -3268,13 +3009,11 @@
     "colors": [
       {
         "name": "Nâu Đồng",
-        "price": 9690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/t/e/text_ng_n_5__7_71.png"
+        "price": 9690000
       },
       {
         "name": "Bạc",
-        "price": 9690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/t/e/text_ng_n_6__2_115.png"
+        "price": 9690000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/t/e/text_ng_n_5__7_70.png",
@@ -3302,18 +3041,15 @@
     "colors": [
       {
         "name": "Đỏ",
-        "price": 32990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/f/i/find-x9-pro.jpg"
+        "price": 32990000
       },
       {
         "name": "Xám",
-        "price": 32990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/o/p/oppo-find-x9-pro-16gb-512gb.png"
+        "price": 32990000
       },
       {
         "name": "Trắng",
-        "price": 32990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/o/p/oppo-find-x9-pro-16gb-512gb-2.png"
+        "price": 32990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/o/p/oppo_find_x9_pro_16gb_512gb-1.jpg",
@@ -3341,13 +3077,11 @@
     "colors": [
       {
         "name": "Xám",
-        "price": 10490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/o/p/oppo-reno10-pro-plus-xam_1.png"
+        "price": 10490000
       },
       {
         "name": "Tím",
-        "price": 10490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/o/p/oppo-reno10-pro-plus-tim_1.png"
+        "price": 10490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/o/p/oppo-reno10-pro-plus-tim.png",
@@ -3375,13 +3109,11 @@
     "colors": [
       {
         "name": "Nâu",
-        "price": 5690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-oppo-a6c-8_3.jpg"
+        "price": 5690000
       },
       {
         "name": "Tím",
-        "price": 5690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-oppo-a6c-17_3.jpg"
+        "price": 5690000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-oppo-a6c-8_2.jpg",
@@ -3409,13 +3141,11 @@
     "colors": [
       {
         "name": "Nâu",
-        "price": 4690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-oppo-a6c-8_1.jpg"
+        "price": 4690000
       },
       {
         "name": "Tím",
-        "price": 4690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-oppo-a6c-17_1.jpg"
+        "price": 4690000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-oppo-a6c-8.jpg",
@@ -3443,18 +3173,15 @@
     "colors": [
       {
         "name": "Xám",
-        "price": 8290000,
-        "image": "https://cellphones.com.vn/media/catalog/product/o/p/oppo-a6-pro-1.jpg"
+        "price": 8290000
       },
       {
         "name": "Xanh dương",
-        "price": 8290000,
-        "image": "https://cellphones.com.vn/media/catalog/product/o/p/oppo-a6-pro-2.jpg"
+        "price": 8290000
       },
       {
         "name": "Hồng",
-        "price": 8290000,
-        "image": "https://cellphones.com.vn/media/catalog/product/o/p/oppo-a6-pro.jpg"
+        "price": 8290000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/o/p/oppo_a6_pro_8gb_256gb_3_1.jpg",
@@ -3482,13 +3209,11 @@
     "colors": [
       {
         "name": "Trắng",
-        "price": 10690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-oppo-a6t-pro-17_1.jpg"
+        "price": 10690000
       },
       {
         "name": "Tím",
-        "price": 10690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-oppo-a6t-pro-8_1.jpg"
+        "price": 10690000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-oppo-a6t-pro-8.jpg",
@@ -3516,13 +3241,11 @@
     "colors": [
       {
         "name": "Cam",
-        "price": 6490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-vivo-y28-8gb-256gb_7__1.png"
+        "price": 6490000
       },
       {
         "name": "Xanh",
-        "price": 6490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-vivo-y28-8gb-256gb_1.png"
+        "price": 6490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-vivo-y28-8gb-256gb_7_.png",
@@ -3550,13 +3273,11 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 4490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/y/1/y16-_en-web_1.png"
+        "price": 4490000
       },
       {
         "name": "Vàng",
-        "price": 4490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/y/1/y16-vang-web_1_.png"
+        "price": 4490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/v/i/vivo-y16.png",
@@ -3588,8 +3309,7 @@
       },
       {
         "name": "Tím",
-        "price": 6590000,
-        "image": "https://cellphones.com.vn/media/catalog/product/r/e/realme-13-plus-5g_4__1.jpg"
+        "price": 6590000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/r/e/realme-13-plus-5g_6_.jpg",
@@ -3617,13 +3337,11 @@
     "colors": [
       {
         "name": "Vàng",
-        "price": 4590000,
-        "image": "https://cellphones.com.vn/media/catalog/product/r/e/realme-11-vang-1_1.jpg"
+        "price": 4590000
       },
       {
         "name": "Đen",
-        "price": 4590000,
-        "image": "https://cellphones.com.vn/media/catalog/product/r/e/realme-11-xam-1_1.jpg"
+        "price": 4590000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/r/e/realme-11-vang-1.jpg",
@@ -3651,13 +3369,11 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 2390000,
-        "image": "https://cellphones.com.vn/media/catalog/product/r/e/realme-c51-den-011_1.png"
+        "price": 2390000
       },
       {
         "name": "Xanh",
-        "price": 2390000,
-        "image": "https://cellphones.com.vn/media/catalog/product/1/0/1045184031.jpeg"
+        "price": 2390000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/r/e/realme-c51_2.png",
@@ -3685,13 +3401,11 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 4290000,
-        "image": "https://cellphones.com.vn/media/catalog/product/t/_/t_i_xu_ng_4__6_7.png"
+        "price": 4290000
       },
       {
         "name": "Xanh",
-        "price": 4290000,
-        "image": "https://cellphones.com.vn/media/catalog/product/r/e/realme-c67-1_2.png"
+        "price": 4290000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/r/e/realme-c67-1_1.png",
@@ -3719,13 +3433,11 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 7290000,
-        "image": "https://cellphones.com.vn/media/catalog/product/h/o/honor-x9c-5g.jpg"
+        "price": 7290000
       },
       {
         "name": "Tím",
-        "price": 7290000,
-        "image": "https://cellphones.com.vn/media/catalog/product/h/o/honor-x9c-5g-1.jpg"
+        "price": 7290000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/_/i/_i_n_tho_i_honor_x6c_6gb_128gb-1_1.jpg",
@@ -3753,18 +3465,15 @@
     "colors": [
       {
         "name": "Xanh lá",
-        "price": 6690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-honor-x7d-2_1.jpg"
+        "price": 6690000
       },
       {
         "name": "Vàng",
-        "price": 6690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-honor-x7d-1_1.jpg"
+        "price": 6690000
       },
       {
         "name": "Đen",
-        "price": 6690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-honor-x7d-3_1.jpg"
+        "price": 6690000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-honor-x7d-12.jpg",
@@ -3792,8 +3501,7 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 12490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-honor-x9d-12gb-256gb.jpg"
+        "price": 12490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-honor-x9d-3_1_6.jpg",
@@ -3821,8 +3529,7 @@
     "colors": [
       {
         "name": "Vàng",
-        "price": 11490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/h/o/honor-x9d_1__1.jpg"
+        "price": 11490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/h/o/honor-x9d_1_.jpg",
@@ -3850,13 +3557,11 @@
     "colors": [
       {
         "name": "Vàng Bình Minh",
-        "price": 33890000,
-        "image": "https://cellphones.com.vn/media/catalog/product/h/o/honor-magic-v5_1_1.jpg"
+        "price": 33890000
       },
       {
         "name": "Trắng Ánh Trăng",
-        "price": 33890000,
-        "image": "https://cellphones.com.vn/media/catalog/product/h/o/honor-magic-v5-1_2.jpg"
+        "price": 33890000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/h/o/honor-magic-v5_1.jpg",
@@ -3884,13 +3589,11 @@
     "colors": [
       {
         "name": "Xám",
-        "price": 14990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/h/o/honor_400_pro_5g_12gb_512gb.jpg"
+        "price": 14990000
       },
       {
         "name": "Đen",
-        "price": 14990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/h/o/honor_400_pro_5g_12gb_512gb-2.jpg"
+        "price": 14990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/h/o/honor_400_pro_5g_12gb_512gb-2_1.jpg",
@@ -3918,18 +3621,15 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 7490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/h/o/honor-x8d-2_1.jpg"
+        "price": 7490000
       },
       {
         "name": "Xám",
-        "price": 7490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/h/o/honor-x8d-1_1.jpg"
+        "price": 7490000
       },
       {
         "name": "Xanh",
-        "price": 7490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/h/o/honor-x8d_1.jpg"
+        "price": 7490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/h/o/honor-x8d-2.jpg",
@@ -3957,18 +3657,15 @@
     "colors": [
       {
         "name": "Vàng",
-        "price": 6490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/h/o/honor-x7d-1.png"
+        "price": 6490000
       },
       {
         "name": "Xanh",
-        "price": 6490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/h/o/honor-x7d.png"
+        "price": 6490000
       },
       {
         "name": "Đen",
-        "price": 6490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/h/o/honor-x7d-2.png"
+        "price": 6490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-honor-x7d-12_3.jpg",
@@ -3996,13 +3693,11 @@
     "colors": [
       {
         "name": "Vàng",
-        "price": 12990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/h/o/honor-x9d.jpg"
+        "price": 12990000
       },
       {
         "name": "Đen",
-        "price": 12990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/h/o/honor-x9d-1.jpg"
+        "price": 12990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-honor-x9d-3_1.jpg",
@@ -4030,8 +3725,7 @@
     "colors": [
       {
         "name": "Vàng",
-        "price": 11490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/_/i/_i_n_tho_i_honor_400_5g_12gb_256gb-2.jpg"
+        "price": 11490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/_/i/_i_n_tho_i_honor_400_5g_12gb_256gb.jpg",
@@ -4059,8 +3753,7 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 7490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-honor-x7d-5g-8gb-256gb_1.jpg"
+        "price": 7490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-honor-x7d-5g-8gb-256gb.jpg",
@@ -4088,13 +3781,11 @@
     "colors": [
       {
         "name": "Xanh",
-        "price": 4490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/_/i/_i_n_tho_i_honor_x6c_6gb_128gb-3.jpg"
+        "price": 4490000
       },
       {
         "name": "Đen",
-        "price": 4490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/_/i/_i_n_tho_i_honor_x6c_6gb_128gb-4.jpg"
+        "price": 4490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/_/i/_i_n_tho_i_honor_x6c_6gb_128gb.jpg",
@@ -4122,13 +3813,11 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 12490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-honor-400-5g-12gb-512gb_1_1.jpg"
+        "price": 12490000
       },
       {
         "name": "Vàng",
-        "price": 12490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-honor-400-5g-12gb-512gb-1_1.jpg"
+        "price": 12490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/_/i/_i_n_tho_i_honor_400_5g_12gb_256gb_2.jpg",
@@ -4156,13 +3845,11 @@
     "colors": [
       {
         "name": "Đen Bóng Đêm",
-        "price": 4090000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-honor-play-10-4gb-128gb-1_1.jpg"
+        "price": 4090000
       },
       {
         "name": "Xanh Đại Dương",
-        "price": 4090000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-honor-play-10-4gb-128gb_1.jpg"
+        "price": 4090000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-honor-play-10-4gb-128gb.jpg",
@@ -4190,18 +3877,15 @@
     "colors": [
       {
         "name": "Trắng",
-        "price": 5190000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-tecno-camon-40_1__1.png"
+        "price": 5190000
       },
       {
         "name": "Xanh",
-        "price": 5190000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-tecno-camon-40_1__1_2.png"
+        "price": 5190000
       },
       {
         "name": "Đen",
-        "price": 5190000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-tecno-camon-40_7__1.png"
+        "price": 5190000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-tecno-camon-40_1_.png",
@@ -4233,13 +3917,11 @@
       },
       {
         "name": "Đen",
-        "price": 5190000,
-        "image": "https://cellphones.com.vn/media/catalog/product/t/e/tecno-spark-40-pro-plus.jpg"
+        "price": 5190000
       },
       {
         "name": "Xanh lá",
-        "price": 5190000,
-        "image": "https://cellphones.com.vn/media/catalog/product/t/e/tecno-spark-40-pro-plus-2.jpg"
+        "price": 5190000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/t/e/tecno-spark-40__1.jpg",
@@ -4267,23 +3949,19 @@
     "colors": [
       {
         "name": "Titan",
-        "price": 5790000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-tecno-camon-40-pro.jpg"
+        "price": 5790000
       },
       {
         "name": "Xanh",
-        "price": 5790000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-tecno-camon-40-pro_5__1.png"
+        "price": 5790000
       },
       {
         "name": "Đen",
-        "price": 5790000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-tecno-camon-40-pro_7__1.png"
+        "price": 5790000
       },
       {
         "name": "Trắng",
-        "price": 5790000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-tecno-camon-40-pro_2__1.png"
+        "price": 5790000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-tecno-camon-40-pro_2_.png",
@@ -4311,18 +3989,15 @@
     "colors": [
       {
         "name": "Tím",
-        "price": 9390000,
-        "image": "https://cellphones.com.vn/media/catalog/product/t/e/tecno-pova-curve-2-5g-2.jpg"
+        "price": 9390000
       },
       {
         "name": "Bạc",
-        "price": 9390000,
-        "image": "https://cellphones.com.vn/media/catalog/product/t/e/tecno-pova-curve-2-5g.jpg"
+        "price": 9390000
       },
       {
         "name": "Titan",
-        "price": 9390000,
-        "image": "https://cellphones.com.vn/media/catalog/product/t/e/tecno-pova-curve-2-5g-1.jpg"
+        "price": 9390000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-tecno-pova-curve-2-5g_1.jpg",
@@ -4350,23 +4025,19 @@
     "colors": [
       {
         "name": "Titan",
-        "price": 5390000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-tecno-camon-40-8gb-256gb.jpg"
+        "price": 5390000
       },
       {
         "name": "Đen",
-        "price": 5390000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-tecno-camon-40-8gb-256gb_7__1_1.png"
+        "price": 5390000
       },
       {
         "name": "Trắng",
-        "price": 5390000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-tecno-camon-40-8gb-256gb_1__1_1.png"
+        "price": 5390000
       },
       {
         "name": "Xanh",
-        "price": 5390000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-tecno-camon-40-8gb-256gb_1__1_3.png"
+        "price": 5390000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-tecno-camon-40-8gb-256gb_8__1.png",
@@ -4394,18 +4065,15 @@
     "colors": [
       {
         "name": "Vàng",
-        "price": 6490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/v/a/vang_1_1.jpg"
+        "price": 6490000
       },
       {
         "name": "Bạc",
-        "price": 6490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-nubia-neo-5-5g.jpg"
+        "price": 6490000
       },
       {
         "name": "Đen",
-        "price": 6490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/f/r/frame_427320932.jpg"
+        "price": 6490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-nubia-neo-5-5g-den.jpg",
@@ -4433,13 +4101,11 @@
     "colors": [
       {
         "name": "Bạc",
-        "price": 8990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-nubia-neo-5-gt-1.jpg"
+        "price": 8990000
       },
       {
         "name": "Đen",
-        "price": 8990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-nubia-neo-5-gt.jpg"
+        "price": 8990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-nubia-neo-5-gt-den.jpg",
@@ -4467,13 +4133,11 @@
     "colors": [
       {
         "name": "Bạc",
-        "price": 7490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-nubia-neo-5-5g-8gb-256gb-1.jpg"
+        "price": 7490000
       },
       {
         "name": "Đen",
-        "price": 7490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-nubia-neo-5-5g-8gb-256gb.jpg"
+        "price": 7490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-nubia-neo-5-5g-den_1.jpg",
@@ -4501,18 +4165,15 @@
     "colors": [
       {
         "name": "Vàng",
-        "price": 3990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/n/u/nubia-v80-design.png"
+        "price": 3990000
       },
       {
         "name": "Đen",
-        "price": 3990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-nubia-v80-design_1.jpg"
+        "price": 3990000
       },
       {
         "name": "Cam",
-        "price": 3990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-nubia-v80-design-1_1.jpg"
+        "price": 3990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-nubia-v80-design.jpg",
@@ -4540,28 +4201,23 @@
     "colors": [
       {
         "name": "Vàng",
-        "price": 4690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-nubia-v80-max-1.jpg"
+        "price": 4690000
       },
       {
         "name": "Tím",
-        "price": 4690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-nubia-v80-max_1.jpg"
+        "price": 4690000
       },
       {
         "name": "Xanh",
-        "price": 4690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-nubia-v80-max-2_1.jpg"
+        "price": 4690000
       },
       {
         "name": "Bạc",
-        "price": 4690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-nubia-v80-max-2.jpg"
+        "price": 4690000
       },
       {
         "name": "Đen",
-        "price": 4690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-nubia-v80-max.jpg"
+        "price": 4690000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-nubia-v80-max-8gb-128gb_1.jpg",
@@ -4589,13 +4245,11 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 8790000,
-        "image": "https://cellphones.com.vn/media/catalog/product/n/u/nubia-neo-5-max_2.jpg"
+        "price": 8790000
       },
       {
         "name": "Bạc",
-        "price": 8790000,
-        "image": "https://cellphones.com.vn/media/catalog/product/n/u/nubia-neo-5-max-6_2.jpg"
+        "price": 8790000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/n/u/nubia-neo-5-max.jpg",
@@ -4627,13 +4281,11 @@
       },
       {
         "name": "Vàng",
-        "price": 7490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-nubia-neo-3-gt-12gb-256gb_5__1.png"
+        "price": 7490000
       },
       {
         "name": "Xám",
-        "price": 7490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-nubia-neo-3-gt-12gb-256gb.1_1.png"
+        "price": 7490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-nubia-neo-3-gt-12gb-256gb.1.png",
@@ -4661,13 +4313,11 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 13990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/n/u/nubia-neo-5-gt-special-edition.jpg"
+        "price": 13990000
       },
       {
         "name": "Bạc",
-        "price": 13990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/n/u/nubia-neo-5-gt-special-edition-1.jpg"
+        "price": 13990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-nubia-neo-5-gt-special-edition.jpg",
@@ -4695,18 +4345,15 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 11490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/m/image_1262702857_1.jpg"
+        "price": 11490000
       },
       {
         "name": "Trắng",
-        "price": 11490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/n/u/nubia-z60s-pro-tr_1.jpg"
+        "price": 11490000
       },
       {
         "name": "Xanh",
-        "price": 11490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/n/u/nubia-z60s-pro_2.jpg"
+        "price": 11490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-zte-nubia-z60s-pro_4__1.png",
@@ -4734,13 +4381,11 @@
     "colors": [
       {
         "name": "Bạc",
-        "price": 9990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-nubia-neo-5-gt-12gb-256gb.jpg"
+        "price": 9990000
       },
       {
         "name": "Đen",
-        "price": 9990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-nubia-neo-5-gt-12gb-256gb-1.jpg"
+        "price": 9990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-nubia-neo-5-gt-den_1.jpg",
@@ -4768,13 +4413,11 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 3890000,
-        "image": "https://cellphones.com.vn/media/catalog/product/n/u/nubia-v80-max.png"
+        "price": 3890000
       },
       {
         "name": "Bạc",
-        "price": 3890000,
-        "image": "https://cellphones.com.vn/media/catalog/product/n/u/nubia-v80-max-1.png"
+        "price": 3890000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-nubia-v80-max-8gb-128gb_5.jpg",
@@ -4802,18 +4445,15 @@
     "colors": [
       {
         "name": "Vàng",
-        "price": 5090000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-nubia-neo-3-5g_1__1_1.png"
+        "price": 5090000
       },
       {
         "name": "Bạc",
-        "price": 5090000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-nubia-neo-3-5g_2__1_1.png"
+        "price": 5090000
       },
       {
         "name": "Đen",
-        "price": 5090000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-nubia-neo-3-5g.2.png"
+        "price": 5090000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-nubia-neo-3-5g.1_1.png",
@@ -4841,8 +4481,7 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 9790000,
-        "image": "https://cellphones.com.vn/media/catalog/product/n/u/nubia-neo-5-max_3.jpg"
+        "price": 9790000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/n/u/nubia-neo-5-max_1.jpg",
@@ -4870,18 +4509,15 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 5290000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-nubia-neo-3-4g.1_1_1.png"
+        "price": 5290000
       },
       {
         "name": "Bạc",
-        "price": 5290000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-nubia-neo-3-4g_2__1_1.png"
+        "price": 5290000
       },
       {
         "name": "Vàng",
-        "price": 5290000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-nubia-neo-3-4g_1__1_1.png"
+        "price": 5290000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-nubia-neo-3-4g_2__1.png",
@@ -4909,23 +4545,19 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 3690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-nubia-v80-design-4gb-128gb.jpg"
+        "price": 3690000
       },
       {
         "name": "Vàng",
-        "price": 3690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-nubia-v80-design-4gb-128gb-2.jpg"
+        "price": 3690000
       },
       {
         "name": "Cam",
-        "price": 3690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-nubia-v80-design-4gb-128gb-3.jpg"
+        "price": 3690000
       },
       {
         "name": "Xanh",
-        "price": 3690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-nubia-v80-design-4gb-128gb-1.jpg"
+        "price": 3690000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-nubia-v80-design_6.jpg",
@@ -4953,13 +4585,11 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 5490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-nubia-air-5g_1.jpg"
+        "price": 5490000
       },
       {
         "name": "Vàng",
-        "price": 5490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-nubia-air-5g_1_2.jpg"
+        "price": 5490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-nubia-air-5g.jpg",
@@ -4987,18 +4617,15 @@
     "colors": [
       {
         "name": "Xanh lá",
-        "price": 2590000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-nubia-v70-max-6gb-128gb_1_.png"
+        "price": 2590000
       },
       {
         "name": "Xám",
-        "price": 2590000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-nubia-v70-max-6gb-128gb.png"
+        "price": 2590000
       },
       {
         "name": "Hồng",
-        "price": 2590000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-nubia-v70-max-6gb-128gb_2_.png"
+        "price": 2590000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-nubia-v70-max-4gb-128gb_1__1.png",
@@ -5026,13 +4653,11 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 4990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-nubia-v80-max-8gb-128gb_2.jpg"
+        "price": 4990000
       },
       {
         "name": "Bạc",
-        "price": 4990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-nubia-v80-max-8gb-128gb-4_2.jpg"
+        "price": 4990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-nubia-v80-max-8gb-128gb.jpg",
@@ -5060,18 +4685,15 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 3190000,
-        "image": "https://cellphones.com.vn/media/catalog/product/n/u/nubia-a36-2.jpg"
+        "price": 3190000
       },
       {
         "name": "Xanh",
-        "price": 3190000,
-        "image": "https://cellphones.com.vn/media/catalog/product/n/u/nubia-a36-1.jpg"
+        "price": 3190000
       },
       {
         "name": "Vàng",
-        "price": 3190000,
-        "image": "https://cellphones.com.vn/media/catalog/product/n/u/nubia-a36.jpg"
+        "price": 3190000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-nubia-a36_5_.png",
@@ -5099,13 +4721,11 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 5590000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/n/infinix-note-50-den.jpg"
+        "price": 5590000
       },
       {
         "name": "Xám",
-        "price": 5590000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/n/infinix-note-50-xam.jpg"
+        "price": 5590000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-infinix-note-50_6_.png",
@@ -5133,13 +4753,11 @@
     "colors": [
       {
         "name": "Titan",
-        "price": 6560000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/n/infinix-note-50-pro-xam.jpg"
+        "price": 6560000
       },
       {
         "name": "Xám",
-        "price": 6560000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/n/infinix-note-50-pro-racing.jpg"
+        "price": 6560000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-infinix-note-50-pro_15_.png",
@@ -5167,13 +4785,11 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 1100000,
-        "image": "https://cellphones.com.vn/media/catalog/product/n/o/nokia-220-4g-2_1.png"
+        "price": 1100000
       },
       {
         "name": "Cam",
-        "price": 1100000,
-        "image": "https://cellphones.com.vn/media/catalog/product/n/o/nokia-220-4g-1_1.png"
+        "price": 1100000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/n/o/nokia-220-4g_6_.png",
@@ -5201,18 +4817,15 @@
     "colors": [
       {
         "name": "Vàng",
-        "price": 1490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/t/i/tivi-xiaomi-a-55-inch-4k-2025_53_.png"
+        "price": 1490000
       },
       {
         "name": "Đen",
-        "price": 1490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/t/i/tivi-xiaomi-a-55-inch-4k-2025_51_.png"
+        "price": 1490000
       },
       {
         "name": "Xanh dương",
-        "price": 1490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/t/i/tivi-xiaomi-a-55-inch-4k-2025_52_.png"
+        "price": 1490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/n/o/nokia-3210-4g.png",
@@ -5240,23 +4853,19 @@
     "colors": [
       {
         "name": "Vàng",
-        "price": 36990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/o/sony-xperia-1-viii-gold-05_1.jpg"
+        "price": 36990000
       },
       {
         "name": "Bạc",
-        "price": 36990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/o/sony-xperia-1-viii-silver-05_1.jpg"
+        "price": 36990000
       },
       {
         "name": "Đỏ",
-        "price": 36990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/o/sony-xperia-1-viii-red-05_1.jpg"
+        "price": 36990000
       },
       {
         "name": "Đen",
-        "price": 36990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/o/sony-xperia-1-viii-black-05_1.jpg"
+        "price": 36990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/s/o/sony-xperia-1-viii-black-05.jpg",
@@ -5284,8 +4893,7 @@
     "colors": [
       {
         "name": "Xanh Rêu",
-        "price": 23990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/o/sony-xperia-1-vii.jpg"
+        "price": 23990000
       },
       {
         "name": "Tím",
@@ -5293,8 +4901,7 @@
       },
       {
         "name": "Đen",
-        "price": 23990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/o/sony-xperia-1-vii-2.jpg"
+        "price": 23990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-sony-xperia-1-vii.png",
@@ -5322,18 +4929,15 @@
     "colors": [
       {
         "name": "Xanh lá",
-        "price": 9990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/o/sony-xperia-10-vii.jpg"
+        "price": 9990000
       },
       {
         "name": "Trắng",
-        "price": 9990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/o/sony-xperia-10-vii-2.jpg"
+        "price": 9990000
       },
       {
         "name": "Đen",
-        "price": 9990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/o/sony-xperia-10-vii-1.jpg"
+        "price": 9990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-sony-xperia-10-vii-7.jpg",
@@ -5361,13 +4965,11 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 42990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/h/u/huawei-mate-x7-1.jpg"
+        "price": 42990000
       },
       {
         "name": "Đỏ",
-        "price": 42990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/h/u/huawei-mate-x7.jpg"
+        "price": 42990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-huawei-mate-x7.jpg",
@@ -5395,18 +4997,15 @@
     "colors": [
       {
         "name": "Bạc",
-        "price": 47490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-17-pro-max-2_3.jpg"
+        "price": 47490000
       },
       {
         "name": "Cam Vũ Trụ",
-        "price": 47490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-17-pro-max_1_2.jpg"
+        "price": 47490000
       },
       {
         "name": "Xanh Đậm",
-        "price": 47490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-17-pro-max-1_3.jpg"
+        "price": 47490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/x/media//i/p/iphone-17-pro-cam_4.jpg",
@@ -5434,18 +5033,15 @@
     "colors": [
       {
         "name": "Cam Vũ Trụ",
-        "price": 44790000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-17-pro-cam_2.jpg"
+        "price": 44790000
       },
       {
         "name": "Bạc",
-        "price": 44790000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-17-pro-3_2.jpg"
+        "price": 44790000
       },
       {
         "name": "Xanh Đậm",
-        "price": 44690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-17-pro-2_2.jpg"
+        "price": 44690000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/i/p/iphone_17_pro_512gb_1.jpg",
@@ -5473,28 +5069,23 @@
     "colors": [
       {
         "name": "Trắng",
-        "price": 33990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/2/5/256gb_3.jpg"
+        "price": 33990000
       },
       {
         "name": "Xanh Lam Khói",
-        "price": 33990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone_17_256gb-2_1.jpg"
+        "price": 33990000
       },
       {
         "name": "Tím Oải Hương",
-        "price": 33990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone_17_256gb-3_1.jpg"
+        "price": 33990000
       },
       {
         "name": "Xanh Lá Xô Thơm",
-        "price": 33990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone_17_sage_pdp_image_position_1_sage_color__vn-vi_1_1.jpg"
+        "price": 33990000
       },
       {
         "name": "Đen",
-        "price": 33990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone_17_256gb_2_1.jpg"
+        "price": 33990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/i/p/iphone_17_256gb-3_3.jpg",
@@ -5504,7 +5095,7 @@
     "sourceUrl": "https://cellphones.com.vn/iphone-17-pro-max-2tb.html",
     "name": "iPhone 17 Pro Max 2TB",
     "brand": "Apple",
-    "price": 1000000,
+    "price": 60290000,
     "weight": 0,
     "specs": {
       "ram": "",
@@ -5522,22 +5113,15 @@
     "colors": [
       {
         "name": "Bạc",
-        "price": 60490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-17-pro-max-2_2.jpg"
+        "price": 60490000
       },
       {
         "name": "Cam Vũ Trụ",
-        "price": 60490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-17-pro-max_2.jpg"
+        "price": 60490000
       },
       {
         "name": "Xanh Đậm",
-        "price": 60290000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-17-pro-max-1_2.jpg"
-      },
-      {
-        "name": "Nhận voucher lên đến",
-        "price": 1000000
+        "price": 60290000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/x/media//i/p/iphone-17-pro-max_1_1.jpg",
@@ -5565,18 +5149,15 @@
     "colors": [
       {
         "name": "Hồng",
-        "price": 26990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone_17e-2-1_3.jpg"
+        "price": 26990000
       },
       {
         "name": "Trắng",
-        "price": 26990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone_17e-2-2_3.jpg"
+        "price": 26990000
       },
       {
         "name": "Đen",
-        "price": 26990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone_17e-2_3.jpg"
+        "price": 26990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/i/p/iphone_17e-2-1_1.jpg",
@@ -5604,28 +5185,23 @@
     "colors": [
       {
         "name": "Hồng",
-        "price": 24990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-plus-hong_2.png"
+        "price": 24990000
       },
       {
         "name": "Xanh Mòng Két",
-        "price": 24990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-plus-xanh-mong-ket.png"
+        "price": 24990000
       },
       {
         "name": "Đen",
-        "price": 24990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-plus-den.png"
+        "price": 24990000
       },
       {
         "name": "Xanh Lưu Ly",
-        "price": 24990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-plus-xanh-luu-ly.png"
+        "price": 24990000
       },
       {
         "name": "Trắng",
-        "price": 24990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-plus-trang.png"
+        "price": 24990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/i/p/iphone-16-plus-1.png",
@@ -5653,28 +5229,23 @@
     "colors": [
       {
         "name": "Trắng",
-        "price": 27890000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-plus-trang_1.png"
+        "price": 27890000
       },
       {
         "name": "Đen",
-        "price": 27890000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-plus-den_1.png"
+        "price": 27890000
       },
       {
         "name": "Xanh Mòng Két",
-        "price": 27890000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-plus-xanh-mong-ket_1.png"
+        "price": 27890000
       },
       {
         "name": "Hồng",
-        "price": 27890000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-plus-hong.png"
+        "price": 27890000
       },
       {
         "name": "Xanh Lưu Ly",
-        "price": 27890000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-plus-xanh-luu-ly_1.png"
+        "price": 27890000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/i/p/iphone-16-plus-1_1.png",
@@ -5702,23 +5273,19 @@
     "colors": [
       {
         "name": "Titan Tự Nhiên",
-        "price": 42990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-pro-max-titan-tu-nhien_2.png"
+        "price": 42990000
       },
       {
         "name": "Titan Sa Mạc",
-        "price": 42990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-pro-max-titan-sa-mac_2.png"
+        "price": 42990000
       },
       {
         "name": "Titan Đen",
-        "price": 42990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-pro-max-titan-den_2.png"
+        "price": 42990000
       },
       {
         "name": "Titan Trắng",
-        "price": 42990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-pro-max-titan-trang_2.png"
+        "price": 42990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/i/p/iphone-16-pro-max_2.png",
@@ -5746,23 +5313,19 @@
     "colors": [
       {
         "name": "Titan Tự Nhiên",
-        "price": 23990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-pro-titan-tu-nhien.png"
+        "price": 23990000
       },
       {
         "name": "Titan Đen",
-        "price": 23990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-pro-titan-den.png"
+        "price": 23990000
       },
       {
         "name": "Titan Trắng",
-        "price": 23990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-pro-titan-trang.png"
+        "price": 23990000
       },
       {
         "name": "Titan Sa Mạc",
-        "price": 23990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-pro-titan-sa-mac.png"
+        "price": 23990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/i/p/iphone-16-pro_1.png",
@@ -5790,13 +5353,11 @@
     "colors": [
       {
         "name": "Trắng",
-        "price": 16190000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16e-256gb_2__1.png"
+        "price": 16190000
       },
       {
         "name": "Đen",
-        "price": 16190000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16e-256gb_1__1.png"
+        "price": 16190000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/i/p/iphone-16e-256gb.png",
@@ -5824,23 +5385,19 @@
     "colors": [
       {
         "name": "Titan Đen",
-        "price": 35990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-pro-titan-den_3.png"
+        "price": 35990000
       },
       {
         "name": "Titan Sa Mạc",
-        "price": 35990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-pro-titan-sa-mac_3.png"
+        "price": 35990000
       },
       {
         "name": "Titan Tự Nhiên",
-        "price": 35990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-pro-titan-tu-nhien_1_1.png"
+        "price": 35990000
       },
       {
         "name": "Titan Trắng",
-        "price": 35990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-16-pro-titan-trang_3.png"
+        "price": 35990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/i/p/iphone-16-pro_3.png",
@@ -5868,28 +5425,23 @@
     "colors": [
       {
         "name": "Hồng",
-        "price": 24990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-15-256gb-color_2_.png"
+        "price": 24990000
       },
       {
         "name": "Xanh dương",
-        "price": 24990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-15-256gb-color_4_.png"
+        "price": 24990000
       },
       {
         "name": "Đen",
-        "price": 24990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-15-256gb-color_5_.png"
+        "price": 24990000
       },
       {
         "name": "Vàng",
-        "price": 24990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-15-256gb-color_1_.png"
+        "price": 24990000
       },
       {
         "name": "Xanh lá",
-        "price": 24990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-15-256gb-color_3_.png"
+        "price": 24990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/i/p/iphone-15-plus-256gb_3.png",
@@ -5917,28 +5469,23 @@
     "colors": [
       {
         "name": "Xanh lá",
-        "price": 17690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-15-plus-update-03_7.png"
+        "price": 17690000
       },
       {
         "name": "Đen",
-        "price": 17690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-15-plus-update-01_7.png"
+        "price": 17690000
       },
       {
         "name": "Vàng",
-        "price": 17690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-15-plus-update-05_7.png"
+        "price": 17690000
       },
       {
         "name": "Xanh dương",
-        "price": 17690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-15-plus-update-02_7.png"
+        "price": 17690000
       },
       {
         "name": "Hồng",
-        "price": 17690000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone-15-plus-update-04_7.png"
+        "price": 17690000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/i/p/iphone-15-plus_1_.png",
@@ -5966,23 +5513,19 @@
     "colors": [
       {
         "name": "Titan Trắng",
-        "price": 24990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone15-pro-max-titan-trang.jpg"
+        "price": 24990000
       },
       {
         "name": "Titan Đen",
-        "price": 24990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone15-pro-max-titan-den.jpg"
+        "price": 24990000
       },
       {
         "name": "Titan Tự Nhiên",
-        "price": 24990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone15-pro-max-titan-nau.jpg"
+        "price": 24990000
       },
       {
         "name": "Titan Xanh",
-        "price": 24990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/i/p/iphone15-pro-max-titan-xanh.jpg"
+        "price": 24990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/i/p/iphone-15-pro-max_3.png",
@@ -6010,23 +5553,19 @@
     "colors": [
       {
         "name": "Trắng Classic",
-        "price": 35590000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s26-ultra-33_4.jpg"
+        "price": 35590000
       },
       {
         "name": "Tím Cobalt",
-        "price": 35590000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s26-ultra_4.jpg"
+        "price": 35590000
       },
       {
         "name": "Xanh Sky Blue",
-        "price": 35590000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s26-ultra-22_4.jpg"
+        "price": 35590000
       },
       {
         "name": "Đen Classic",
-        "price": 35590000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s26-ultra-11_4.jpg"
+        "price": 35590000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/s/a/samsung-galaxy-s26-ultra_1.jpg",
@@ -6054,23 +5593,19 @@
     "colors": [
       {
         "name": "Đen Classic",
-        "price": 26490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s26_3.jpg"
+        "price": 26490000
       },
       {
         "name": "Tím Cobalt",
-        "price": 26490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s26-20_3.jpg"
+        "price": 26490000
       },
       {
         "name": "Xanh Sky Blue",
-        "price": 26490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s26-10_3.jpg"
+        "price": 26490000
       },
       {
         "name": "Trắng Classic",
-        "price": 26490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s26-30_3.jpg"
+        "price": 26490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/s/a/samsung-galaxy-s26-10_1.jpg",
@@ -6098,23 +5633,19 @@
     "colors": [
       {
         "name": "Trắng/bạc",
-        "price": 29990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-samsung-galaxy-s25-ultra_3.png"
+        "price": 29990000
       },
       {
         "name": "Xanh dương",
-        "price": 29990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-samsung-galaxy-s25-ultra_2__7.png"
+        "price": 29990000
       },
       {
         "name": "Đen",
-        "price": 29990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-samsung-galaxy-s25-ultra_3__7.png"
+        "price": 29990000
       },
       {
         "name": "Xám",
-        "price": 29990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-samsung-galaxy-s25-ultra_1__7.png"
+        "price": 29990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-samsung-galaxy-s25-ultra_2__4.png",
@@ -6142,23 +5673,19 @@
     "colors": [
       {
         "name": "Tím Cobalt",
-        "price": 24990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s26-plus-20_2.jpg"
+        "price": 24990000
       },
       {
         "name": "Đen Classic",
-        "price": 24990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s26-plus_2.jpg"
+        "price": 24990000
       },
       {
         "name": "Xanh Sky Blue",
-        "price": 24990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s26-plus-10_2.jpg"
+        "price": 24990000
       },
       {
         "name": "Trắng Classic",
-        "price": 24990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s26-plus-30_2.jpg"
+        "price": 24990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/s/a/samsung-galaxy-s26-plus-10.jpg",
@@ -6186,18 +5713,15 @@
     "colors": [
       {
         "name": "Xanh",
-        "price": 18990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-samsung-galaxy-s25-edge-12_1.jpg"
+        "price": 18990000
       },
       {
         "name": "Bạc",
-        "price": 18990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-samsung-galaxy-s25-edge-13_1.jpg"
+        "price": 18990000
       },
       {
         "name": "Đen",
-        "price": 18990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/d/i/dien-thoai-samsung-galaxy-s25-edge-14_1.jpg"
+        "price": 18990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/d/i/dien-thoai-samsung-galaxy-s25-edge-13.jpg",
@@ -6225,23 +5749,19 @@
     "colors": [
       {
         "name": "Xanh Sky Blue",
-        "price": 39990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s26-ultra-22_3.jpg"
+        "price": 39990000
       },
       {
         "name": "Đen Classic",
-        "price": 39990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s26-ultra-11_3.jpg"
+        "price": 39990000
       },
       {
         "name": "Tím Cobalt",
-        "price": 39990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s26-ultra_3.jpg"
+        "price": 39990000
       },
       {
         "name": "Trắng Classic",
-        "price": 39990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s26-ultra-33_3.jpg"
+        "price": 39990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/s/a/samsung-galaxy-s26-ultra_1_1.jpg",
@@ -6269,23 +5789,19 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 15990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/g/a/galaxy-s24-plus-den_2.png"
+        "price": 15990000
       },
       {
         "name": "Tím",
-        "price": 15990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/g/a/galaxy-s24-plus-tim_2.png"
+        "price": 15990000
       },
       {
         "name": "Vàng",
-        "price": 15990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/g/a/galaxy-s24-plus-vang_2.png"
+        "price": 15990000
       },
       {
         "name": "Xám",
-        "price": 15990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/g/a/galaxy-s24-plus-xam_2.png"
+        "price": 15990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/g/a/galaxy-s24-plus-tim.png",
@@ -6313,13 +5829,11 @@
     "colors": [
       {
         "name": "Trắng",
-        "price": 17990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s25-fe-white-1_2.jpg"
+        "price": 17990000
       },
       {
         "name": "Xanh navy",
-        "price": 17990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s25-fe-navy-1_2.jpg"
+        "price": 17990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/s/a/samsung-galaxy-s25-fe-1_1.jpg",
@@ -6347,23 +5861,19 @@
     "colors": [
       {
         "name": "Xanh Sky Blue",
-        "price": 29290000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s26-plus-10_3.jpg"
+        "price": 29290000
       },
       {
         "name": "Đen Classic",
-        "price": 29290000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s26-plus_3.jpg"
+        "price": 29290000
       },
       {
         "name": "Tím Cobalt",
-        "price": 29290000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s26-plus-20_3.jpg"
+        "price": 29290000
       },
       {
         "name": "Trắng Classic",
-        "price": 29290000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-s26-plus-30_3.jpg"
+        "price": 29290000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/s/a/samsung-galaxy-s26-plus-10_1.jpg",
@@ -6419,23 +5929,19 @@
     "colors": [
       {
         "name": "Tím",
-        "price": 14990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/g/a/galaxy-s24-tim_4.png"
+        "price": 14990000
       },
       {
         "name": "Đen",
-        "price": 14990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/g/a/galaxy-s24-den_4.png"
+        "price": 14990000
       },
       {
         "name": "Xám",
-        "price": 14990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/g/a/galaxy-s24-xam_4.png"
+        "price": 14990000
       },
       {
         "name": "Vàng",
-        "price": 14990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/g/a/galaxy-s24-vang_4.png"
+        "price": 14990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/s/2/s24-thumb.png",
@@ -6463,18 +5969,15 @@
     "colors": [
       {
         "name": "Xám",
-        "price": 5490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-a17-1_1.jpg"
+        "price": 5490000
       },
       {
         "name": "Đen",
-        "price": 5490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-a17_1.jpg"
+        "price": 5490000
       },
       {
         "name": "Xanh",
-        "price": 5490000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-a17-2_1.jpg"
+        "price": 5490000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/s/a/samsung-galaxy-a17.jpg",
@@ -6502,18 +6005,15 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 51890000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/u/sung-galaxy-z-fold-8-ultra-violet_1.jpg"
+        "price": 51890000
       },
       {
         "name": "Tím",
-        "price": 51890000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-z-fold-8-violet-01_3.jpg"
+        "price": 51890000
       },
       {
         "name": "Trắng",
-        "price": 51890000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-z-fold-8-ultra-cream_1.jpg"
+        "price": 51890000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/s/a/samsung-galaxy-z-fold-8-ultra-cream_2.jpg",
@@ -6541,28 +6041,23 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 29790000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-z-fold-6-den_1.png"
+        "price": 29790000
       },
       {
         "name": "Trắng",
-        "price": 29790000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-z-fold-6-3.jpg"
+        "price": 29790000
       },
       {
         "name": "Xanh dương",
-        "price": 29790000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-z-fold-6_1.jpg"
+        "price": 29790000
       },
       {
         "name": "Xám",
-        "price": 29790000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-z-fold-6-1.jpg"
+        "price": 29790000
       },
       {
         "name": "Hồng",
-        "price": 29790000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-z-fold-6-2.jpg"
+        "price": 29790000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/s/a/samsung-galaxy-z-fold-6.jpg",
@@ -6572,7 +6067,7 @@
     "sourceUrl": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-z-fold-8-1tb.html",
     "name": "Samsung Galaxy Z Fold8 5G 16GB 1TB",
     "brand": "Samsung",
-    "price": 4000000,
+    "price": 57590000,
     "weight": 0,
     "specs": {
       "ram": "16 GB",
@@ -6590,12 +6085,7 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 57590000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-z-fold-8-graphite-01_3.jpg"
-      },
-      {
-        "name": "Tặng phiếu mua hàng",
-        "price": 4000000
+        "price": 57590000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/s/a/samsung-galaxy-z-fold-8-graphite-01_5.jpg",
@@ -6623,8 +6113,7 @@
     "colors": [
       {
         "name": "Đen",
-        "price": 62590000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/u/sung-galaxy-z-fold-8-ultra-violet_2.jpg"
+        "price": 62590000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/s/u/sung-galaxy-z-fold-8-ultra-violet_4.jpg",
@@ -6724,18 +6213,15 @@
     "colors": [
       {
         "name": "Xanh dương",
-        "price": 31990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-z-fold-6_3.jpg"
+        "price": 31990000
       },
       {
         "name": "Xám",
-        "price": 31990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-z-fold-6-1_1.jpg"
+        "price": 31990000
       },
       {
         "name": "Hồng",
-        "price": 31990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/s/a/samsung-galaxy-z-fold-6-2_1.jpg"
+        "price": 31990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/s/a/samsung-galaxy-z-fold-6_2.jpg",
@@ -6767,23 +6253,19 @@
       },
       {
         "name": "Xám",
-        "price": 16990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/f/l/flip-den.jpg"
+        "price": 16990000
       },
       {
         "name": "Vàng",
-        "price": 16990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/f/l/flip-vang.jpg"
+        "price": 16990000
       },
       {
         "name": "Xanh dương",
-        "price": 16990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/f/l/flip-xanh.jpg"
+        "price": 16990000
       },
       {
         "name": "Xanh lá",
-        "price": 16990000,
-        "image": "https://cellphones.com.vn/media/catalog/product/f/l/flip-xanh-la.jpg"
+        "price": 16990000
       }
     ],
     "sourceImage": "https://cdn2.cellphones.com.vn/200x/media/catalog/product/f/r/frame_166_3.png",

@@ -490,7 +490,7 @@ const ProductAddScreen = ({ history }) => {
                     }}
                   >
                     {/* Ô màu */}
-                    <div
+                    <div data-true-color
                       style={{
                         width: 22,
                         height: 22,

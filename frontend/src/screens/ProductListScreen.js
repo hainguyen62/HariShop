@@ -212,7 +212,7 @@ const ProductListScreen = ({ history }) => {
                     {Array.isArray(product.colors) && product.colors.length > 0 ? (
                       <div style={{ display: 'flex', gap: '4px' }}>
                         {product.colors.map((c) => (
-                          <span
+                          <span data-true-color
                             key={c.name}
                             title={c.name}
                             style={{

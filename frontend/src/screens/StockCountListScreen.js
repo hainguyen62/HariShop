@@ -226,7 +226,7 @@ const StockCountListScreen = ({ section = 'all' }) => {
                 {pageRows.map((p) => (
                   <tr key={p._id} style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
                     <td style={td}><input type='checkbox' checked={Boolean(selected[p._id])} onChange={(e) => setSelected({ ...selected, [p._id]: e.target.checked })} /></td>
-                    <td style={td}><div style={{ background: '#fff', padding: 3, display: 'inline-block', borderRadius: 4 }}><QRCodeSVG value={qrUrl(p._id)} size={44} /></div></td>
+                    <td style={td}><div style={{ background: '#fff', padding: 3, display: 'inline-block', borderRadius: 4 }}><QRCodeSVG data-true-color value={qrUrl(p._id)} size={44} /></div></td>
                     <td style={td}>{p.productCode || '—'}</td>
                     <td style={td}>{p.name}</td>
                     <td style={td}>{p.brand}</td>
@@ -304,7 +304,7 @@ const StockCountListScreen = ({ section = 'all' }) => {
         <div className='qr-print-area'>
           {printList.map((p) => (
             <div className='qr-label' key={p._id}>
-              <QRCodeSVG value={qrUrl(p._id)} size={140} />
+              <QRCodeSVG data-true-color value={qrUrl(p._id)} size={140} />
               <div>{p.productCode}</div>
               <div>{p.name}</div>
             </div>
