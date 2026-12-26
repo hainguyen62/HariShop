@@ -22,8 +22,12 @@ export const rateAt = (rates, date) => {
   return hit
 }
 
-// Ngày tính thuế của hàng hóa là lúc giao hàng cho người mua; chưa giao thì lấy ngày thanh toán, rồi ngày đặt
-export const taxDateOf = (order, now = new Date()) => order.deliveredAt || order.paidAt || order.createdAt || now
+// Ngày tính thuế là lúc giao hàng; chưa giao thì là lúc lập hóa đơn. Đơn cũ đã giao nhưng thiếu ngày giao thì lấy ngày thanh toán hoặc ngày đặt
+export const taxDateOf = (order, now = new Date()) => {
+  if (order.deliveredAt) return order.deliveredAt
+  if (order.status === 'delivered' || order.isDelivered) return order.paidAt || order.createdAt || now
+  return now
+}
 
 export const resolveVat = (order, settings, now = new Date()) => {
   const mode = settings && settings.mode === 'none' ? 'none' : 'deduction'

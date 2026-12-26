@@ -236,12 +236,12 @@ const loadVatPeriod = async (query) => {
   const orders = await Order.find({
     $or: [{ status: 'delivered' }, { status: { $exists: false }, isDelivered: true }],
     deliveredAt: { $gte: start, $lte: end },
-  }).select('orderCode shippingAddress totalPrice deliveredAt paidAt createdAt').lean()
+  }).select('orderCode shippingAddress totalPrice status isDelivered deliveredAt paidAt createdAt').lean()
   const requests = await ReturnRequest.find({
     status: 'completed',
     'refund.amount': { $gt: 0 },
     completedAt: { $gte: start, $lte: end },
-  }).populate('order', 'orderCode deliveredAt paidAt createdAt').lean()
+  }).populate('order', 'orderCode status isDelivered deliveredAt paidAt createdAt').lean()
   const refunds = requests.map((r) => ({
     code: r.requestCode || r.code || `#${String(r._id).slice(-6).toUpperCase()}`,
     completedAt: r.completedAt,

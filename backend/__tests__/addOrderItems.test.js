@@ -6,6 +6,10 @@ jest.unstable_mockModule('../utils/unitStatus.js', () => ({
   assignUnitsForOrder: async () => [],
   releaseUnitsForOrder: async () => [],
 }))
+const quoteState = { quotes: [{ carrier: 'ghn', serviceCode: '2', fee: 30000 }] }
+jest.unstable_mockModule('../services/shipping/ShippingService.js', () => ({
+  default: { getQuotes: async () => quoteState.quotes },
+}))
 jest.unstable_mockModule('../controllers/notificationController.js', () => ({
   createNotification: async () => {},
 }))
@@ -57,6 +61,12 @@ beforeEach(() => {
 afterEach(() => jest.restoreAllMocks())
 
 describe('addOrderItems', () => {
+  it('từ chối phí vận chuyển thấp hơn báo giá của máy chủ', async () => {
+    const r = await run(addOrderItems, { body: body({ deliveryFee: 0, totalPrice: 2000000 }), user: USER })
+    expect(r.status).toBe(409)
+    expect(saved).toBeNull()
+  })
+
   it('tạo đơn hợp lệ và lưu số tiền do server tính', async () => {
     const r = await run(addOrderItems, { body: body(), user: USER })
     expect(r.error).toBeUndefined()

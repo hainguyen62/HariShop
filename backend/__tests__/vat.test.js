@@ -27,10 +27,10 @@ describe('rateAt với bảng mặc định', () => {
 describe('resolveVat', () => {
   const settings = { mode: 'deduction', rates: DEFAULT_RATES }
 
-  it('ngày tính thuế là ngày giao, rồi ngày thanh toán, rồi ngày đặt', () => {
+  it('ngày tính thuế là ngày giao, chưa giao thì ngày lập hóa đơn', () => {
     expect(taxDateOf({ deliveredAt: 'a', paidAt: 'b', createdAt: 'c' })).toBe('a')
-    expect(taxDateOf({ paidAt: 'b', createdAt: 'c' })).toBe('b')
-    expect(taxDateOf({ createdAt: 'c' })).toBe('c')
+    expect(taxDateOf({ paidAt: 'b', createdAt: 'c' }, 'now')).toBe('now')
+    expect(taxDateOf({ status: 'delivered', createdAt: 'c' })).toBe('c')
   })
 
   it('đơn giao cuối 2026 xuất hóa đơn đầu 2027 vẫn theo mức của ngày giao', () => {

@@ -3,12 +3,12 @@ import crypto from 'crypto'
 const MAX_SKEW_SECONDS = 300
 
 // Xác thực webhook SePay: chữ ký HMAC-SHA256 của `${timestamp}.${rawBody}`, chống replay trong 5 phút
-// Thiếu SEPAY_SECRET chỉ được bỏ qua khi không chạy production
+// Thiếu SEPAY_SECRET chỉ được bỏ qua khi NODE_ENV là development hoặc test
 export function verifySepaySignature({ headers = {}, rawBody = '', secret = '', nodeEnv = '', nowMs = Date.now() }) {
   const key = String(secret || '').trim()
   if (!key) {
-    if (nodeEnv === 'production') return { ok: false, reason: 'Server chưa cấu hình SEPAY_SECRET', misconfigured: true }
-    return { ok: true, skipped: true }
+    if (nodeEnv === 'development' || nodeEnv === 'test') return { ok: true, skipped: true }
+    return { ok: false, reason: 'Server chưa cấu hình SEPAY_SECRET', misconfigured: true }
   }
 
   const signatureHeader = headers['x-sepay-signature'] || ''

@@ -4,6 +4,7 @@ import ghnProvider from './providers/ghn.js'
 import viettelPostProvider from './providers/viettelpost.js'
 import ghtkProvider from './providers/ghtk.js'
 import Settings from '../../models/settingsModel.js'
+import Product from '../../models/productModel.js'
 
 const PROVIDERS = {
   ghn: ghnProvider,
@@ -40,8 +41,18 @@ async function safeProviderQuotes(providerKey, provider, payload) {
   }
 }
 
+// Lấy trọng lượng từ cơ sở dữ liệu để báo giá lúc xem và lúc đặt hàng giống nhau
+async function withProductWeights(cartItems) {
+  const ids = cartItems.map((item) => item?.product).filter(Boolean)
+  if (ids.length === 0) return cartItems
+  const products = await Product.find({ _id: { $in: ids } }).select('weight').lean().catch(() => [])
+  const weights = new Map(products.map((p) => [String(p._id), p.weight]))
+  return cartItems.map((item) => (weights.has(String(item.product)) ? { ...item, weight: weights.get(String(item.product)) } : item))
+}
+
 const ShippingService = {
-  async getQuotes({ cartItems, toAddress }) {
+  async getQuotes({ cartItems: rawItems, toAddress }) {
+    const cartItems = await withProductWeights(rawItems)
     const totalWeightGrams = computeTotalWeightGrams(cartItems)
 
     const settings = await Settings.findOne({ key: 'global' }).lean().catch(() => null)

@@ -20,6 +20,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
+      - run: pnpm audit --prod --audit-level high
+        continue-on-error: true
       - run: pnpm --dir frontend install --frozen-lockfile
       - run: pnpm --dir frontend run build
         env:

@@ -91,7 +91,7 @@ const TaxSettingsCard = ({ token }) => {
     <div style={cardStyle}>
       <h5 style={{ color: '#85C9CB' }}>Thuế GTGT áp dụng cho hóa đơn</h5>
       <p style={{ color: '#b8bcc8', fontSize: 13 }}>
-        Giá bán trên HariShop được coi là đã gồm thuế. Mức thuế của hóa đơn lấy theo ngày giao hàng (nếu chưa có thì ngày thanh toán, rồi ngày tạo đơn), dòng có hiệu lực sau cùng không quá ngày đó được chọn.
+        Giá bán trên HariShop được coi là đã gồm thuế. Mức thuế của hóa đơn lấy theo ngày giao hàng, đơn chưa giao thì lấy ngày lập hóa đơn, dòng có hiệu lực sau cùng không quá ngày đó được chọn.
       </p>
       {mode === 'deduction' && active && (
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap', background: 'rgba(133,201,203,0.1)', border: '1px solid #85C9CB', borderRadius: 12, padding: '12px 16px', marginBottom: 16 }}>

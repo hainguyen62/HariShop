@@ -15,6 +15,10 @@ import { verifySepaySignature } from '../utils/sepaySignature.js'
 import { validateOrderInput, validateOrderItems, computeItemsPrice, isValidDeliveryFee, expectedTotal, totalMatches, allocateTransferCode, findPriceMismatches, computeTotalWeight, voucherDiscountMatches } from '../utils/checkoutValidation.js'
 import { computeWarrantyStatus } from '../utils/warranty.js'
 import ghtkProvider from '../services/shipping/providers/ghtk.js'
+import ShippingService from '../services/shipping/ShippingService.js'
+import { requiredShippingFee, isShippingFeeAcceptable } from '../utils/shippingFee.js'
+import { canTransition } from '../utils/orderTransition.js'
+import { withLock } from '../utils/keyedLock.js'
 import logger from '../utils/logger.js'
 import { codAmountOf, isCodShipment, isReadyToShip } from '../utils/orderPayment.js'
 import { getCurrentOrderStatus } from '../config/orderStatusConfig.js'
@@ -87,7 +91,9 @@ async function createGHNOrder(order, warehouseAddress) {
 
   const totalWeight = Math.max(1, Number(order.totalWeight || 0))
   const rawCodAmount = codAmountOf(order)
-  const codAmount = Math.min(rawCodAmount, 300000)
+  // Trần thu hộ để tránh tạo vận đơn thật giá trị lớn khi chạy thử, đặt GHN_COD_MAX=0 để bỏ trần
+  const codCap = Number(process.env.GHN_COD_MAX || 300000)
+  const codAmount = codCap > 0 ? Math.min(rawCodAmount, codCap) : rawCodAmount
 
   const payload = {
     payment_type_id: 1,
@@ -530,6 +536,17 @@ const addOrderItems = asyncHandler(async (req, res) => {
   }
 
   const totalWeight = computeTotalWeight(orderItems, frontendTotalWeight)
+
+  // Báo giá lại với hãng vận chuyển, không tin phí trình duyệt gửi lên
+  const quotes = await ShippingService.getQuotes({
+    cartItems: orderItems,
+    toAddress: { ...shippingAddress, districtId: shippingAddress.ghnDistrictId, wardCode: shippingAddress.ghnWardCode },
+  })
+  const requiredFee = requiredShippingFee(quotes, shippingProvider, shippingServiceCode)
+  if (!isShippingFeeAcceptable(deliveryFee, requiredFee)) {
+    res.status(409)
+    throw new Error(`Phí vận chuyển đã thay đổi (hiện là ${requiredFee.toLocaleString('vi-VN')}đ), vui lòng tải lại trang đặt hàng.`)
+  }
 
   // ── MỚI: validate voucher TRƯỚC KHI tạo đơn (fail-fast). Trước đây
   // việc kiểm tra voucher chạy SAU khi đơn đã được lưu — nếu voucher hoá
@@ -1059,6 +1076,33 @@ async function cancelGHNShipment(order) {
   }
 }
 
+async function cancelGHTKShipment(order) {
+  if (!order.ghtkLabelCode) return { attempted: false, ok: true }
+  try {
+    const res = await fetch(`https://services.giaohangtietkiem.vn/services/shipment/cancel/${encodeURIComponent(order.ghtkLabelCode)}`, {
+      method: 'POST',
+      headers: { Token: (process.env.GHTK_TOKEN || '').trim() },
+    })
+    const data = await res.json().catch(() => ({}))
+    if (!res.ok || !data.success) throw new Error(data.message || `HTTP ${res.status}`)
+    logger.info(`[Cancel] Đã hủy vận đơn GHTK ${order.ghtkLabelCode}`)
+    return { attempted: true, ok: true }
+  } catch (e) {
+    logger.warn(`[Cancel] Không hủy được vận đơn GHTK ${order.ghtkLabelCode}: ${e.message}`)
+    return { attempted: true, ok: false, message: String(e.message || 'lỗi không rõ').slice(0, 120) }
+  }
+}
+
+// Hủy vận đơn của hãng đang giữ đơn, trả về ghi chú nếu cần hủy tay
+async function cancelCarrierShipments(order) {
+  const notes = []
+  const ghn = await cancelGHNShipment(order)
+  if (ghn.attempted && !ghn.ok) notes.push(`Chưa hủy được vận đơn GHN ${order.ghnOrderCode} (${ghn.message}), cần hủy tay trên GHN`)
+  const ghtk = await cancelGHTKShipment(order)
+  if (ghtk.attempted && !ghtk.ok) notes.push(`Chưa hủy được vận đơn GHTK ${order.ghtkLabelCode} (${ghtk.message}), cần hủy tay trên GHTK`)
+  return notes.join('. ')
+}
+
 // @desc    Admin cập nhật trạng thái đơn hàng chi tiết (timeline)
 // @route   PUT /api/orders/:id/status
 // @access  Private/Admin
@@ -1073,19 +1117,21 @@ const updateOrderStatus = asyncHandler(async (req, res) => {
   const order = await Order.findById(req.params.id)
   if (!order) { res.status(404); throw new Error('Không tìm thấy đơn hàng') }
 
+  if (!canTransition(order.status, status)) {
+    res.status(400)
+    throw new Error(`Không thể chuyển đơn từ trạng thái "${order.status}" sang "${status}"`)
+  }
   assertPaymentSettled(order, res, status)
   assertExported(order, res, status)
 
   const previousStatus = order.status
   const statusChanged = previousStatus !== status
 
-  // Admin hủy đơn thì hủy luôn vận đơn GHN, tránh shipper vẫn đến lấy hàng
+  // Admin hủy đơn thì hủy luôn vận đơn, tránh shipper vẫn đến lấy hàng
   let historyNote = note
   if (status === 'cancelled' && statusChanged) {
-    const carrier = await cancelGHNShipment(order)
-    if (carrier.attempted && !carrier.ok) {
-      historyNote = `${note ? `${note}. ` : ''}Chưa hủy được vận đơn GHN ${order.ghnOrderCode} (${carrier.message}), cần hủy tay trên GHN`
-    }
+    const carrierNote = await cancelCarrierShipments(order)
+    if (carrierNote) historyNote = note ? `${note}. ${carrierNote}` : carrierNote
   }
 
   pushStatusHistory(order, status, historyNote, req.user?._id)
@@ -1697,20 +1743,15 @@ const restoreStockForOrder = async (order) => {
   try {
     const Product = (await import('../models/productModel.js')).default
     for (const item of order.orderItems) {
-      const product = await Product.findById(item.product)
-      if (!product) continue
-
-      if (product.colors && product.colors.length > 0 && item.color) {
-        const colorIndex = product.colors.findIndex((c) => c.name === item.color)
-        if (colorIndex !== -1) {
-          product.colors[colorIndex].countInStock += item.qty
-          await product.save()
-          console.log(`✅ Hoàn stock: ${product.name} [${item.color}] +${item.qty}`)
-        }
-      } else {
-        product.countInStock += item.qty
-        await product.save()
+      if (item.color) {
+        const restored = await Product.updateOne(
+          { _id: item.product, 'colors.name': item.color },
+          { $inc: { 'colors.$.countInStock': item.qty, countInStock: item.qty } }
+        )
+        if (restored.matchedCount > 0) continue
       }
+      // Dòng không có màu đã bị trừ vào tổng tồn lúc đặt nên hoàn lại đúng chỗ đó
+      await Product.updateOne({ _id: item.product }, { $inc: { countInStock: item.qty } })
     }
     order.stockRestored = true
   } catch (e) {
@@ -1847,17 +1888,7 @@ const approveCancelOrder = asyncHandler(async (req, res) => {
   const order = await Order.findById(req.params.id)
   if (!order) { res.status(404); throw new Error('Không tìm thấy đơn hàng') }
 
-  if (order.ghnOrderCode) {
-    try {
-      const { token, shopId } = ghnCredentials()
-      await ghnFetchJson('/v2/switch-status/cancel', {
-        token, shopId, body: { order_codes: [order.ghnOrderCode] },
-      })
-      console.log('✅ Đã hủy vận đơn GHN:', order.ghnOrderCode)
-    } catch (e) {
-      console.warn('⚠️ Không thể hủy vận đơn GHN (non-fatal):', e.message)
-    }
-  }
+  const carrierNote = await cancelCarrierShipments(order)
 
   // ── Hoàn lại tồn kho theo màu khi Admin chấp thuận hủy ────
   await restoreStockForOrder(order)
@@ -1871,7 +1902,8 @@ const approveCancelOrder = asyncHandler(async (req, res) => {
   order.cancelReason = order.cancelRequest?.reason || ''
   order.cancelRequest = { requested: false, reason: '', requestedAt: null }
   // ── MỚI (A3): đồng bộ với timeline trạng thái ─────────────────
-  pushStatusHistory(order, 'cancelled', order.cancelReason || 'Đơn hàng đã bị hủy', req.user?._id)
+  const cancelNote = order.cancelReason || 'Đơn hàng đã bị hủy'
+  pushStatusHistory(order, 'cancelled', carrierNote ? `${cancelNote}. ${carrierNote}` : cancelNote, req.user?._id)
 
   const updatedOrder = await order.save()
 
@@ -2144,7 +2176,7 @@ function verifySepay(req) {
     nodeEnv: process.env.NODE_ENV,
   })
   if (result.skipped) logger.warn('[SePay Webhook] SEPAY_SECRET chưa được cấu hình, đang chạy KHÔNG xác thực chữ ký. Chỉ chấp nhận khi test nội bộ.')
-  if (result.misconfigured) logger.error('[SePay Webhook] Production nhưng thiếu SEPAY_SECRET, từ chối mọi webhook.')
+  if (result.misconfigured) logger.error('[SePay Webhook] Thiếu SEPAY_SECRET ngoài môi trường phát triển, từ chối mọi webhook.')
   return result
 }
 
@@ -2157,7 +2189,7 @@ const sepayWebhook = async (req, res) => {
     }
 
     const data = req.body
-    console.log('[SePay Webhook] Nhận dữ liệu:', JSON.stringify(data, null, 2))
+    logger.info(`[SePay Webhook] Nhận giao dịch ${data.id ?? ''}, số tiền ${Number(data.transferAmount || 0)}`)
 
     // MỚI: chỉ xử lý giao dịch TIỀN VÀO — bỏ qua tiền ra (chuyển khoản đi),
     // dù dashboard SePay có lỡ để "Tất cả" thay vì chỉ "Tiền vào".
@@ -2172,166 +2204,183 @@ const sepayWebhook = async (req, res) => {
     }
 
     const transferCode = match[0]
-    // Mã trùng giữa nhiều đơn (dữ liệu cũ) thì ưu tiên đơn chưa trả tiền, còn mơ hồ thì không tự cộng tiền
-    const candidates = await Order.find({ transferContent: transferCode }).limit(5)
-    const open = candidates.filter((o) => !o.isPaid)
-    if (candidates.length > 1 && open.length !== 1) {
-      logger.warn(`[SePay Webhook] Mã ${transferCode} trùng ${candidates.length} đơn, cần admin đối soát thủ công`)
-      return res.status(200).json({ success: true, message: 'Mã chuyển khoản trùng nhiều đơn, cần đối soát thủ công' })
-    }
-    const order = candidates.length > 1 ? open[0] : candidates[0]
-
-    if (!order) {
-      return res.status(200).json({ success: true, message: 'Không tìm thấy đơn hàng' })
-    }
-    if (order.isPaid) {
-      return res.status(200).json({ success: true, message: 'Đơn hàng đã thanh toán trước đó' })
-    }
-
-    // MỚI: chống đếm trùng nếu SePay gửi lại (retry) đúng 1 giao dịch đã xử
-    // lý — theo đúng khuyến nghị chính thức của SePay (dùng trường `id`).
-    const sepayTxId = String(data.id ?? '')
-    if (sepayTxId && order.sepayTransactionIds.includes(sepayTxId)) {
-      return res.status(200).json({ success: true, message: 'Giao dịch này đã được xử lý trước đó (trùng lặp do gửi lại)' })
-    }
-
-    // Đơn đã hủy mà tiền vẫn về: không đánh dấu thanh toán, chuyển vào quy trình hoàn tiền
-    if (order.isCancelled || order.status === 'cancelled') {
-      const lateAmount = Number(data.transferAmount || 0)
-      order.paymentReceivedAmount = (order.paymentReceivedAmount || 0) + lateAmount
-      if (sepayTxId) order.sepayTransactionIds.push(sepayTxId)
-      // chờ hoàn thì cộng thêm, đã hoàn rồi thì chỉ tính khoản mới, chưa có thì tính toàn bộ đã nhận
-      if (order.overpaidRefundStatus === 'pending') order.overpaidAmount = (order.overpaidAmount || 0) + lateAmount
-      else if (order.overpaidRefundStatus === 'completed') order.overpaidAmount = lateAmount
-      else order.overpaidAmount = order.paymentReceivedAmount
-      order.overpaidRefundStatus = 'pending'
-      const lateNote = `Nhận ${lateAmount.toLocaleString('vi-VN')}đ sau khi đơn đã hủy, cần hoàn lại cho khách`
-      pushStatusHistory(order, order.status, lateNote, null)
-      await order.save()
-      const lateId = order._id.toString().slice(-6).toUpperCase()
-      await createNotification({
-        type: 'payment_overpaid',
-        title: `Đơn #${lateId} đã hủy nhưng nhận thêm ${lateAmount.toLocaleString('vi-VN')}đ`,
-        message: 'Cần hoàn lại cho khách. Tổng chờ hoàn: ' + order.overpaidAmount.toLocaleString('vi-VN') + 'đ.',
-        link: `/order/${order._id}`,
-        order: order._id,
-        user: null,
-      })
-      await createNotification({
-        type: 'payment_overpaid',
-        title: `Đơn #${lateId} đã hủy, hoàn lại ${order.overpaidAmount.toLocaleString('vi-VN')}đ`,
-        message: 'Vui lòng vào đơn hàng, nhập thông tin ngân hàng để nhận lại tiền đã chuyển.',
-        link: `/order/${order._id}`,
-        order: order._id,
-        user: order.user,
-      })
-      return res.status(200).json({ success: true, message: lateNote })
-    }
-
-    // MỚI: kiểm tra số tiền chuyển khoản thật (transferAmount), CỘNG DỒN với
-    // các lần chuyển trước đó cho cùng đơn — hỗ trợ trường hợp khách chuyển
-    // thiếu ở lần đầu rồi chuyển bù phần còn lại ở lần sau. So sánh tổng cộng
-    // dồn với tổng đơn, KHÔNG so từng lần chuyển riêng lẻ (nếu so riêng lẻ,
-    // lần chuyển bù—vốn nhỏ hơn tổng đơn—sẽ lại bị báo "thiếu tiền" sai).
-    const transferAmount = Number(data.transferAmount || 0)
-    order.paymentReceivedAmount = (order.paymentReceivedAmount || 0) + transferAmount
-    if (sepayTxId) order.sepayTransactionIds.push(sepayTxId)
-
-    if (order.partialCod && order.paymentReceivedAmount < order.totalPrice) {
-      // Đơn đã chuyển sang COD phần còn lại: tiền chuyển thêm làm giảm số shipper phải thu
-      order.codRemainderAmount = order.totalPrice - order.paymentReceivedAmount
-      pushStatusHistory(order, order.status || 'pending', `Nhận thêm ${transferAmount.toLocaleString('vi-VN')}đ, phần thu khi nhận hàng còn ${order.codRemainderAmount.toLocaleString('vi-VN')}đ`, null)
-      await order.save()
-      return res.status(200).json({ success: true, message: 'Đã cập nhật phần COD còn lại' })
-    }
-
-    if (order.paymentReceivedAmount < order.totalPrice) {
-      // Vẫn chưa đủ dù đã cộng dồn — KHÔNG đánh dấu đã thanh toán. Ghi lại
-      // vào statusHistory để admin biết và khách có thể chuyển bù tiếp.
-      const remaining = order.totalPrice - order.paymentReceivedAmount
-      const note = `Đã nhận cộng dồn ${order.paymentReceivedAmount.toLocaleString('vi-VN')}đ / ${order.totalPrice.toLocaleString('vi-VN')}đ — còn thiếu ${remaining.toLocaleString('vi-VN')}đ`
-      pushStatusHistory(order, order.status || 'pending', note, null)
-      await order.save()
-
-      logger.warn(`[SePay Webhook] Đơn #${order._id.toString().slice(-6)} chuyển thiếu tiền — ${note}`)
-
-      await createNotification({
-        type: 'payment_underpaid',
-        title: `Đơn #${order._id.toString().slice(-6).toUpperCase()} chuyển thiếu tiền`,
-        message: note,
-        link: `/order/${order._id}`,
-        order: order._id,
-        user: null, // thông báo cho admin, không phải khách
-      })
-
-      // Báo cho khách để chuyển bù phần còn thiếu
-      await createNotification({
-        type: 'payment_underpaid',
-        title: `Đơn #${order._id.toString().slice(-6).toUpperCase()} cần chuyển bù ${remaining.toLocaleString('vi-VN')}đ`,
-        message: `Đã nhận ${order.paymentReceivedAmount.toLocaleString('vi-VN')}đ / ${order.totalPrice.toLocaleString('vi-VN')}đ. Vui lòng chuyển bù phần còn thiếu với cùng nội dung chuyển khoản.`,
-        link: `/order/${order._id}`,
-        order: order._id,
-        user: order.user,
-      })
-
-      // Vẫn trả 200 + success:true — đây không phải lỗi kỹ thuật, chỉ là
-      // chưa đủ điều kiện đánh dấu thanh toán. Trả success:false sẽ khiến
-      // SePay hiểu nhầm là webhook thất bại rồi tự động gửi lại không cần
-      // thiết (xem ghi chú ở verifySepaySignature).
-      return res.status(200).json({ success: true, message: note })
-    }
-
-    order.isPaid = true
-    order.paidAt = new Date()
-    order.paymentResult = {
-      id:            data.id || data.referenceCode || transferCode,
-      status:        'COMPLETED',
-      update_time:   new Date().toISOString(),
-      email_address: '',
-    }
-
-    // MỚI: nếu tổng cộng dồn vượt quá giá trị đơn (chuyển thừa — kể cả
-    // thừa do 1 lần hay do cộng dồn nhiều lần), vẫn đánh dấu đã thanh toán
-    // nhưng đánh dấu cần hoàn tiền để admin xử lý (xem completeOverpaidRefund).
-    if (order.paymentReceivedAmount > order.totalPrice) {
-      const overpaid = order.paymentReceivedAmount - order.totalPrice
-      order.overpaidAmount = overpaid
-      order.overpaidRefundStatus = 'pending'
-      pushStatusHistory(
-        order,
-        'confirmed',
-        `Khách chuyển thừa ${overpaid.toLocaleString('vi-VN')}đ so với giá trị đơn hàng (tính cộng dồn nếu có nhiều lần chuyển) — cần hoàn tiền`,
-        null
-      )
-
-      await createNotification({
-        type: 'payment_overpaid',
-        title: `Đơn #${order._id.toString().slice(-6).toUpperCase()} cần hoàn tiền thừa`,
-        message: `Khách chuyển thừa ${overpaid.toLocaleString('vi-VN')}đ, cần admin chuyển khoản hoàn lại thủ công.`,
-        link: `/order/${order._id}`,
-        order: order._id,
-        user: null, // thông báo cho admin
-      })
-
-      // Báo cho khách để nhập thông tin ngân hàng nhận lại tiền thừa
-      await createNotification({
-        type: 'payment_overpaid',
-        title: `Đơn #${order._id.toString().slice(-6).toUpperCase()} bạn đã chuyển thừa ${overpaid.toLocaleString('vi-VN')}đ`,
-        message: 'Vui lòng vào đơn hàng, nhập thông tin ngân hàng để nhận lại tiền thừa.',
-        link: `/order/${order._id}`,
-        order: order._id,
-        user: order.user,
-      })
-    }
-
-    await order.save()
-    console.log('[SePay Webhook] ✅ Đã cập nhật isPaid cho order:', order._id)
-    await confirmOrderAndShip(order, 'Đã nhận đủ tiền, tự động xác nhận đơn')
-    return res.status(200).json({ success: true, message: 'Cập nhật thanh toán thành công' })
+    return await withLock(transferCode, () => applyTransfer(data, transferCode, res))
   } catch (error) {
     console.error('[SePay Webhook] Lỗi:', error)
     return res.status(200).json({ success: false, message: 'Lỗi server' })
   }
+}
+
+// Tiền về sau khi đơn đã đủ tiền hoặc đã hủy: đưa vào khoản chờ hoàn
+const recordExtraPayment = async (order, amount, sepayTxId) => {
+  const cancelled = order.isCancelled || order.status === 'cancelled'
+  if (order.overpaidRefundStatus === 'pending') order.overpaidAmount = (order.overpaidAmount || 0) + amount
+  else if (order.overpaidRefundStatus === 'completed' || order.isPaid) order.overpaidAmount = amount
+  else order.overpaidAmount = order.paymentReceivedAmount
+  order.overpaidRefundStatus = 'pending'
+
+  const reason = cancelled ? 'sau khi đơn đã hủy' : 'sau khi đơn đã thanh toán đủ'
+  pushStatusHistory(order, order.status || 'pending', `Nhận ${amount.toLocaleString('vi-VN')}đ ${reason}, cần hoàn lại cho khách`, null)
+  try {
+    await order.save()
+  } catch (e) {
+    // Gỡ mã giao dịch để lần SePay gửi lại được xử lý, không bị coi là trùng
+    if (sepayTxId) {
+      await Order.updateOne({ _id: order._id }, { $pull: { sepayTransactionIds: sepayTxId }, $inc: { paymentReceivedAmount: -amount } })
+    }
+    throw e
+  }
+
+  const shortId = order._id.toString().slice(-6).toUpperCase()
+  const waiting = order.overpaidAmount.toLocaleString('vi-VN')
+  await createNotification({
+    type: 'payment_overpaid',
+    title: `Đơn #${shortId} nhận thêm ${amount.toLocaleString('vi-VN')}đ`,
+    message: `Cần hoàn lại cho khách. Tổng chờ hoàn: ${waiting}đ.`,
+    link: `/order/${order._id}`,
+    order: order._id,
+    user: null,
+  })
+  await createNotification({
+    type: 'payment_overpaid',
+    title: `Đơn #${shortId} có ${waiting}đ cần hoàn lại`,
+    message: 'Vui lòng vào đơn hàng, nhập thông tin ngân hàng để nhận lại tiền.',
+    link: `/order/${order._id}`,
+    order: order._id,
+    user: order.user,
+  })
+}
+
+const applyTransfer = async (data, transferCode, res) => {
+  // Mã trùng giữa nhiều đơn (dữ liệu cũ) thì ưu tiên đơn chưa trả tiền, còn mơ hồ thì không tự cộng tiền
+  const candidates = await Order.find({ transferContent: transferCode }).limit(5)
+  const open = candidates.filter((o) => !o.isPaid)
+  if (candidates.length > 1 && open.length !== 1) {
+    logger.warn(`[SePay Webhook] Mã ${transferCode} trùng ${candidates.length} đơn, cần admin đối soát thủ công`)
+    return res.status(200).json({ success: true, message: 'Mã chuyển khoản trùng nhiều đơn, cần đối soát thủ công' })
+  }
+  const found = candidates.length > 1 ? open[0] : candidates[0]
+
+  if (!found) {
+    return res.status(200).json({ success: true, message: 'Không tìm thấy đơn hàng' })
+  }
+
+  const transferAmount = Number(data.transferAmount || 0)
+  if (!(transferAmount > 0)) {
+    return res.status(200).json({ success: true, message: 'Số tiền không hợp lệ' })
+  }
+
+  // Ghi mã giao dịch và cộng tiền trong một lệnh, giao dịch gửi lại không được cộng lần hai
+  const sepayTxId = String(data.id ?? '')
+  const claimed = await Order.findOneAndUpdate(
+    sepayTxId ? { _id: found._id, sepayTransactionIds: { $ne: sepayTxId } } : { _id: found._id },
+    { $inc: { paymentReceivedAmount: transferAmount }, ...(sepayTxId ? { $push: { sepayTransactionIds: sepayTxId } } : {}) },
+    { new: true }
+  )
+  const isCancelledOrder = (o) => o.isCancelled || o.status === 'cancelled'
+  // Lần trước đã cộng tiền nhưng chưa kịp đánh dấu đã trả thì lần gửi lại làm nốt
+  const unfinished = !found.isPaid && !isCancelledOrder(found) && found.paymentReceivedAmount >= found.totalPrice
+  if (!claimed && !unfinished) {
+    return res.status(200).json({ success: true, message: 'Giao dịch này đã được xử lý trước đó (trùng lặp do gửi lại)' })
+  }
+  const order = claimed || found
+
+  if (isCancelledOrder(order) || order.isPaid) {
+    await recordExtraPayment(order, transferAmount, sepayTxId)
+    return res.status(200).json({ success: true, message: 'Đã ghi nhận khoản tiền cần hoàn' })
+  }
+
+  if (order.partialCod && order.paymentReceivedAmount < order.totalPrice) {
+    // Đơn đã chuyển sang COD phần còn lại: tiền chuyển thêm làm giảm số shipper phải thu
+    order.codRemainderAmount = order.totalPrice - order.paymentReceivedAmount
+    pushStatusHistory(order, order.status || 'pending', `Nhận thêm ${transferAmount.toLocaleString('vi-VN')}đ, phần thu khi nhận hàng còn ${order.codRemainderAmount.toLocaleString('vi-VN')}đ`, null)
+    await order.save()
+    return res.status(200).json({ success: true, message: 'Đã cập nhật phần COD còn lại' })
+  }
+
+  if (order.paymentReceivedAmount < order.totalPrice) {
+    // Vẫn chưa đủ dù đã cộng dồn — KHÔNG đánh dấu đã thanh toán. Ghi lại
+    // vào statusHistory để admin biết và khách có thể chuyển bù tiếp.
+    const remaining = order.totalPrice - order.paymentReceivedAmount
+    const note = `Đã nhận cộng dồn ${order.paymentReceivedAmount.toLocaleString('vi-VN')}đ / ${order.totalPrice.toLocaleString('vi-VN')}đ — còn thiếu ${remaining.toLocaleString('vi-VN')}đ`
+    pushStatusHistory(order, order.status || 'pending', note, null)
+    await order.save()
+
+    logger.warn(`[SePay Webhook] Đơn #${order._id.toString().slice(-6)} chuyển thiếu tiền — ${note}`)
+
+    await createNotification({
+      type: 'payment_underpaid',
+      title: `Đơn #${order._id.toString().slice(-6).toUpperCase()} chuyển thiếu tiền`,
+      message: note,
+      link: `/order/${order._id}`,
+      order: order._id,
+      user: null, // thông báo cho admin, không phải khách
+    })
+
+    // Báo cho khách để chuyển bù phần còn thiếu
+    await createNotification({
+      type: 'payment_underpaid',
+      title: `Đơn #${order._id.toString().slice(-6).toUpperCase()} cần chuyển bù ${remaining.toLocaleString('vi-VN')}đ`,
+      message: `Đã nhận ${order.paymentReceivedAmount.toLocaleString('vi-VN')}đ / ${order.totalPrice.toLocaleString('vi-VN')}đ. Vui lòng chuyển bù phần còn thiếu với cùng nội dung chuyển khoản.`,
+      link: `/order/${order._id}`,
+      order: order._id,
+      user: order.user,
+    })
+
+    // Vẫn trả 200 + success:true — đây không phải lỗi kỹ thuật, chỉ là
+    // chưa đủ điều kiện đánh dấu thanh toán. Trả success:false sẽ khiến
+    // SePay hiểu nhầm là webhook thất bại rồi tự động gửi lại không cần
+    // thiết (xem ghi chú ở verifySepaySignature).
+    return res.status(200).json({ success: true, message: note })
+  }
+
+  order.isPaid = true
+  order.paidAt = new Date()
+  order.paymentResult = {
+    id:            data.id || data.referenceCode || transferCode,
+    status:        'COMPLETED',
+    update_time:   new Date().toISOString(),
+    email_address: '',
+  }
+
+  // MỚI: nếu tổng cộng dồn vượt quá giá trị đơn (chuyển thừa — kể cả
+  // thừa do 1 lần hay do cộng dồn nhiều lần), vẫn đánh dấu đã thanh toán
+  // nhưng đánh dấu cần hoàn tiền để admin xử lý (xem completeOverpaidRefund).
+  if (order.paymentReceivedAmount > order.totalPrice) {
+    const overpaid = order.paymentReceivedAmount - order.totalPrice
+    order.overpaidAmount = overpaid
+    order.overpaidRefundStatus = 'pending'
+    pushStatusHistory(
+      order,
+      'confirmed',
+      `Khách chuyển thừa ${overpaid.toLocaleString('vi-VN')}đ so với giá trị đơn hàng (tính cộng dồn nếu có nhiều lần chuyển) — cần hoàn tiền`,
+      null
+    )
+
+    await createNotification({
+      type: 'payment_overpaid',
+      title: `Đơn #${order._id.toString().slice(-6).toUpperCase()} cần hoàn tiền thừa`,
+      message: `Khách chuyển thừa ${overpaid.toLocaleString('vi-VN')}đ, cần admin chuyển khoản hoàn lại thủ công.`,
+      link: `/order/${order._id}`,
+      order: order._id,
+      user: null, // thông báo cho admin
+    })
+
+    // Báo cho khách để nhập thông tin ngân hàng nhận lại tiền thừa
+    await createNotification({
+      type: 'payment_overpaid',
+      title: `Đơn #${order._id.toString().slice(-6).toUpperCase()} bạn đã chuyển thừa ${overpaid.toLocaleString('vi-VN')}đ`,
+      message: 'Vui lòng vào đơn hàng, nhập thông tin ngân hàng để nhận lại tiền thừa.',
+      link: `/order/${order._id}`,
+      order: order._id,
+      user: order.user,
+    })
+  }
+
+  await order.save()
+  console.log('[SePay Webhook] ✅ Đã cập nhật isPaid cho order:', order._id)
+  await confirmOrderAndShip(order, 'Đã nhận đủ tiền, tự động xác nhận đơn')
+  return res.status(200).json({ success: true, message: 'Cập nhật thanh toán thành công' })
 }
 
 // ═══════════════ A4: Thống kê doanh thu nâng cao ═══════════════
@@ -2606,4 +2655,4 @@ export {
   getAdminBrandBreakdown,
   getRevenueAnalytics,
   deleteOrderByAdmin,
-}
+}

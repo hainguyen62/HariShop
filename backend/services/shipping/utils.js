@@ -1,8 +1,9 @@
 export function withTimeout(promise, ms) {
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), ms)
-  const p = Promise.resolve(promise)
-  return p.finally(() => clearTimeout(timer))
+  let timer
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error('Hãng vận chuyển phản hồi quá lâu')), ms)
+  })
+  return Promise.race([Promise.resolve(promise), timeout]).finally(() => clearTimeout(timer))
 }
 
 export function formatEtaLabel(etaDate) {

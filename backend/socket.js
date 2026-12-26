@@ -1,6 +1,7 @@
 import { Server } from 'socket.io'
 import jwt from 'jsonwebtoken'
 import User from './models/userModel.js'
+import { isAllowedOrigin } from './utils/socketOrigin.js'
 
 // ═══════════════════ B9: Thông báo real-time bằng Socket.io ═══════════════════
 // Mỗi client khi kết nối sẽ gửi kèm JWT token (event 'auth') để server xác thực
@@ -14,9 +15,13 @@ let io = null
 
 export const initSocket = (httpServer) => {
   io = new Server(httpServer, {
-    cors: {
-      origin: '*', // Dev/đồ án — mở cho mọi origin. Siết lại domain cụ thể khi deploy thật.
-      methods: ['GET', 'POST'],
+    allowRequest: (req, callback) => {
+      callback(null, isAllowedOrigin({
+        origin: req.headers.origin,
+        host: req.headers.host,
+        clientUrl: process.env.CLIENT_URL,
+        nodeEnv: process.env.NODE_ENV,
+      }))
     },
   })
 
